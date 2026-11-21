@@ -158,6 +158,17 @@ window.Engine = (function () {
     ]
   };
 
+
+  var ELECTORAL_LIST_NAMES = {
+  'zalgrilian_united_front': 'Zalgrilian United Front',
+  'old_mayans': 'List of Old Mayans',
+  'tech_alliance': 'Tech & Innovation Alliance',
+  'rgb_united_front': 'List for democracy',
+  'red_alliance': 'Red Alliance',
+  'zalian_list': 'Zalian List',
+  'black_league': 'Black League'
+};
+
   function initAdvisorTrackers(S) {
   if (S.factionInfluence && S.factionDissident && S.cabinetAdvisors) return;
   S.factionInfluence = {};
@@ -723,6 +734,8 @@ function getCellSummary(st) {
 }
 
 
+
+
   /* ---------------- Battle 1: Battle of Ca'uf ---------------- */
   /* ---------------- Battle 1: Battle of Ca'uf ---------------- */
 function resolveBattle(st, choice, rng) {
@@ -949,17 +962,10 @@ function generateDetailedElectionResults(st, rng) {
   
   // Identify winner
   results.candidates = candidateData;
-  if (candidateData.length > 0) {
-    results.winner = candidateData[0].name;
-    results.winnerParty = candidateData[0].party;
-    results.winnerVotes = Math.round(candidateData[0].percent);
+      // Find the actual winner from the list rows
+
     
-    if (candidateData.length > 1) {
-      results.secondPlace = candidateData[1].name;
-      results.secondParty = candidateData[1].party;
-      results.margin = Math.round(candidateData[0].percent - candidateData[1].percent);
-    }
-  }
+  
   
   // Generate endorsements
   var endorsementPool = [
@@ -4785,6 +4791,92 @@ function resolveCongress(st, optionIndex, rng) {
     return notes;
   }
 
+function resolveListNegotiation(st, listChoice, rng) {
+  var notes = [];
+  st.pendingListNegotiation = false; // Clear the halt state
+  
+  if (listChoice === 'none') {
+    st.electoralLists = {}; 
+    notes.push('You chose to run alone. Your votes will not be pooled.');
+  } 
+  else if (listChoice === 'zuf') {
+    var aff = st.affinity.zpf || 50;
+    if (aff >= 70) { notes.push('The ZPF eagerly joins! (No demands)'); }
+    else if (aff >= 40) {
+      if (st.funds >= 15) { st.funds -= 15; notes.push('ZPF joins (-$15).'); }
+      else { notes.push('Not enough funds. Running alone.'); listChoice = 'none'; }
+    } else {
+      if (st.funds >= 30 && st.unity >= 5) { 
+        st.funds -= 30; st.unity -= 5; st.flags.blockedMinistry = 'finance'; 
+        notes.push('ZPF joins, but demands $30, Unity -5, and Finance Ministry.'); 
+      } else { notes.push('Not enough funds/unity. Running alone.'); listChoice = 'none'; }
+    }
+    if (listChoice === 'zuf') {
+      if (!st.electoralLists) st.electoralLists = {};
+      st.electoralLists['ZMP'] = 'zalgrilian_united_front';
+      st.electoralLists['zpf'] = 'zalgrilian_united_front';
+    }
+  }
+  else if (listChoice === 'mayans') {
+    var minAff = Math.min(st.affinity.red || 50, st.affinity.rb || 50);
+    if (minAff >= 70) { notes.push('RED & RB join eagerly! (No demands)'); }
+    else if (minAff >= 40) {
+      if (st.funds >= 20) { st.funds -= 20; notes.push('RED & RB join (-$20).'); }
+      else { notes.push('Not enough funds. Running alone.'); listChoice = 'none'; }
+    } else {
+      if (st.funds >= 40 && st.unity >= 10) { 
+        st.funds -= 40; st.unity -= 10; notes.push('RED & RB join, but demand $40 and Unity -10.'); 
+      } else { notes.push('Not enough funds/unity. Running alone.'); listChoice = 'none'; }
+    }
+    if (listChoice === 'mayans') {
+      if (!st.electoralLists) st.electoralLists = {};
+      st.electoralLists['ZMP'] = 'old_mayans';
+      st.electoralLists['red'] = 'old_mayans';
+      st.electoralLists['rb'] = 'old_mayans';
+    } }
+    else if (listChoice === 'rgb') {
+    var minAff = Math.min(st.affinity.red || 50, st.affinity.rb || 50);
+    if (minAff >= 70) { notes.push('RED & RB join eagerly! (No demands)'); }
+    else if (minAff >= 40) {
+      if (st.funds >= 20) { st.funds -= 20; notes.push('RED & RB join (-$20).'); }
+      else { notes.push('Not enough funds. Running alone.'); listChoice = 'none'; }
+    } else {
+      if (st.funds >= 40 && st.unity >= 10) { 
+        st.funds -= 1000; st.unity -= 20; notes.push('This requires money'); 
+      } else { notes.push('Not enough funds/unity. Running alone.'); listChoice = 'none'; }
+    }
+    if (listChoice === 'rgb') {
+      if (!st.electoralLists) st.electoralLists = {};
+      st.electoralLists['ZMP'] = 'rgb';
+      st.electoralLists['red'] = 'rgb';
+      st.electoralLists['rb'] = 'rgb';
+      st.electoralLists['iia'] = 'rgb';
+      st.electoralLists['pl'] = 'rgb'
+      st.electoralLists['zup'] = 'rgb';
+    }
+  }
+  
+  // RUN THE ELECTION IMMEDIATELY
+  if (!st.electionProcessed) st.electionProcessed = {};
+  st.electionProcessed[st.week] = true; // Mark the election as done so endWeek skips it next time
+  
+  var electionNotes = runElection(st, rng);
+  notes = notes.concat(electionNotes);
+  
+  var electionData = generateElectionEventData(st, rng);
+  st.pendingEvent = {
+    id: 'election_' + st.week,
+    week: st.week,
+    title: 'ELECTION DAY - ' + getElectionLabel(st.electionCycle || 0),
+    body: 'The council elections have been held. ' + D.SEATS + ' seats were contested. ' + D.MAJORITY + ' needed for a majority.',
+    isElection: true,
+    electionData: electionData,
+    choices: []
+  };
+  
+  return notes;
+}
+
   /* ---------------- Local Election ---------------- */
   function LocalElection(st, choice, rng) {
     var notes = [];
@@ -7776,7 +7868,7 @@ function initRelations(st) {
     };
 
     var bodies = {
-      1: 'And when <span class="party-zmp">tyrants</span> broke first wall <span class="text-tricolor">three</span> white horses came charging down the valley.',
+      1: 'And when <span class="party-zmp">tyrants</span> broke first wall the first of <span class="white"> many angels </span> blew the first <span class="gol"> trumpeth </span> and <span class="white"> it </span> said come and see and <span class="party-bl"> we </span> saw and among them many horses each dedicated to one nation and among them were <span class="text-tricolor">three</span> white horses.For <span class="text-tricolor">they</span> said we have no nation for we bring <span class="party-rb"> the end </span> and we bring it near.And oh they are the ones who are charging down the valley.',
       2: 'And when <span class="party-zmp">tyrants</span> broke the second wall for the <span class="party-zmp"> first horse rode forward and <span class="party-rb"> hell followed with him.',
       3: 'And when <span class="party-zmp">tyrants</span> broke the third wall, the violence then came from the east for <span class="party-red">the second horse</span> stepped forward and one of <span class="party-bl">us </span> knew your sin is wrath.',
       4: 'And when <span class="party-zmp">tyrants</span> broke the fourth wall, the herd had grew large and now<span class="text-tricolor"> the lives of the few</span> now outweight the lives of many for world has grown weak and the weak must be culled.',
@@ -8285,6 +8377,106 @@ function resolveRedCoup(st, response, rng) {
       st.electoralLists['zap'] = 'zalian_list';
       st.electoralLists['zlp'] = 'zalian_list';
       st.electoralLists['zi'] = 'zalian_list';
+
+    if (eff.formList) {
+      var success = false;
+      
+      if (eff.formList === 'none') {
+        st.electoralLists = {};
+        notes.push('You chose to run alone. Your votes will not be pooled.');
+        success = true;
+      } 
+      else if (eff.formList === 'zuf') {
+        var aff = st.affinity.zpf || 50;
+        if (aff >= 70) { success = true; }
+        else if (aff >= 40) {
+          if (st.funds >= 15) { st.funds -= 15; success = true; }
+          else { notes.push('Not enough funds to meet ZPF demands.'); }
+        } else {
+          if (st.funds >= 30 && st.unity >= 5) { 
+            st.funds -= 30; st.unity -= 5; success = true; 
+            st.flags.blockedMinistry = 'finance'; 
+            notes.push('The ZPF has claimed the Finance Ministry as a concession.');
+          } else { notes.push('Not enough funds/unity to meet ZPF demands.'); }
+        }
+
+        if (success) {
+          if (!st.electoralLists) st.electoralLists = {};
+          st.electoralLists['ZMP'] = 'zalgrilian_united_front';
+          st.electoralLists['zpf'] = 'zalgrilian_united_front';
+          notes.push('You formed the Zalgrilian United Front!');
+        }
+      }
+      else if (eff.formList === 'mayans') {
+        var affRed = st.affinity.red || 50;
+        var affRb = st.affinity.rb || 50;
+        var minAff = Math.min(affRed, affRb);
+        
+        if (minAff >= 70) { success = true; }
+        else if (minAff >= 40) {
+          if (st.funds >= 20) { st.funds -= 20; success = true; }
+          else { notes.push('Not enough funds to meet RED/RB demands.'); }
+        } else {
+          if (st.funds >= 40 && st.unity >= 10) { st.funds -= 40; st.unity -= 10; success = true; }
+          else { notes.push('Not enough funds/unity to meet RED/RB demands.'); }
+        }
+
+        if (success) {
+          if (!st.electoralLists) st.electoralLists = {};
+          st.electoralLists['ZMP'] = 'old_mayans';
+          st.electoralLists['red'] = 'old_mayans';
+          st.electoralLists['rb'] = 'old_mayans';
+          notes.push('You formed the List of Old Mayans!');
+        }
+      }
+      else if (eff.formList === 'rgb') {
+        var affRed = st.affinity.red || 50;
+        var affRb = st.affinity.rb || 50;
+        var minAff = Math.min(affRed, affRb);
+        
+        if (minAff >= 70) { success = true; }
+        else if (minAff >= 40) {
+          if (st.funds >= 500) { st.funds -= 500; success = true; }
+          else { notes.push('Not enough funds to meet RED/RB demands.'); }
+        } else {
+          if (st.funds >= 1000 && st.unity >= 20) { st.funds -= 1000; st.unity -= 20; success = true; }
+          else { notes.push('Not enough funds/unity to meet RED/RB demands.'); }
+        }
+
+        if (success) {
+          if (!st.electoralLists) st.electoralLists = {};
+          st.electoralLists['ZMP'] = 'rgb';
+          st.electoralLists['red'] = 'rgb';
+          st.electoralLists['rb'] = 'rgb';
+          st.electoralLists['iia'] = 'rgb';
+          st.electoralLists['pl'] = 'rgb';
+          st.electoralLists['zup'] = 'rgb';
+          notes.push('You formed the List of Old Mayans!');
+        }
+      }
+
+      if (!success) {
+        st.electoralLists = {};
+        notes.push('The negotiations failed. You are running alone.');
+      }
+
+      // --- NEW: IMMEDIATELY RUN THE ELECTION ---
+      var electionNotes = runElection(st, rng);
+      notes = notes.concat(electionNotes);
+      
+      var electionData = generateElectionEventData(st, rng);
+      st.pendingEvent = {
+        id: 'election_' + st.week,
+        week: st.week,
+        title: 'ELECTION DAY - ' + getElectionLabel(st.electionCycle || 0),
+        body: 'The council elections have been held. ' + D.SEATS + ' seats were contested. ' + D.MAJORITY + ' needed for a majority.',
+        isElection: true,
+        electionData: electionData,
+        choices: []
+      };
+      st.log.push('Week ' + st.week + ': ELECTION DAY - Results announced');
+      notes.push('ELECTION DAY - Results are in! Check the election screen.');
+    }
       
       if (D && D.PARTIES) {
         if (!D.PARTIES.find(function(p) { return p.id === 'zalian_list'; })) {
@@ -9323,44 +9515,85 @@ if (eff.zalgriliankingLegionRefuses) {
     var electionNum = (st.electionCycle || 0);
     
     var partyRows = [];
-    var allPids = Object.keys(cur.totals);
-    allPids.sort(function(a, b) {
-      return (cur.totals[b] || 0) - (cur.totals[a] || 0);
-    });
-    
-    allPids.forEach(function(pid) {
-      if (pid === 'other') return;
-      var p = getParty(pid);
-      if (!p) return;
-      
-      var voteShare = cur.totals[pid] || 0;
-      var seatCount = seats[pid] || 0;
+    var listTotals = {};
+    var listSeats = {};
+    var prevListTotals = {};
+    var prevListSeats = {};
 
+    // 1. Calculate current List Totals and Seats
+    for (var pid in cur.totals) {
+      if (pid === 'other') continue;
+      var listId = (st.electoralLists && st.electoralLists[pid]) ? st.electoralLists[pid] : pid;
       
+      if (!listTotals[listId]) listTotals[listId] = 0;
+      if (!listSeats[listId]) listSeats[listId] = 0;
+      
+      listTotals[listId] += cur.totals[pid] || 0;
+      
+      var pSeats = seats[pid] || 0;
       if (pid === 'zalian_list') {
-        seatCount = (seats['zap'] || 0) + (seats['zlp'] || 0) + (seats['other_zalian'] || 0);
+        pSeats = (seats['zap'] || 0) + (seats['zlp'] || 0) + (seats['other_zalian'] || 0);
       }
+      listSeats[listId] += pSeats;
+    }
 
-      var prevVote = prev ? (prev.totals[pid] || 0) : voteShare;
-      var prevSeat = prev ? (prev.seats[pid] || 0) : seatCount;
-
-      if (prev && pid === 'zalian_list') {
-        prevSeat = (prev.seats['zap'] || 0) + (prev.seats['zlp'] || 0) + (prev.seats['other_zalian'] || 0);
+    // 2. Calculate Previous List Totals and Seats (if prev exists)
+    if (prev) {
+      for (var pid in prev.totals) {
+        if (pid === 'other') continue;
+        var listId = (st.electoralLists && st.electoralLists[pid]) ? st.electoralLists[pid] : pid;
+        if (!prevListTotals[listId]) prevListTotals[listId] = 0;
+        if (!prevListSeats[listId]) prevListSeats[listId] = 0;
+        
+        prevListTotals[listId] += prev.totals[pid] || 0;
+        
+        var pSeats = prev.seats[pid] || 0;
+        if (pid === 'zalian_list') {
+          pSeats = (prev.seats['zap'] || 0) + (prev.seats['zlp'] || 0) + (prev.seats['other_zalian'] || 0);
+        }
+        prevListSeats[listId] += pSeats;
       }
+    }
+
+    // 3. Build the rows for the UI
+    for (var listId in listTotals) {
+      var p = getParty(listId);
+      
+      var listName = p ? p.short : listId;
+      var listColor = p ? p.color : '#888';
+      
+      if (listId === 'zalgrilian_united_front') { listName = 'Zalgrilian United Front'; listColor = '#1a4d04'; }
+      else if (listId === 'old_mayans') { listName = 'List of Old Mayans'; listColor = '#8609da'; }
+      else if (listId === 'zalian_list') { listName = 'Zalian List'; listColor = '#d97706'; }
+      else if (listId === 'rgb_united_front') { listName = 'List for democracy'; listColor = '#ffffff'; }
+
+      var voteShare = listTotals[listId];
+      var seatCount = listSeats[listId];
+      var prevVote = prev ? (prevListTotals[listId] || 0) : voteShare;
+      var prevSeat = prev ? (prevListSeats[listId] || 0) : seatCount;
+
       var voteChange = voteShare - prevVote;
       var seatChange = seatCount - prevSeat;
-      
+
+      var partiesInList = [];
+      if (st.electoralLists) {
+        for (var k in st.electoralLists) {
+          if (st.electoralLists[k] === listId) partiesInList.push(k.toUpperCase());
+        }
+      }
+
       partyRows.push({
-        id: pid,
-        short: p.short,
-        color: p.color,
+        id: listId,
+        short: listName,
+        color: listColor,
         voteShare: voteShare,
         voteChange: voteChange,
         seatCount: seatCount,
-        seatChange: seatChange
+        seatChange: seatChange,
+        partiesInList: partiesInList
       });
-    });
-    
+    }
+
     var othersVote = cur.totals.other || 0;
     var prevOthers = prev ? (prev.totals.other || 0) : othersVote;
     partyRows.push({
@@ -9370,7 +9603,8 @@ if (eff.zalgriliankingLegionRefuses) {
       voteShare: othersVote,
       voteChange: othersVote - prevOthers,
       seatCount: null,
-      seatChange: null
+      seatChange: null,
+      partiesInList: []
     });
     
     partyRows.sort(function(a, b) { return b.voteShare - a.voteShare; });
@@ -9382,10 +9616,37 @@ if (eff.zalgriliankingLegionRefuses) {
       return seats[pid] || 0; 
     }
     var mySeats = seats.ZMP || 0;
+    var listSeats = mySeats;
+    var listPartners = [];
+
+    // --- NEW: Calculate List Seats ---
+    if (st.electoralLists && st.electoralLists['ZMP']) {
+      var listId = st.electoralLists['ZMP'];
+      listSeats = 0;
+      for (var k in st.electoralLists) {
+        if (st.electoralLists[k] === listId) {
+          listSeats += seats[k] || 0;
+          if (k !== 'ZMP') listPartners.push(k);
+        }
+      }
+    }
     
     var coalitions = [];
     
-    var zmp_semp = mySeats + getSeats('semp');
+    // If the list itself has a majority, add it as the primary option
+    if (listSeats >= D.MAJORITY) {
+      coalitions.push({
+        key: 'list_majority',
+        name: 'Your Electoral List',
+        combo: ['ZMP'].concat(listPartners),
+        seats: listSeats,
+        willing: 100,
+        description: 'Your electoral list alone has secured a majority. You do not need a coalition.'
+      });
+    }
+
+    // Use listSeats for the rest of the math, not mySeats
+    var zmp_semp = listSeats + getSeats('semp');
     if (zmp_semp >= D.MAJORITY) {
       coalitions.push({
         key: 'zalgrilian',
@@ -10179,9 +10440,18 @@ if (eff.zalgriliankingLegionRefuses) {
 
     var electionProcessed = st.electionProcessed || {};
 
-    var electionProcessed = st.electionProcessed || {};
-    
-        if (isElectionWeek(st) && !electionProcessed[st.week]) {
+    // --- NEW: PRE-ELECTION NEGOTIATION PHASE ---
+    if (isElectionWeek(st) && !electionProcessed[st.week]) {
+      if (!st.flags) st.flags = {};
+      
+      // If we haven't shown the negotiation screen yet for this election...
+      if (st.flags.negotiatedForWeek !== st.week) {
+        st.flags.negotiatedForWeek = st.week;
+        st.pendingListNegotiation = true;
+        return notes; // HALT the endWeek function immediately. Week does not advance.
+      }
+      
+      // If we HAVE shown it, proceed with the normal election logic
       electionProcessed[st.week] = true;
       st.electionProcessed = electionProcessed;
 
@@ -10193,13 +10463,11 @@ if (eff.zalgriliankingLegionRefuses) {
       if (_f && _f.canParticipateInElections === false) {
         notes.push('Week ' + st.week + ' was an election week. The Jihadists did not participate.');
         st.log.push('Week ' + st.week + ': election held without the ZMP');
-         
       } else {
         var electionNotes = runElection(st, rng);
-        for (var i = 0; i < electionNotes.length; i++) { notes.push(electionNotes[i]); }
-
+        notes = notes.concat(electionNotes);
+        
         var electionData = generateElectionEventData(st, rng);
-
         st.pendingEvent = {
           id: 'election_' + st.week,
           week: st.week,
@@ -10209,7 +10477,6 @@ if (eff.zalgriliankingLegionRefuses) {
           electionData: electionData,
           choices: []
         };
-
         st.log.push('Week ' + st.week + ': ELECTION DAY - Results announced');
         notes.push('ELECTION DAY - Results are in! Check the election screen.');
         return notes;
@@ -10486,7 +10753,19 @@ if (blResolved && !st._blResolvedSeen) {
     var cur = current(st);
     var seats = cur.seats;
     var P = getPlayerPartyId(st);
+    
+    // --- NEW: Calculate base seats including list partners ---
     var mySeats = seats[P] || 0;
+    var listPartners = [];
+    if (st.electoralLists && st.electoralLists[P]) {
+      var listId = st.electoralLists[P];
+      for (var k in st.electoralLists) {
+        if (st.electoralLists[k] === listId && k !== P) {
+          listPartners.push(k);
+          mySeats += seats[k] || 0;
+        }
+      }
+    }
     
     function getSeats(pid) { 
       if (pid === 'zalian_list') {
@@ -10496,6 +10775,29 @@ if (blResolved && !st._blResolvedSeen) {
     }
     
     var preDefined = {};
+    
+    // If list partners exist, add a "List Majority" option
+    if (mySeats >= D.MAJORITY) {
+      preDefined.list_majority = {
+        key: 'list_majority',
+        name: 'List Majority',
+        combo: [P].concat(listPartners),
+        seats: mySeats,
+        willing: 100,
+        description: 'Your electoral list alone has secured a majority.'
+      };
+    }
+
+    // Now calculate other combos using the base mySeats + listPartners
+    var zmp_semp_seats = mySeats + getSeats('semp');
+    preDefined.zalgrilian = {
+      key: 'zalgrilian',
+      name: 'Zalgrilian Front + List',
+      combo: [P].concat(listPartners).concat(['semp']),
+      seats: zmp_semp_seats,
+      willing: Math.min(100, (st.affinity.semp || 50) + 10),
+      description: 'A spirit-focused alliance including your current list partners.'
+    };
     
     var zmp_semp_seats = mySeats + getSeats('semp');
     preDefined.zalgrilian = {
@@ -11125,7 +11427,7 @@ if (blResolved && !st._blResolvedSeen) {
     };
 
     var bodies = {
-      1: "And when <span class='party-zmp'>tyrants</span> broke first wall <span class='text-tricolor'>three</span> white horses came charging down the valley.",
+      1: "And when <span class='party-zmp'>tyrants</span> broke first wall the first of <span class='white'> many angels </span> blew the first <span class='gol'> trumpeth </span> and <span class='white'> it </span> said come and see and <span class='party-bl'> we </span> saw and among them many horses each dedicated to one nation and among them were <span class='text-tricolor'>three</span> white horses.For <span class='text-tricolor'>they</span> said we have no nation for we bring <span class='party-rb'> the end </span> and we bring it near.And oh they are the ones who are charging down the valley.",
       2: "And when <span class='party-zmp'>tyrants</span> broke the second wall for the <span class='party-zmp'> first horse </span> rode forward and <span class='party-rb'> hell </span>followed with him.",
       3: "And when <span class='party-zmp'>tyrants</span> broke the third wall, the violence then came from the east for <span class='party-red'>the second horse</span> stepped forward and one of <span class='party-bl'>us </span> knew your sin is wrath.",
       4: "And when <span class='party-zmp'>tyrants</span> broke the fourth wall, the herd had grew large and now<span class='text-tricolor'> the lives of the few</span> now outweight the lives of many for world has grown weak and the weak must be culled.",
@@ -11196,6 +11498,7 @@ if (blResolved && !st._blResolvedSeen) {
   
   // Election & Events
   isElectionWeek: isElectionWeek,
+  resolveListNegotiation: resolveListNegotiation,
   runElection: runElection,
   checkCoalitionBreak: checkCoalitionBreak,
   generateElectionEventData: generateElectionEventData,
@@ -11326,6 +11629,7 @@ saveGame: function(st) {
   initiateReferendum: initiateReferendum,
   canInitiateReferendum: canInitiateReferendum,
   getAvailableReferendums: getAvailableReferendums,
+  
   checkPartyReferendumInitiatives: checkPartyReferendumInitiatives,
   checkAlternativeCoalition: checkAlternativeCoalition,
   applyAlternativeCoalition: applyAlternativeCoalition

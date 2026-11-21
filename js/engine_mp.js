@@ -1146,7 +1146,7 @@ function rotateAdvisorMP(S, factionId, postId, newAdvisorId) {
     var sup = current(st);
     var seats = sup.seats;
 
-    // Faction refuse-election override
+   
     var faction = null;
     if (D && D.FACTIONS) {
       for (var i = 0; i < D.FACTIONS.length; i++) {
@@ -1173,6 +1173,101 @@ function rotateAdvisorMP(S, factionId, postId, newAdvisorId) {
     st.history.push(snap);
     return snap;
   }
+
+function resolveListNegotiation(st, listChoice, rng) {
+  var notes = [];
+  st.pendingListNegotiation = false; 
+  
+  if (listChoice === 'none') {
+    st.electoralLists = {}; 
+    notes.push('You chose to run alone. Your votes will not be pooled.');
+  } 
+  else if (listChoice === 'zuf') {
+    var aff = st.affinity.zpf || 50;
+    if (aff >= 70) {
+      notes.push('The ZPF eagerly joins the Zalgrilian United Front! (No demands)');
+    } else if (aff >= 40) {
+      if (st.funds >= 15) {
+        st.funds -= 15;
+        notes.push('The ZPF joins the United Front. (-$15 campaign funding)');
+      } else {
+        notes.push('Not enough funds to meet ZPF demands. Running alone.');
+        st.electoralLists = {};
+        listChoice = 'none';
+      }
+    } else {
+      if (st.funds >= 30 && st.unity >= 5) {
+        st.funds -= 30; 
+        st.unity -= 5; 
+        st.flags.blockedMinistry = 'finance';
+        notes.push('The ZPF joins the United Front, but demands $30, Unity -5, and the Finance Ministry.');
+      } else {
+        notes.push('Not enough funds/unity to meet ZPF demands. Running alone.');
+        st.electoralLists = {};
+        listChoice = 'none';
+      }
+    }
+
+    if (listChoice === 'zuf') {
+      if (!st.electoralLists) st.electoralLists = {};
+      st.electoralLists['ZMP'] = 'zalgrilian_united_front';
+      st.electoralLists['zpf'] = 'zalgrilian_united_front';
+    }
+  }
+  else if (listChoice === 'mayans') {
+    var affRed = st.affinity.red || 50;
+    var affRb = st.affinity.rb || 50;
+    var minAff = Math.min(affRed, affRb);
+    
+    if (minAff >= 70) {
+      notes.push('RED and RB join the List of Old Mayans! (No demands)');
+    } else if (minAff >= 40) {
+      if (st.funds >= 20) {
+        st.funds -= 20;
+        notes.push('RED and RB join the List of Old Mayans. (-$20 campaign funding)');
+      } else {
+        notes.push('Not enough funds to meet RED/RB demands. Running alone.');
+        st.electoralLists = {};
+        listChoice = 'none';
+      }
+    } else {
+      if (st.funds >= 40 && st.unity >= 10) { 
+        st.funds -= 40; 
+        st.unity -= 10; 
+        notes.push('RED and RB join the List of Old Mayans, but demand $40 and Unity -10.');
+      } else {
+        notes.push('Not enough funds/unity to meet RED/RB demands. Running alone.');
+        st.electoralLists = {};
+        listChoice = 'none';
+      }
+    }
+
+    if (listChoice === 'mayans') {
+      if (!st.electoralLists) st.electoralLists = {};
+      st.electoralLists['ZMP'] = 'old_mayans';
+      st.electoralLists['red'] = 'old_mayans';
+      st.electoralLists['rb'] = 'old_mayans';
+    }
+  }
+  
+  // After resolving, immediately run the election
+  var electionNotes = runElection(st, rng);
+  notes = notes.concat(electionNotes);
+  
+  var electionData = generateElectionEventData(st, rng);
+  st.pendingEvent = {
+    id: 'election_' + st.week,
+    week: st.week,
+    title: 'ELECTION DAY - ' + getElectionLabel(st.electionCycle || 0),
+    body: 'The council elections have been held. ' + D.SEATS + ' seats were contested. ' + D.MAJORITY + ' needed for a majority.',
+    isElection: true,
+    electionData: electionData,
+    choices: []
+  };
+  
+  st.log.push('Week ' + st.week + ': ELECTION DAY - Results announced');
+  return notes;
+}
 
   function runElection() {
     var cur = current(state);
@@ -2637,7 +2732,7 @@ function rotateAdvisorMP(S, factionId, postId, newAdvisorId) {
     if (eff.debate)                 notes = notes.concat(runDebate(st, eff.debate, rng));
     if (eff.presidentialSdahh)      notes = notes.concat(resolvePresidentialSdahh(st, eff.presidentialSdahh, rng));
     if (eff.presidentialResultsSdahh) {
-      // Real resolution happens in resolvePresidentialElection()
+      // Real resolution happens in PresidentialElection()
       notes.push('Presidential election results are being counted.');
     }
 

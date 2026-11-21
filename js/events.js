@@ -34,44 +34,85 @@
     var electionNum = (st.electionCycle || 0) + 1;
     
     var partyRows = [];
-    var allPids = Object.keys(cur.totals);
-    allPids.sort(function(a, b) {
-      return (cur.totals[b] || 0) - (cur.totals[a] || 0);
-    });
-    
-    allPids.forEach(function(pid) {
-      if (pid === 'other') return;
-      var p = window.Engine.getParty(pid);
-      if (!p) return;
+    var listTotals = {};
+    var listSeats = {};
+    var prevListTotals = {};
+    var prevListSeats = {};
+
+    // 1. Calculate current List Totals and Seats
+    for (var pid in cur.totals) {
+      if (pid === 'other') continue;
+      var listId = (st.electoralLists && st.electoralLists[pid]) ? st.electoralLists[pid] : pid;
       
-      var voteShare = cur.totals[pid] || 0;
-      var seatCount = seats[pid] || 0;
-
-      // --- FIX FOR ZALIAN LIST SEATS ---
+      if (!listTotals[listId]) listTotals[listId] = 0;
+      if (!listSeats[listId]) listSeats[listId] = 0;
+      
+      listTotals[listId] += cur.totals[pid] || 0;
+      
+      var pSeats = seats[pid] || 0;
       if (pid === 'zalian_list') {
-        seatCount = (seats['zap'] || 0) + (seats['zlp'] || 0) + (seats['other_zalian'] || 0);
+        pSeats = (seats['zap'] || 0) + (seats['zlp'] || 0) + (seats['other_zalian'] || 0);
       }
+      listSeats[listId] += pSeats;
+    }
 
-      var prevVote = prev ? (prev.totals[pid] || 0) : voteShare;
-      var prevSeat = prev ? (prev.seats[pid] || 0) : seatCount;
-
-      if (prev && pid === 'zalian_list') {
-        prevSeat = (prev.seats['zap'] || 0) + (prev.seats['zlp'] || 0) + (prev.seats['other_zalian'] || 0);
+    // 2. Calculate Previous List Totals and Seats (if prev exists)
+    if (prev) {
+      for (var pid in prev.totals) {
+        if (pid === 'other') continue;
+        var listId = (st.electoralLists && st.electoralLists[pid]) ? st.electoralLists[pid] : pid;
+        if (!prevListTotals[listId]) prevListTotals[listId] = 0;
+        if (!prevListSeats[listId]) prevListSeats[listId] = 0;
+        
+        prevListTotals[listId] += prev.totals[pid] || 0;
+        
+        var pSeats = prev.seats[pid] || 0;
+        if (pid === 'zalian_list') {
+          pSeats = (prev.seats['zap'] || 0) + (prev.seats['zlp'] || 0) + (prev.seats['other_zalian'] || 0);
+        }
+        prevListSeats[listId] += pSeats;
       }
+    }
+
+    // 3. Build the rows for the UI
+    for (var listId in listTotals) {
+      var p = getParty(listId);
+      
+      var listName = p ? p.short : listId;
+      var listColor = p ? p.color : '#888';
+      
+      if (listId === 'zalgrilian_united_front') { listName = 'Zalgrilian United Front'; listColor = '#226903'; }
+      else if (listId === 'old_mayans') { listName = 'List of Old Mayans'; listColor = '#7e23b3'; }
+      else if (listId === 'zalian_list') { listName = 'Zalian List'; listColor = '#d97706'; }
+      else if (listId =='rgb_united_front') { listName = 'List for democracy'; listColor = '#ffffff'; }
+
+      var voteShare = listTotals[listId];
+      var seatCount = listSeats[listId];
+      var prevVote = prev ? (prevListTotals[listId] || 0) : voteShare;
+      var prevSeat = prev ? (prevListSeats[listId] || 0) : seatCount;
+
       var voteChange = voteShare - prevVote;
       var seatChange = seatCount - prevSeat;
-      
+
+      var partiesInList = [];
+      if (st.electoralLists) {
+        for (var k in st.electoralLists) {
+          if (st.electoralLists[k] === listId) partiesInList.push(k.toUpperCase());
+        }
+      }
+
       partyRows.push({
-        id: pid,
-        short: p.short,
-        color: p.color,
+        id: listId,
+        short: listName,
+        color: listColor,
         voteShare: voteShare,
         voteChange: voteChange,
         seatCount: seatCount,
-        seatChange: seatChange
+        seatChange: seatChange,
+        partiesInList: partiesInList
       });
-    });
-    
+    }
+
     var othersVote = cur.totals.other || 0;
     var prevOthers = prev ? (prev.totals.other || 0) : othersVote;
     partyRows.push({
@@ -81,7 +122,8 @@
       voteShare: othersVote,
       voteChange: othersVote - prevOthers,
       seatCount: null,
-      seatChange: null
+      seatChange: null,
+      partiesInList: []
     });
     
     partyRows.sort(function(a, b) { return b.voteShare - a.voteShare; });
@@ -96,7 +138,20 @@
     
     var coalitions = [];
     
-    var zmp_semp = mySeats + getSeats('semp');
+    // If the list itself has a majority, add it as the primary option
+    if (listSeats >= D.MAJORITY) {
+      coalitions.push({
+        key: 'list_majority',
+        name: 'Your Electoral List',
+        combo: ['ZMP'].concat(listPartners),
+        seats: listSeats,
+        willing: 100,
+        description: 'Your electoral list alone has secured a majority. You do not need a coalition.'
+      });
+    }
+
+    // Use listSeats for the rest of the math, not mySeats
+    var zmp_semp = listSeats + getSeats('semp');
     if (zmp_semp >= D.MAJORITY) {
       coalitions.push({
         key: 'zalgrilian',
@@ -882,8 +937,8 @@
     {
       id: 'battle_cauf',
       week: 14,
-      title: ' The First Battle of Ca\'uf',
-      body: 'The Field of Ca\'uf has erupted! The IIA and Black League are locked in a brutal struggle for control of the student council\'s agenda. The fighting has spilled into the hallways, and both sides are demanding your support. Your decision will shape the balance of power for months to come.',
+      title: ' The Battle of Ca\'uf',
+      body: 'The Field of Ca\'uf is now home to a massive standoff! The IIA and Black League are fighting to win over more people to <span class="party-iia">their</span> <span class="party-bl">side</span>.Now <span class="party-zmp">we find ourselves in the role of kingmaker</span>.<span class="party-zmp">We</span> could exploit this .And either try to help IIA winning their favours or send <span class="party-zmp">dzehurjaca</span> alone to act as a peacemaker.',
       choices: [
         { 
           text: 'Send help to IIA. They are the lesser evil.',
@@ -962,7 +1017,7 @@
       id: 'battle_cauf_2',
       week: 17,
       title: ' The Second Battle of Ca\'uf - The Great Defense',
-      body: 'The Black League has regrouped and returned with twice the strength! The Field of Ca\'uf is once again a battlefield. This time, the stakes are higher than ever. The Black League seeks to crush the IIA and establish dominance over the student council. Your decision now will determine the fate of the school for years to come.',
+      body: 'The Black League has regrouped and is once more pushing the IIA The Field of Ca\'uf is once again a battlefield.<span class="party-zmp">The Dzehurjaca </span> says they are ready.But BL has too many soliders <span class="party-zmp"> we </span> will be defending.The IIA doesen t matter any more it is only a question what are we fighting for? Is it <span class="party-iia"> favours and democracy </span> or is it <span class="party-zmp"> just our strength to prove and our </span> <span class="pride"> pride </span>. The <span class="party-zmp"> bartender\'s  </span> face is pale and dry he knows we won\'t see one more <span class="ro16"> dawn </span> he sees our end a <span class="party-bl"> tragic fall </span> but we see <span class="gol"> glory </span> forever more. So here is our final speech the <span class="party-zmp"> king </span> says.<span class="party-zmp">We </span> might not see tomorrow\'s light and be just a <span class="ro16"> memory swept away </span>.For do you remember <span class="ro16"> The leaders of 16th </span> we are no different than them.So if this all that <span class="party-zmp"> we </span> have left of <span class="party-zmp"> our </span> purpose we kept.Hold this ground like it\'s <span class="party-zmp"> your </span> life we chose the way we would <span class="party-rb"> die </span> .',
       choices: [
         { 
           text: 'Send help to IIA. We must stop the Black League!',
@@ -1005,7 +1060,7 @@
   id: 'last_of_us',
   week: 22, // Make sure this matches your timeline
   title: 'The Last of Us',
-  body: 'The Black League has massed its forces for a final assault on Ca\'uf. We lost the last battle, and our backs are against the wall. If they break through here, the school falls. The IIA is begging for your support, but the Black Legion outnumbers us. This is the decisive battle.',
+  body: 'As expected <span class="party-bl"> The Black League </span> has absolutely  destroyed us at Ca\'uf. We are losing now let <span class="party-zmp> us </span> use tactics of <span class="party-rb"> The Great War of freedom </span>. If we lose <span class="party-zmp"> Claudio de Capitalia </span> we are done for. <span class="party-zmp"> We shall </span> play <span class="ro16"> Guerrias </span> once more.But shall <span class="party-zmp">We be victorious. Zalgrilia </span> lives to see another day.May God save us all.I mean look at it First Great War , <span class="party-zmp"> Zalgrilian </span> war of succesion we survived them but <span class="pride"> they </span> only brought us closer to the edge and that is where we are.<span class="unb">The Edge</span>',
   
   // THIS IS THE KEY:
   condition: function(st) { 
@@ -1014,7 +1069,7 @@
 
   choices: [
     {
-      text: 'Call all allies. (Fight together with the IIA and Wein.)',
+      text: 'Call all allies. (Fight together with the IIA)',
       note: 'Requires strong paramilitaries and good relations.',
       effects: { battle3: 'call_allies' }
     },
@@ -1029,22 +1084,15 @@
     {
   id: 'last_dance',
   week: 22,
-  title: ' The Last Dance - Victory Lap',
-  body: 'The Black League is on the defensive! Having won the Second Battle of Ca\'uf, the ZMP and its allies now have the momentum. The Black League is retreating, but they are not yet broken. Will you pursue them and destroy them completely, or show mercy?',
+  title: '<span class="party-zmp"> All </span> troops attack',
+  body: '<span class="party-bl">The Black League </span> lost the last battle They were <span class="party-rb"> 3 </span> to <span class="party-zmp"> 1 </span> Yet <span class="party-bl"> they </span> stil lost.But it seems you can not <span class="party-iia"> cure </span> <span class="pride"> stupidity </span> can you?Secularists:Anyhow now we are faced with a quesion do we <span class="party-iia"> call allies </span> also king we might use <span class="party-red"> arbiter von Wien </span> if we sent them help.Zalgrilianists:<span class="party-zmp">.- .-. -... . .. - . .-. / -. --- - / .- .-. -... .. - . .-. / -.-- --- ..- / .- -... ... --- .-.. ..- - . / -.. ..- -- -... ---</span>.Jihadists:<span class="party-zpf"> we </span> agree with Zalgrilianists for once.Secularists: We don\'t know what that means but we might call them given that we worked on our favours or must ZMP stay pure.But we know only one thing <span class="party-bl"> The Black League </span> ends tonight. <span class="party-zmp"> Lang Livela Mekrusa Zalgrilia </span>',
   choices: [
     { 
-      text: ' Call Wein for help', 
-      note: 'Requires 70+ Wein relations. High chance of victory.',
+      text: ' Call Arbiter von Wein for help', 
       effects: { battle4: 'finish_them' }
     },
     { 
-      text: ' Show mercy', 
-      note: 'Let them retreat. They may return.',
-      effects: { battle4: 'show_mercy' }
-    },
-    { 
-      text: ' Go alone!', 
-      note: 'Prove ZMP strength. No foreign aid. Highest risk, highest reward.',
+      text: ' Go alone ZMP shall stay pure!', 
       effects: { battle4: 'go_alone' }
     }
   ],

@@ -1384,6 +1384,7 @@ ol.ideology > li:focus-visible, ul.choices li:focus-visible, header#top nav butt
 .white   { color: #ffffff !important; font-weight: 700; }
 .unb {color: #0d4422 !important; font-weight: 700;}
 .una {color: #32ff80 !important; font-weight: 700;}
+.gol {color: #f3db04 !important; font-weight: 700;}
 
 
 /* Fix dark mode visibility for Black and Gray parties */

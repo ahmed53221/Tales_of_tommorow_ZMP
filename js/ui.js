@@ -312,10 +312,18 @@ var UI = (function () {
     
     E.endWeek(st, rng);
     
-
-
     if (st && st.week % 5 === 0 && st.week > 1) {
       autoSave();
+    }
+    
+    // --- ROUTING ---
+    if (st && st.pendingListNegotiation) {
+      scene = 'list_negotiation';
+    } else if (st && st.pendingEvent) {
+      scene = 'event';
+      playSpecificEventMusic(st.pendingEvent.id, st.pendingEvent.title);
+    } else {
+      scene = 'week';
     }
     
     if (st && st.endingData && 
@@ -334,8 +342,7 @@ var UI = (function () {
       }
     }
     
-    scene = 'week';
-    renderAll();
+    renderAll(); // Only render once, at the end, after routing is complete.
   };
 
   api.selectMinistry = function(ministryId) {
@@ -1680,6 +1687,21 @@ if (c.ownerName && !c.isHQ) {
     renderAll();
   };
 
+
+  api.resolveListNegotiation = function(listChoice) {
+    // 1. Set the electoral lists (this clears st.pendingListNegotiation)
+    var notes = E.resolveListNegotiation(st, listChoice, rng);
+    notes.forEach(function(n) { toast(n); });
+    
+    // 2. NOW run the election. Because you are still on the election week,
+    // E.endWeek will skip the negotiation and run your 80-line election block.
+    E.endWeek(st, rng);
+    
+    // 3. Show the results
+    scene = 'event'; 
+    renderAll();
+  };
+
   api.pickChoice = function (i) {
     var ev = st.pendingEvent;
     if (!ev) {
@@ -1693,6 +1715,25 @@ if (c.ownerName && !c.isHQ) {
     }
     
     var c = ev.choices[i];
+    st.eventDone[ev.id] = true;
+    st.pendingEvent = null; // Clear the negotiation event before applying effects
+    
+    var notes = E.applyEffects(st, c.effects, rng);
+
+    if (st.flags && st.flags.civilWarStarted && !st.civilWar &&
+        window.CivilWar && typeof window.CivilWar.newWar === 'function') {
+      window.CivilWar.newWar(st);
+    }
+    st.log.push('Week ' + st.week + ': ' + ev.title + ' — ' + c.text);
+    notes.forEach(function (n) { st.log.push('  ' + n); });
+    if (notes.length) { toast(notes.join(' ')); }
+
+    // --- NEW: IF THE ELECTION WAS TRIGGERED, SHOW IT INSTEAD OF ADVANCING ---
+    if (st.pendingEvent && st.pendingEvent.isElection) {
+      scene = 'event';
+      renderAll();
+      return;
+    }
 
     if (c.effects && c.effects.prophecyHalt) {
       st.prophecy.halted = true;
@@ -3075,15 +3116,46 @@ if (c.ownerName && !c.isHQ) {
   }
 
   api.advanceFromElection = function () {
-    console.log('advanceFromElection called, current week:', st.week);
-    
     if (st.pendingEvent && st.pendingEvent.id) {
-      st.eventDone[st.pendingEvent.id] = true; // <-- Prevents the same event from firing again
+      st.eventDone[st.pendingEvent.id] = true;
     }
     
     st.pendingEvent = null;
-    st.week += 1;
     
+    // --- NEW: Check if the list has a majority ---
+    var totalListSeats = st.seats[E.getPlayerPartyId(st)] || 0;
+    if (st.electoralLists && st.electoralLists['ZMP']) {
+      var listId = st.electoralLists['ZMP'];
+      for (var k in st.electoralLists) {
+        if (st.electoralLists[k] === listId && k !== 'ZMP') {
+          totalListSeats += st.seats[k] || 0;
+        }
+      }
+    }
+    
+    // If the list has a majority, auto-form the government
+    if (totalListSeats >= D.MAJORITY) {
+      var listPartners = [];
+      if (st.electoralLists && st.electoralLists['ZMP']) {
+        var listId = st.electoralLists['ZMP'];
+        for (var k in st.electoralLists) {
+          if (st.electoralLists[k] === listId && k !== 'ZMP') {
+            listPartners.push(k);
+          }
+        }
+      }
+      st.coalitionPartners = listPartners;
+      st.coalitionStability = 100;
+      
+      toast('Your electoral list has secured a majority! You form the government.');
+      st.week += 1;
+      E.snapshot(st, 'Week ' + st.week);
+      scene = 'week';
+      renderAll();
+      return;
+    }
+
+    st.week += 1;
     E.snapshot(st, 'Week ' + st.week);
     
     var ev = eventForWeek(st.week);
@@ -3391,9 +3463,12 @@ if (c.ownerName && !c.isHQ) {
     var hasMajority = data.hasMajority || false;
     var electionNum = data.electionNum || 1;
     
-    var detailedResults = (ev.electionData && ev.electionData.detailed) 
+        var detailedResults = (ev.electionData && ev.electionData.detailed) 
         ? ev.electionData.detailed 
         : E.generateDetailedElectionResults(st, rng);
+        
+    // --- NEW: Get the winner directly from the List data ---
+    var topList = (data.partyRows && data.partyRows.length > 0) ? data.partyRows[0] : { short: 'Unknown', id: 'Unknown', voteShare: 0 };
     
     var html = '';
     
@@ -3403,8 +3478,8 @@ if (c.ownerName && !c.isHQ) {
     html += '<div class="result-box" style="border:2px solid #ffd700;background:rgba(255,215,0,0.05);margin-bottom:15px;">';
     html += '<div style="text-align:center;">';
     html += '<div style="font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:0.1em;"> Winner</div>';
-    html += '<div style="font-size:2rem;font-weight:bold;color:#ffd700;">' + esc(detailedResults.winner || 'Unknown') + '</div>';
-    html += '<div style="font-size:1rem;color:#aaa;">' + esc(detailedResults.winnerParty || '') + ' — ' + detailedResults.winnerVotes + '%</div>';
+    html += '<div style="font-size:2rem;font-weight:bold;color:#ffd700;">' + esc(topList.short) + '</div>';
+    html += '<div style="font-size:1rem;color:#aaa;">' + esc(topList.id) + ' — ' + Math.round(topList.voteShare) + '%</div>';
     if (detailedResults.secondPlace) {
       html += '<div style="font-size:0.8rem;color:#888;margin-top:5px;">Runner-up: ' + esc(detailedResults.secondPlace) + ' (' + detailedResults.secondParty + ') — ' + Math.round(detailedResults.margin) + '% behind</div>';
     }
@@ -3461,7 +3536,8 @@ if (c.ownerName && !c.isHQ) {
         return;
       }
 
-      if (st.electoralLists && (row.id === 'zap' || row.id === 'zlp' || row.id === 'zi')) {
+      // Skip parties that are part of any electoral list (except the list itself)
+      if (st.electoralLists && st.electoralLists[row.id]) {
         return; 
       }
       
@@ -3477,7 +3553,15 @@ if (c.ownerName && !c.isHQ) {
       var isBL = row.id === 'bl';
       
       html += '<tr style="' + (isZMP ? 'background:rgba(95,174,60,0.1);' : '') + (isBL ? 'background:rgba(20,20,20,0.5);' : '') + '">';
-      html += '<td><span class="swatch" style="background:' + row.color + ';width:12px;height:12px;display:inline-block;border:1px solid #333;margin-right:6px;"></span>' + esc(row.short) + '</td>';
+      html += '<td>';
+      html += '<span class="swatch" style="background:' + row.color + ';width:12px;height:12px;display:inline-block;border:1px solid #333;margin-right:6px;"></span>';
+      html += '<b>' + esc(row.short) + '</b>';
+      
+      // If it's a coalition, list the sub-parties underneath
+      if (row.partiesInList && row.partiesInList.length > 0) {
+        html += '<br><span style="font-size:0.75rem;color:#aaa;margin-left:18px;">(' + row.partiesInList.join(' + ') + ')</span>';
+      }
+      html += '</td>';
       html += '<td class="' + voteChangeClass + '" style="text-align:right;font-weight:bold;">' + fmt(row.voteShare) + '%</td>';
       html += '<td class="' + voteChangeClass + '" style="text-align:right;">' + voteChangeStr + '</td>';
       html += '<td style="text-align:right;font-weight:bold;">' + seatDisplay + '</td>';
@@ -3821,7 +3905,7 @@ if (c.ownerName && !c.isHQ) {
     else if (eventId === 'battle3' || t.includes('last of us')) {
       playMusic('battle3.mp3');
     } 
-    else if (eventId === 'battle4' || t.includes('last dance')) {
+    else if (eventId === 'last_dance' || t.includes('last dance')) {
       playMusic('battle4.mp3');
     } 
     else if (eventId === 'presidential_election' || t.includes('presidential')) {
@@ -3882,7 +3966,7 @@ if (c.ownerName && !c.isHQ) {
     }).join('');
     
     return imageHtml +
-      '<h2 class="scene-title">' + esc(ev.title) + '</h2>' +
+      '<h2 class="scene-title">' + ev.title + '</h2>' +
       '<p class="lead">' + ev.body + '</p>' + 
       '<ul class="choices">' + items + '</ul>';
   }
@@ -5646,6 +5730,57 @@ api.sabotageCell = function() {
   return viewConstitutionalResult();
 }
 
+
+  function viewListNegotiation() {
+    var html = '';
+    html += '<h2 class="scene-title">🗳️ ELECTION PREQUEL: THE LISTS</h2>';
+    html += '<p class="lead">The election is here. Before the votes are counted, we must decide if we run alone or pool our votes with allies.</p>';
+    
+    var zpfAff = st.affinity.zpf || 50;
+    var zpfDemandText = zpfAff >= 70 ? "Eager to join. No demands." : (zpfAff >= 40 ? "Demands $15 for campaign funding." : "Demands $30, Unity -5, and the Finance Ministry!");
+    
+    var redAff = Math.min(st.affinity.red || 50, st.affinity.rb || 50);
+    var mayanDemandText = redAff >= 70 ? "Eager to join. No demands." : (redAff >= 40 ? "Demands $20 for campaign funding." : "Demands $40 and Unity -10.");
+
+    var rbAff = Math.min(st.affinity.red || 50, st.affinity.rb || 50);
+    var rgbDemandText = rbAff >= 70 ? "Eager to join. No demands." : (rbAff >= 40 ? "Demands $20 for campaign funding." : "Demands $40 and Unity -10.");
+
+    html += '<div class="result-box" style="margin-bottom:15px; border:2px solid #ffd700;">';
+    html += '<h3 style="color:#ffd700; text-align:center;">The Coalition Table</h3>';
+    html += '<div style="display:flex; justify-content:space-around; margin:15px 0;">';
+    html += '<div style="text-align:center;"><b style="color:#5fae3c; font-size:1.2rem;">ZMP</b><br><span style="font-size:0.8rem; color:#888;">Running Alone</span></div>';
+    html += '<div style="text-align:center;"><b style="color:#006400; font-size:1.2rem;">ZPF</b><br><span style="font-size:0.8rem; color:#888;">' + zpfDemandText + '</span></div>';
+    html += '<div style="text-align:center;"><b style="color:#cc0000; font-size:1.2rem;">RED + RB</b><br><span style="font-size:0.8rem; color:#888;">' + mayanDemandText + '</span></div>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="result-box" style="background:rgba(255,255,255,0.05);">';
+    html += '<h4>Choose your electoral strategy:</h4>';
+    
+    html += '<button class="act" style="width:100%; text-align:left; margin-bottom:8px;" onclick="UI.resolveListNegotiation(\'none\')">';
+    html += '<b>Run Alone (ZMP)</b>';
+    html += '<span class="d" style="color:#aaa;">No demands. But if your support is below 3%, you risk being wiped off the ballot.</span>';
+    html += '</button>';
+
+    html += '<button class="act" style="width:100%; text-align:left; margin-bottom:8px;" onclick="UI.resolveListNegotiation(\'zuf\')">';
+    html += '<b>Form the Zalgrilian United Front (ZMP + ZPF)</b>';
+    html += '<span class="d" style="color:#aaa;">' + zpfDemandText + '</span>';
+    html += '</button>';
+
+    html += '<button class="act" style="width:100%; text-align:left;" onclick="UI.resolveListNegotiation(\'mayans\')">';
+    html += '<b>Form the List of Old Mayans (ZMP + RED + RB)</b>';
+    html += '<span class="d" style="color:#aaa;">' + mayanDemandText + '</span>';
+    html += '</button>';
+
+    html += '<button class="act" style="width:100%; text-align:left;" onclick="UI.resolveListNegotiation(\'rgb\')">';
+    html += '<b>Form the List for democracy (anti bl league)</b>';
+    html += '<span class="d" style="color:#aaa;">' + rgbDemandText + '</span>';
+    html += '</button>';
+    
+    html += '</div>';
+    return html;
+  }
+
   function generateAmbition(st, partyId) {
     var ambitions = [
       { 
@@ -5917,6 +6052,10 @@ api.sabotageCell = function() {
     if (scene === 'advisors')            { m.innerHTML = viewAdvisors(); return; }
     if (scene === 'ministry')            { m.innerHTML = viewMinistry(); return; }
     if (scene === 'achievements')        { m.innerHTML = viewAchievementsPage(); return; }
+    if (scene === 'list_negotiation') {
+      m.innerHTML = viewListNegotiation();
+      return;
+    }
     if (scene === 'minister_selection')  { m.innerHTML = viewMinisterSelection(); return; }
     if (scene === 'presidential_card')   { m.innerHTML = viewPresidentialCards(); return; }
     if (scene === 'putsch')              { m.innerHTML = viewPutsch(); attachPutschHandlers(); return; }
@@ -5925,6 +6064,7 @@ api.sabotageCell = function() {
     if (scene === 'constitutional_convention') { m.innerHTML = viewConstitutionalConvention(); return; }
     if (scene === 'white_league')             { m.innerHTML = viewWhiteLeague(); return; }
     if (scene === 'ai_referendum_prompt') { m.innerHTML = viewAIRefPrompt(); return; }
+    
 
     // ---- Zalgrilianist Kapp-style standoff (defined in zalgrilia.js) ----
     if (scene === 'king') {
@@ -7525,12 +7665,15 @@ api.sabotageCell = function() {
       toast(option.name + ' coalition formed!');
       
       var P = E.getPlayerPartyId(st);
+      st.coalitionPartners = [];
+      
+      // --- NEW: Add all combo parties, including list partners ---
       option.combo.forEach(function (pid) {
         var targetPid = (pid === 'Zalian List') ? 'zalian_list' : pid.toLowerCase();
-        if (pid !== P && pid !== 'ZMP') {
-          var p = party(pid.toLowerCase());
-          if (p && st.coalitionPartners.indexOf(pid.toLowerCase()) === -1) {
-            st.coalitionPartners.push(pid.toLowerCase());
+        if (targetPid !== P.toLowerCase() && targetPid !== 'zmp') {
+          var p = party(targetPid);
+          if (p && st.coalitionPartners.indexOf(targetPid) === -1) {
+            st.coalitionPartners.push(targetPid);
             st.log.push('Week ' + st.week + ': ' + p.name + ' joins the coalition.');
           }
         }
