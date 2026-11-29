@@ -123,8 +123,6 @@ window.UIMP = (function () {
               '<button id="tab-poll"        onclick="UIMP._setTab(\'poll\')">Poll</button>' +
               '<button id="tab-seats"       onclick="UIMP._setTab(\'seats\')">🪑 Seats</button>' +
               '<button id="tab-hist"        onclick="UIMP._setTab(\'hist\')"> Trend</button>' +
-              '<button id="tab-congress"    onclick="UIMP._setTab(\'congress\')"> Congress</button>' +
-              '<button id="tab-ambitions"   onclick="UIMP._setTab(\'ambitions\')">🎯 Ambitions</button>' +
               '<button id="tab-news"        onclick="UIMP._setTab(\'news\')">📰 News</button>' +
               '<button id="tab-cells"       onclick="UIMP._setTab(\'cells\')">🗺️ Hunt Cells</button>' +
               '<button id="tab-cabinet"     onclick="UIMP._setTab(\'cabinet\')"> Cabinet</button>' +

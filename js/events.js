@@ -280,16 +280,17 @@
     {
       id: 'red_walkers', week: 5, handler: 'any',
       title: 'The Red Walkout',
-      body: 'The Red Front has called a walkout in the eastern districts where their support is highest. Half the students in three wings have not come to school. The faculty senate is meeting. The council is sitting. Everyone is waiting to see whether the ZMP joins the walkout or lets it burn out.',
+      body: 'The Red Front has called a protest in part called <span class="ro16"> Western kingdoms </span>.Protest is themed around <span class="party-zpf"> anti </span> <span class="party-zmp"> Zalgrilian </span> immigration into their country.Now is our time to play do we condemn <span class="party-zmp"> our countrymen </span> for <span class="party-iia"> democracy and stability </span> or do we support our people.Now is time to choose <span class="party-iia"> stability </span> or <span class="party-zmp"> Zalgrilia </span> .',
       choices: [
-        { text: 'March with the Red Front. Commit the party.',
+        { text: 'Condemn our people.',
           
-          effects: { demo: { buskids: 6, freshmen: 5, gamers: 3 }, faculty: -10, unity: 5, momentum: 5,
-            affinity: { red: 20, rb: 15, iia: -8, zpf: -10, bl: -5 },
+          effects: { demo: { buskids: -6, freshmen: -5, gamers: -15 }, faculty: -10, unity: 5, momentum: 5,
+            affinity: { red: 20, rb: 15, iia: 8, zpf: -10 },
             setFlags: { marchedWithRed: true } } },
-        { text: 'Do nothing. Watch.',
+        { text: 'Forever Free. Forever <span class="party-zmp"> Zalgrilia </span>.',
         
-          effects: { momentum: -3, unity: -2, setFlags: { marchedWithRed: false } } }
+          effects: { demo: { buskids: 10, freshmen: 6, gamers: 15 }, momentum: 5,unity: -2,
+          affinity: { red: -5, rb: -5, iia: -2, zpf: 10 }, setFlags: { marchedWithRed: false } } }
       ]
     },
 
@@ -884,18 +885,16 @@
       id: 'musical',
       week: 6,
       title: 'The Spring Musical Budget',
-      body: 'Drama needs $600 for set construction. Athletics needs $600 for new away-game jerseys. There is $600.',
+      body: 'The <span class="party-pl"> music </span> people want money.<span class="party-zmp">We </span> tend to forget their name coz they mostly support PL and IIA.On other side we could try to found our own <span class="party-zmp">football club. </span> .',
       choices: [
-        { text: 'Fund the musical.',
-          effects: { demo: { arts: 9, honor: 2, athletes: -6 }, affinity: { sportica: -14 } } },
-        { text: 'Fund the jerseys.',
-          effects: { demo: { athletes: 9, freshmen: 1, arts: -7 }, affinity: { sportica: 16 } } },
-        { text: 'Split it down the middle and absorb the complaints.',
-          note: 'Nobody is happy. Nobody is furious.',
+        { text: 'Fund the music people they may support <span class="party-zmp"> us </span> over <span class="party-iia"> centre </span> someday .',
+          effects: { demo: { arts: 15, honor: 2, athletes: -9 } } },
+        { text: 'Fund the club.Now important question what will we call it.Ah the balkanians have a suggestion  <span class="party-zmp"> Zalgrilska milicija. </span>',
+          effects: { demo: { athletes: 20, freshmen: 1, arts: -10 }, affinity: { sportica: 16 } } },
+        { text: 'Split it down the middle and absorb the complaints.We shall fund club later.',
           effects: { demo: { arts: 2, athletes: 2, honor: -1 }, unity: 4, momentum: -1 } },
         { text: 'Hold a joint fundraiser instead. Both, later.',
-          note: 'Costs you time and volunteers.',
-          effects: { demo: { arts: 4, athletes: 4 }, vol: -3, funds: -10, unity: 3 } }
+          effects: { demo: { arts: -4, athletes: -4 }, vol: -3, funds: 100, unity: 3 } }
       ]
     },
     
