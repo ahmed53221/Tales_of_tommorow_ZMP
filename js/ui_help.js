@@ -1,24 +1,5 @@
-// ui_mp_extras.js — Multiplayer UI extensions.
-//
-// Load AFTER ui_mp.js.
-//
-// Contents:
-//   1.  Helpers (party lookup, faction lookup, escape)
-//   2.  Toast (mirrors UIMP's private toast)
-//   3.  Identity helper (which faction am I?)
-//   4.  Congress — per-faction policy tree
-//   5.  Ambitions — rival party objectives
-//   6.  Cells — crush discovered Black League cells
-//   7.  Newspaper — student paper with MP flavour
-//   8.  Cabinet — full ministry view with actions
-//   9.  Coalition formation — leader picks partners
-//   10. Election results — reads lastElection
-//   11. Presidential cards — draw one per week
-//   12. Music helpers (green_and_white, arb)
-//   13. Briefing (overrides UIMP stub)
-//   14. Achievements — 20 MP-specific ones
-//   15. _setTab override — render tabs even in lobby
-//   16. Boot — seeds state, ticks congress/achievements
+
+
 
 (function () {
   'use strict';

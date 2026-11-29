@@ -6382,7 +6382,7 @@ api.sabotageCell = function() {
       .map(function (p) {
         return '<div class="poll-row"><span class="swatch" style="background:' + p.color +
           '"></span><span class="nm">' + esc(p.short) + '</span></div>' +
-          '<div class="stat sub" style="margin:0 0 6px 21px">' + esc(p.blurb) + '</div>';
+          '<div class="stat sub" style="margin:0 0 6px 21px">' + p.blurb + '</div>';
       }).join('');
 
     return '' +

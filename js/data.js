@@ -211,12 +211,14 @@ var MINISTER_FACTIONS = {
       id: 'semp', name: 'Spirit Front', short: 'SEMP', tag: 'SEMP', color: '#8fd06a',
       flagImg: 'img/semp.png',
       flag: { pattern: 'star', colors: ['#8fd06a', '#ffffff'], emblem: '★' },
-      blurb: 'Splintered off your party last spring. Still uses your old slogans.',
+      blurb: 'Splintered off your party last spring.They came of <span class="una">secular </span> faction.But voters did not follow them .',
       blurbs: {
-        ZMP:       'Former comrades. They took a third of our organisers and every banner we ever made. They still use our songs.',
+        ZMP:       'These radicals are no good .',
         BL:        'A pack of enthusiasts with no plan. They will follow whoever shouts loudest.',
         ZPF:       'Sentimental. They confuse enthusiasm for strategy.',
-        SEMP:      'This is us. The Spirit Front. We did not leave the ZMP — the ZMP left us.'
+        SEMP:      'This is us. The Spirit Front. We did not leave the ZMP — the ZMP left us.',ZALGRILIAN:'The Secularists that left <span class="party-zmp"> our </span> party they will come back as they have no <span class="party-iia"> real </span> <span class="party-zmp"> leadership </span> nor a <span class="party-bl"> stupid idea </span> to believe in   ',
+        SECURRO:   'Natural allies even tho they split they are <span class="party-zmp"> our brotherhood </span> .',
+        JIHADISTS: 'After splitting with us.They went too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.And now seem more like something <span class="party-red"> The Dajjal </span> would use.Then a force to spread <span class="unb"> Islam </span> with us.'
       },
       spirit: 10, gates: 7, coalition: 50,
       base: { athletes: 6, honor: 4, gamers: 6, arts: 6, freshmen: 6, seniors: 4, buskids: 4 }
@@ -226,30 +228,36 @@ var MINISTER_FACTIONS = {
       id: 'red', name: 'Red Front', short: 'RED', tag: 'RED', color: '#cc0000',
       flagImg: 'img/red.png',
       flag: { pattern: 'solid', colors: ['#cc0000'], emblem: '☭' },
-      blurb: 'The militant left. Free everything, revolution now, faculty is the enemy.',
+      blurb: 'The "left" but preety centrist as they are <span class="party-red"> local </span> party of <span class="ro16"> western kingdoms </span> They were also a part of <span class="ro16"> Leaders of 16th </span>.Apart from being part of old <span class="pride"> mayan brotherhood </span> There is not much that connects us  .',
       blurbs: {
         ZMP:       'Radicals. Useful in a crisis, dangerous in a coalition. They will turn on us the moment we compromise.',
         BL:        'Communist filth. They want to burn the school down and hand it to the cafeteria workers.',
         IIA:       'The militant left. Loud, principled, and completely uninterested in getting elected.',
         RED:       'This is us. The Red Front. The workers will not be saved by ballots — they will save themselves.',
         ZPF:       'Godless revolutionaries. They would abolish the school and call it liberation.',
-        REPUBLIA:  'Bolsheviks. They wave a red flag and call it progress.'
+        REPUBLIA:  'Bolsheviks. They wave a red flag and call it progress.',
+        ZALGRILIAN:'The Left.Even if <span class="party-zmp"> we </span> are against governing with <span class="party-red"> the left </span>.We might be open to this one as we were too part of old <span class="pride"> mayan brotherhood </span>   ',
+        SECURRO:   'Neultrals relations I guess we are ok.',
+        JIHADISTS: 'There will never be a <span class="text-tricolor"> coalition </span> with them as they are just some <span class="party-rb"> polytheists </span>.We might even need to call <span class="unb"> jihad against them.'
       },
       spirit: 2, gates: 2, coalition: 15,
       base: { athletes: 6, honor: 4, gamers: 10, arts: 8, freshmen: 6, seniors: 4, buskids: 8 }
     },
 
     {
-      id: 'iia', name: 'Independent Innovation Alliance', short: 'IIA', tag: 'IIA', color: '#2244dd',
+      id: 'iia', name: 'IIA Republic', short: 'IIA', tag: 'IIA', color: '#2244dd',
       flagImg: 'img/iia.png',
       flag: { pattern: 'diagonal', colors: ['#2244dd', '#ffffff'], emblem: '⚙' },
-      blurb: 'Tech-forward moderates. Wants the wifi filter dead and the 3D printer funded.',
+      blurb: 'The party of <span class="party-bl"> Old Dictatorship </span> <span class="party-zmp">We </span> and smaller <span class="party-zmp">pro Zalgrilian</span> wing overthrew them in <span class="party-iia"> IIaian war of independence</span>/<span class="party-zmp">The Great Zalgrilian Patriotic War</span> diminishing their government over <span class="ro16"> Quizonotros and Gvizonotros </span> and burning their <span class="party-iia"> Second temple </span> whatever that may be  .',
       blurbs: {
-        ZMP:       'Technocrats. Reasonable on the wifi, unreliable on everything else. They would sell the crown for a server rack.',
+        ZMP:       'The old dictatorship but now more <span class="party-zmp"> Zalgrilia frendly </span> We might coalition with them .',
         BL:        'The computer club. They think running a school is like running a spreadsheet.',
         IIA:       'This is us. We are the only party that thinks in systems. The rest think in slogans.',
         RED:       'Reformists. They want to fix the machine instead of breaking it. Cowards.',
-        ZPF:       'Moderates with a technical bent. Reliable on procedure, unreliable on faith.'
+        ZPF:       'Moderates with a technical bent. Reliable on procedure, unreliable on faith.',
+        ZALGRILIAN:'They are <span class="party-zmp"> frendly </span> but we are reluctant to  form a coaltion with them coz of our <span class="pride"> monarchy </span> vs <span class="party-zmp"> democracy </span> debate   ',
+        SECURRO:   'They are good maybe we form a coalition .',
+        JIHADISTS: 'They are too much <span class="party-iia"> democratic </span> and want to strafe from good <span class="unb"> Iqta </span> system.So they are <span class="party-zmp"> good people </span> but poorly guided.'
       },
       spirit: 4, gates: 2, coalition: 60,
       base: { athletes: 10, honor: 18, gamers: 24, arts: 12, freshmen: 14, seniors: 12, buskids: 10 }
@@ -263,7 +271,10 @@ var MINISTER_FACTIONS = {
       blurbs: {
         ZMP:       'Charming and useless. Good for a rally, hopeless in a committee.',
         BL:        'The pep squad. They turn everything into a pageant and call it politics.',
-        IIA:       'Enthusiastic. Low-information. Occasionally right by accident.'
+        IIA:       'Enthusiastic. Low-information. Occasionally right by accident.',
+        ZALGRILIAN:'The Secularists that left <span class="party-zmp"> our </span> party they will come back as they have no <span class="party-iia"> real </span> <span class="party-zmp"> leadership </span> nor a <span class="party-bl"> stupid idea </span> to believe in   ',
+        SECURRO:   'Natural allies even tho they split they are <span class="party-zmp"> our brotherhood </span> .',
+        JIHADISTS: 'After splitting with us.They went too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.And now seem more like something <span class="party-red"> The Dajjal </span> would use.Then a force to spread <span class="unb"> Islam </span> with us.'
       },
       spirit: 9, gates: 4, coalition: 65,
       base: { athletes: 12, honor: 6, gamers: 6, arts: 14, freshmen: 12, seniors: 6, buskids: 6 }
@@ -287,16 +298,16 @@ var MINISTER_FACTIONS = {
       id: 'bl', name: 'Black League', short: 'BL', tag: 'BL', color: '#141414',
       flagImg: 'img/bl.png',
       flag: { pattern: 'solid', colors: ['#141414'], emblem: '⚔' },
-      blurb: 'The detention bloc. Openly contemptuous of the council itself. Hostile.',
+      blurb: 'The full <span class="party-bl"> rascist and nazist </span> They are a meanace either way ',
       blurbs: {
-        ZMP:       'The enemy. They do not want to govern the school — they want to end it. Every vote we cast is a vote against them.',
+        ZMP:       'The enemies that want to destroy democracy',
         BL:        'This is us. The only party that understands that a school without order is a school without a future.',
         IIA:       'Fascists. They call themselves the League and dream of iron. They will be banned or they will win.',
         RED:       'The death squad. The bourgeoisie keeps them in reserve for the day the workers get too loud.',
         ZPF:       'A menace. They promise order and deliver terror. We must never sign a paper with them.',
-        ZALGRILIAN:'The Black League is what happens when monarchism forgets its manners. We are not them. We will never be them.',
-        SECURRO:   'The enemy of order. True order comes from the crown and the council, not from men in black shirts.',
-        JIHADISTS: 'They have the right enemies and the wrong methods. They will be crushed before we are.'
+        ZALGRILIAN:'The Black League is what happens when <span class="party-zmp"> you </span> do something and <span class="party-bl"> the neighbour </span> is <span class="party-rb"> envious </span>.They want to dismantle <span class="party-iia"> the government </span>.For a military junta.But they are weak.We may establish the <span class="pride"> monarchy </span> before them.',
+        SECURRO:   'The enemy of us devided in two groups <span class="party-bl"> the nazis </span>and Cultists that keep rambling about some <span class="party-red"> ten walls </span>.',
+        JIHADISTS: 'They are <span class="party-red"> enemy </span> of <span class="unb"> Islam </span>.They are <span class="party-rb">Iblis,Shaytan and The Dajjal worshipers </span> all at the same time.We the <span class="unb">True muslims </span> need to fight them till our Inevitable <span class="white"> Victory </span>.'
       },
       spirit: 6, gates: 8, coalition: 5,
       base: { athletes: 4, honor: 2, gamers: 6, arts: 4, freshmen: 4, seniors: 6, buskids: 4 }
@@ -410,9 +421,7 @@ var MINISTER_FACTIONS = {
     { ids: ['bl'] }
   ];
     
-  /* ---------------------------------------------------------------
-   * Government Actions - Available when ZMP is in power
-   * ------------------------------------------------------------- */
+  
   var GOV_ACTIONS = [
     { id: 'gov_investigate', name: ' Investigate Black League', ap: 2, budget: 12, vol: 3,
       desc: 'Look into Black League activities. Can destabilize them but risky.' },
@@ -428,9 +437,7 @@ var MINISTER_FACTIONS = {
       desc: 'Student welfare programs. Builds grassroots support.' }
   ]; 
 
-  /* ---------------------------------------------------------------
-   * Internal factions of the ZMP — the opening ideology question.
-   * ------------------------------------------------------------- */
+  
     var FACTIONS = [
     {
       id: 'secularists',
@@ -512,11 +519,7 @@ var MINISTER_FACTIONS = {
    * influence / dissident.
    * ------------------------------------------------------------- */
   var ADVISORS = [
-  /* =========================================================
-   * The Party Ruler — one per ideology, chosen at match start.
-   * Only the entry whose faction matches the player's appears
-   * in the advisor panel.
-   * ========================================================= */
+  
   {
     id: 'ahmad_vi',
     name: 'Ahmad VI',
@@ -558,12 +561,7 @@ var MINISTER_FACTIONS = {
     traits: ['the_demagogue', 'ideological_crusader']
   },
 
-  /* =========================================================
-   * Cabinet and court — always available once the party is in
-   * government, regardless of faction. These are the figures
-   * that fill the four advisor posts (ruler, finance, radical,
-   * security).
-   * ========================================================= */
+ 
   {
     id: 'bojkanic',
     name: 'Bojkanic',
