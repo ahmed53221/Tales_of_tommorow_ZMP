@@ -169,10 +169,10 @@ var MINISTER_FACTIONS = {
    * ------------------------------------------------------------- */
   var PARTIES = [
     {
-      id: 'ZMP', name: 'Student Union Coalition', short: 'ZMP', tag: 'ZMP',
+      id: 'ZMP', name: 'Zalgrilian monarchist party', short: 'ZMP', tag: 'ZMP',
       color: '#5fae3c', player: true,
       flagImg: 'img/Zalgrilia.png',
-      flag: { pattern: 'tricolor', colors: ['#5fae3c', '#ffffff', '#2a5c2a'], emblem: '✊' },
+      flag: { pattern: 'tricolor', colors: ['#5fae3c', '#ffffff', '#2a5c2a'], emblem: '' },
       blurb: 'Your big tent. Four squabbling factions under one banner.',
       blurbs: {
         ZMP:       'This is us. Four squabbling factions held together because the alternative is worse. We are the only party that can govern.',
@@ -180,16 +180,16 @@ var MINISTER_FACTIONS = {
         IIA:       'A cartel of traditionalists dressed as progressives. They talk about reform and then vote for the crown.',
         RED:       'The governing bloc of the bourgeoisie. They protect the crown, protect the faculty, and leave the workers with nothing.',
         ZPF:       'Our rivals on the right. Moderate, acceptable, too cautious. They could govern, if they had the stomach.',
-        ZALGRILIAN:'The unworthy heirs of a movement they do not understand. They wear our colours and vote for compromise.',
-        SECURRO:   'A failed experiment. Strong on paper, weak in the corridors. They held the council and lost the street.',
-        JIHADISTS: 'A democratic farce. They call themselves the Union and then hand power to the faculty and the crown.'
+        ZALGRILIAN:'This is us. Four squabbling factions held together because the alternative is worse. We are the only party that can govern',
+        SECURRO:   'This is us. Four squabbling factions held together because the alternative is worse. We are the only party that can govern',
+        JIHADISTS: 'This is us. Four squabbling factions held together because the alternative is worse. We are the only party that can govern.'
       },
       spirit: 5, gates: 5, coalition: 100,
-      base: { athletes: 20, honor: 22, gamers: 20, arts: 22, freshmen: 22, seniors: 20, buskids: 18 }
+      base: { athletes: 30, honor: 22, gamers: 20, arts: 22, freshmen: 22, seniors: 20, buskids: 18 }
     },
 
     {
-      id: 'zpf', name: 'Centre Party', short: 'ZPF', tag: 'ZPF', color: '#006400',
+      id: 'zpf', name: 'Zalgrilian popular front', short: 'ZPF', tag: 'ZPF', color: '#006400',
       flagImg: 'img/zpf.png',
       flag: { pattern: 'cross', colors: ['#006400', '#ffffff'], emblem: '✝' },
       blurb: 'The Catholic centre. Traditional values, social conservatism, moderate on economics.',
@@ -199,9 +199,9 @@ var MINISTER_FACTIONS = {
         IIA:       'The Catholic centre. Reasonable people. Slow to move, but they do not betray.',
         RED:       'The party of the sacristy. They pray for the poor and vote for the rich.',
         ZPF:       'This is us. The moderate centre. We hold the middle because the middle is the only place that governs.',
-        ZALGRILIAN:'Clerical reactionaries. They dress up tradition in religion and call it virtue.',
-        SECURRO:   'Natural allies. They understand that order requires discipline, and discipline requires faith.',
-        JIHADISTS: 'Heretics. They claim the faith and then bow to a council of students.'
+        ZALGRILIAN:'The Social democrats of <span class="una"> ZMP </span> Our only difference is <span class="pride"> monarchism </span> vs <span class="party-iia"> democracy </span>  ',
+        SECURRO:   'Natural allies. They understand economy but not balancing the budget .',
+        JIHADISTS: 'They too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.There is only one term for them <span class="party-rb"> Shaytan </span>.'
       },
       spirit: 4, gates: 5, coalition: 75,
       base: { athletes: 10, honor: 12, gamers: 8, arts: 8, freshmen: 8, seniors: 14, buskids: 10 }
@@ -379,7 +379,7 @@ var MINISTER_FACTIONS = {
     },
     {
       id: 'ro16', name: 'RO16', short: 'RO16', tag: 'RO16', color: '#ff3300',
-      flag: { pattern: 'solid', colors: ['#ff3300'], emblem: '🔥' },
+      flag: { pattern: 'solid', colors: ['#ff3300'], emblem: '' },
       blurb: 'Leaders of the 16th. The failed revolution. Heavily armed and uncompromising.',
       blurbs: { ZMP: 'Fanatics. They will burn the school before they let the crown return.' },
       spirit: 9, gates: 1, coalition: 5,
@@ -781,19 +781,19 @@ var ACTIONS = [
       effects: { momentum: 1, unity: 2 }
     },
     nation_builder: {
-      icon: '🏛️',
+      icon: '',
       name: 'Nation Builder',
       desc: 'Prefers to build institutions rather than win arguments.',
       effects: { unity: 5, faculty: 3 }
     },
     ideological_crusader: {
-      icon: '✊',
+      icon: '',
       name: 'Ideological Crusader',
       desc: 'Cannot let a principle go. The base loves it.',
       effects: { unity: 6, momentum: 1 }
     },
     compassionate_gentleman: {
-      icon: '🤝',
+      icon: '',
       name: 'Compassionate Gentleman',
       desc: 'Softer touch. Better with the faculty and moderates.',
       effects: { faculty: 5, unity: 2 }
@@ -805,7 +805,7 @@ var ACTIONS = [
       effects: { momentum: 2, spirit: 1 }
     },
     deal_broker: {
-      icon: '🤝',
+      icon: '',
       name: 'Deal Broker',
       desc: 'Finds the room where the real agreement happens.',
       effects: { affinity: 15 }
@@ -831,31 +831,31 @@ var ACTIONS = [
 
     // --- Economic ---
     economist: {
-      icon: '📈',
+      icon: '',
       name: 'Economist',
       desc: 'Keeps the treasury solvent and the burn rate low.',
       effects: { funds: 15 }
     },
     financial_expert: {
-      icon: '💰',
+      icon: '',
       name: 'Financial Expert',
       desc: 'Cuts waste, finds revenue. Campaigns run cheaper.',
       effects: { funds: 20 }
     },
     captain_of_industry: {
-      icon: '🏭',
+      icon: '',
       name: 'Captain of Industry',
       desc: 'Everything he touches gets built faster.',
       effects: { funds: 10, momentum: 1 }
     },
     war_industrialist: {
-      icon: '⚙️',
+      icon: '',
       name: 'War Industrialist',
       desc: 'Understands that a legion needs boots, not slogans.',
       effects: { funds: 15, volunteers: 3 }
     },
     quartermaster: {
-      icon: '📦',
+      icon: '',
       name: 'Quartermaster General',
       desc: 'Supplies never run short where he is.',
       effects: { volunteers: 5, funds: 5 }
@@ -863,13 +863,13 @@ var ACTIONS = [
 
     // --- Military ---
     warrior_code: {
-      icon: '⚔️',
+      icon: '',
       name: 'Warrior Code',
       desc: 'Believes in discipline above all. The Legion respects him.',
       effects: { unity: 3, momentum: 1 }
     },
     retired_officer: {
-      icon: '🎖️',
+      icon: '',
       name: 'Retired Officer',
       desc: 'Trains the men as though war were still coming.',
       effects: { unity: 2, volunteers: 4 }
@@ -881,13 +881,13 @@ var ACTIONS = [
       effects: { spirit: 2, unity: -3, momentum: 2 }
     },
     humble_appeaser: {
-      icon: '🕊️',
+      icon: '',
       name: 'Humble Appeaser',
       desc: 'Would rather compromise than fight. Stability at a cost.',
       effects: { unity: 5, spirit: -2, momentum: -1 }
     },
     fortification_engineer: {
-      icon: '🛡️',
+      icon: '',
       name: 'Fortification Engineer',
       desc: 'Turns any position into a defended one.',
       effects: { unity: 3, faculty: 2 }
@@ -901,19 +901,19 @@ var ACTIONS = [
       effects: { unity: 8, spirit: 1 }
     },
     vengeful_industrialist: {
-      icon: '🔥',
+      icon: '',
       name: 'Vengeful Industrialist',
       desc: 'Never forgets a slight. Grudges build factories.',
       effects: { funds: 10, momentum: 2 }
     },
     eager_collaborator: {
-      icon: '👥',
+      icon: '',
       name: 'Eager Collaborator',
       desc: 'Finds a friend in every rival party.',
       effects: { affinity: 20, volunteers: 3 }
     },
     reluctant_interventionist: {
-      icon: '⏸️',
+      icon: '',
       name: 'Reluctant Interventionist',
       desc: 'Will act only when it is already too late not to.',
       effects: { unity: 4, momentum: -1 }
@@ -921,31 +921,31 @@ var ACTIONS = [
 
     // --- Leader traits ---
     dictator: {
-      icon: '👑',
+      icon: '',
       name: 'Dictator',
       desc: 'Every decision is his. Every failure is his too.',
       effects: { unity: 10, momentum: 2 }
     },
     legitimate_heir: {
-      icon: '👑',
+      icon: '',
       name: 'Legitimate Heir',
       desc: 'The party is his by right, not by election.',
       effects: { unity: 8, faculty: 3 }
     },
     the_heavenly_sovereign: {
-      icon: '☀️',
+      icon: '',
       name: 'The Heavenly Sovereign',
       desc: 'Speaks with the weight of something older than the party.',
       effects: { unity: 6, spirit: 2 }
     },
     young_marshall: {
-      icon: '⚔️',
+      icon: '',
       name: 'Young Marshall',
       desc: 'Young, aggressive, and convinced of his own destiny.',
       effects: { momentum: 3, unity: -3, spirit: 1 }
     },
     generalissimo: {
-      icon: '🎖️',
+      icon: '',
       name: 'Generalissimo',
       desc: 'The army answers to him. The party answers to the army.',
       effects: { unity: 6, momentum: 2, spirit: 1 }
@@ -957,7 +957,7 @@ var ACTIONS = [
       effects: { unity: 5, spirit: 2 }
     },
     protector_of_the_empire: {
-      icon: '🛡️',
+      icon: '',
       name: 'Protector of the Eternal Empire',
       desc: 'The state is not a thing to be run — it is a thing to be defended.',
       effects: { unity: 7, faculty: 3 }
@@ -976,13 +976,13 @@ var ACTIONS = [
 
     // --- The Congress of Vienna generation ---
     man_of_the_congress: {
-      icon: '🕊️',
+      icon: '',
       name: 'Man of the Congress',
       desc: 'Believes in the balance of powers and the conference table. Stability above all.',
       effects: { affinity: 15, unity: 3 }
     },
     iron_chancellor: {
-      icon: '🩸',
+      icon: '',
       name: 'Iron Chancellor',
       desc: 'Blood and iron. Will solve problems the old way and take the credit.',
       effects: { unity: 8, momentum: 2, affinity: -5 }
@@ -994,7 +994,7 @@ var ACTIONS = [
       effects: { affinity: 25, momentum: 1 }
     },
     tory_democrat: {
-      icon: '🎩',
+      icon: '',
       name: 'Tory Democrat',
       desc: 'Serves the crown and the people both — or at least says so convincingly.',
       effects: { unity: 5, faculty: 3, affinity: 5 }
@@ -1020,7 +1020,7 @@ var ACTIONS = [
       effects: { momentum: 5, unity: -6, spirit: 2 }
     },
     voice_of_the_sections: {
-      icon: '🎭',
+      icon: '',
       name: 'Voice of the Sections',
       desc: 'Knows how to rally a crowd. Also knows when to step back.',
       effects: { momentum: 3, affinity: 10, unity: 2 }
@@ -1032,7 +1032,7 @@ var ACTIONS = [
       effects: { affinity: 15, unity: 4, faculty: 2 }
     },
     jacobin: {
-      icon: '🏛️',
+      icon: '',
       name: 'Jacobin',
       desc: 'Virtue and terror are the same word to him. The base loves it.',
       effects: { momentum: 4, unity: -3, spirit: 1 }
@@ -1046,13 +1046,13 @@ var ACTIONS = [
 
     // --- The 1848 generation ---
     child_of_1848: {
-      icon: '🌹',
+      icon: '',
       name: 'Child of 1848',
       desc: 'Still believes the springtime of nations might come back. It might not.',
       effects: { unity: 4, momentum: 2, affinity: -5 }
     },
     voice_of_the_nation: {
-      icon: '📣',
+      icon: '',
       name: 'Voice of the Nation',
       desc: 'Speaks as if he were already in exile. May be right.',
       effects: { momentum: 4, affinity: -10, unity: 3 }
@@ -1098,19 +1098,19 @@ var ACTIONS = [
 
     // --- Confessional and clerical ---
     prince_of_the_church: {
-      icon: '⛪',
+      icon: '',
       name: 'Prince of the Church',
       desc: 'Speaks for Rome and for the school at once. The two are not always the same.',
       effects: { spirit: 2, faculty: 4, unity: 3 }
     },
     the_jesuit: {
-      icon: '🕯️',
+      icon: '',
       name: 'The Jesuit',
       desc: 'Educated, patient, and dangerous. Knows the confessional as well as the council room.',
       effects: { faculty: 5, affinity: 10, momentum: -1 }
     },
     papal_legate: {
-      icon: '🕊️',
+      icon: '',
       name: 'Papal Legate',
       desc: 'Speaks with Rome behind him. Not always welcome, but never ignorable.',
       effects: { spirit: 2, faculty: 4, unity: 3 }
@@ -1124,19 +1124,19 @@ var ACTIONS = [
 
     // --- Reactionary and restorationist ---
     carlist: {
-      icon: '👑',
+      icon: '',
       name: 'Carlist',
       desc: 'The crown must go to the true branch. All other questions are secondary.',
       effects: { spirit: 2, unity: -4, momentum: 2 }
     },
     legitimist: {
-      icon: '🏰',
+      icon: '',
       name: 'Legitimist',
       desc: 'The old line, the old law, the old ways. Nothing else is worth a debate.',
       effects: { unity: 4, spirit: 2, momentum: -2 }
     },
     throne_and_altar: {
-      icon: '⚔️',
+      icon: '',
       name: 'Throne and Altar',
       desc: 'Cannot imagine one without the other. Would burn the school before he chose.',
       effects: { unity: 5, faculty: 4, momentum: 1 }
@@ -1144,19 +1144,19 @@ var ACTIONS = [
 
     // --- Modernist and technological ---
     man_of_the_new_century: {
-      icon: '⚙️',
+      icon: '',
       name: 'Man of the New Century',
       desc: 'Thinks in systems, moves in numbers, dreams of a school without friction.',
       effects: { momentum: 3, faculty: 2, affinity: -5 }
     },
     technocrat: {
-      icon: '📐',
+      icon: '',
       name: 'Technocrat',
       desc: 'Has a plan and a slide rule. Will not be distracted by sentiment.',
       effects: { momentum: 4, unity: -2, faculty: 3 }
     },
     positivist: {
-      icon: '🔬',
+      icon: '',
       name: 'Positivist',
       desc: 'Believes every problem has a solution and every solution is measurable.',
       effects: { faculty: 5, momentum: 2, spirit: -1 }
@@ -1164,7 +1164,7 @@ var ACTIONS = [
 
     // --- Theatrical and demagogic ---
     the_demagogue: {
-      icon: '🎤',
+      icon: '',
       name: 'The Demagogue',
       desc: 'Can turn any crowd in any direction. Whether he remembers which one is the question.',
       effects: { momentum: 5, affinity: -8, unity: 2 }
@@ -1190,7 +1190,7 @@ var ACTIONS = [
       effects: { affinity: 20, unity: 3, momentum: -1 }
     },
     placeman: {
-      icon: '💼',
+      icon: '',
       name: 'Placeman',
       desc: 'Holds four offices and can describe none of them. Nobody has asked.',
       effects: { funds: 10, unity: 2, affinity: 5 }

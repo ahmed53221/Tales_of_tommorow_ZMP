@@ -261,13 +261,13 @@ window.EngineMP = (function () {
   // MINISTRIES + ACTIONS
   // ============================================================
   var MINISTRY_LIST = [
-    { id: 'finance',        name: 'Finance',        icon: '💰', desc: 'Controls the school budget.' },
+    { id: 'finance',        name: 'Finance',        icon: '', desc: 'Controls the school budget.' },
     { id: 'education',      name: 'Education',      icon: '📚', desc: 'Oversees curriculum and teaching.' },
     { id: 'justice',        name: 'Justice',        icon: '⚖️', desc: 'Manages discipline and rules.' },
     { id: 'technology',     name: 'Technology',     icon: '💻', desc: 'Handles IT, wifi, and labs.' },
     { id: 'health',         name: 'Health',         icon: '🏥', desc: 'Manages student welfare.' },
     { id: 'sports',         name: 'Sports',         icon: '🏅', desc: 'Oversees athletics and gym.' },
-    { id: 'arts',           name: 'Arts',           icon: '🎭', desc: 'Manages drama, music, and arts.' },
+    { id: 'arts',           name: 'Arts',           icon: '', desc: 'Manages drama, music, and arts.' },
     { id: 'infrastructure', name: 'Infrastructure', icon: '🏗️', desc: 'Handles buildings and facilities.' }
   ];
 
@@ -1749,7 +1749,7 @@ function resolveListNegotiation(st, listChoice, rng) {
     if (!state.queues[leaderId]) state.queues[leaderId] = [];
     state.queues[leaderId].push({
       id: 'ministers_' + state.week + '_' + leaderId,
-      title: '💼 Select Your Ministries',
+      title: ' Select Your Ministries',
       body: 'You may pick ' + leaderCount + ' of the eight ministries. Partners will fill the rest.',
       choices: choices,
       isMinisterSelection: true,
@@ -2804,7 +2804,7 @@ function resolveListNegotiation(st, listChoice, rng) {
         }
       }
       st.fightingBlackLeague = true;
-      notes.push('📈 BL +10%! ZMP -5%!');
+      notes.push(' BL +10%! ZMP -5%!');
     } else if (choice === 'rally') {
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
@@ -3470,8 +3470,8 @@ function resolveListNegotiation(st, listChoice, rng) {
       { id: 'cafeteria',         name: 'Cafeteria',         icon: '🍽️' },
       { id: 'gymnasium',         name: 'Gymnasium',         icon: '🏋️' },
       { id: 'library',           name: 'Library',           icon: '📚' },
-      { id: 'science_wing',      name: 'Science Wing',      icon: '🔬' },
-      { id: 'arts_wing',         name: 'Arts Wing',         icon: '🎭' },
+      { id: 'science_wing',      name: 'Science Wing',      icon: '' },
+      { id: 'arts_wing',         name: 'Arts Wing',         icon: '' },
       { id: 'computer_lab',      name: 'Computer Lab',      icon: '💻' },
       { id: 'basement',          name: 'Basement',          icon: '🕳️' },
       { id: 'roof',              name: 'Roof',              icon: '🏢' },
@@ -3752,7 +3752,7 @@ function resolveListNegotiation(st, listChoice, rng) {
         blForce.members += 50;
       }
     } else if (choice === 'show_mercy') {
-      notes.push('🕊️ Mercy shown.');
+      notes.push(' Mercy shown.');
       blForce.members = Math.max(0, blForce.members - 20);
     }
     return notes;

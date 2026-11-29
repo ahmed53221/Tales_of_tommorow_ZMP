@@ -126,7 +126,7 @@ window.GameImages = (function() {
     var color = options.color || '#5fae3c';
     
     var partySymbols = {
-      'ZMP': '✊',
+      'ZMP': '',
       'zpf': '⚖️',
       'red': '',
       'bl': '⚫',
@@ -223,13 +223,13 @@ window.GameImages = (function() {
     var ministry = options.ministry || 'general';
     
     var icons = {
-      'finance': '💰',
+      'finance': '',
       'education': '',
       'justice': '⚖️',
       'technology': '💻',
       'health': '🏥',
       'sports': '🏅',
-      'arts': '🎭',
+      'arts': '',
       'infrastructure': '🏗️'
     };
     

@@ -230,9 +230,9 @@ window.CivilWar = (function () {
           if (to.control <= 0) {
             to.owner = 'ZPF';
             to.control = 80;
-            notes.push('⚔️ ZPF captures ' + to.name + '!');
+            notes.push(' ZPF captures ' + to.name + '!');
           } else {
-            notes.push('⚔️ ZPF pushes back the line at ' + to.name + '.');
+            notes.push(' ZPF pushes back the line at ' + to.name + '.');
           }
         } else {
           s.strength = Math.max(3, s.strength - 1);

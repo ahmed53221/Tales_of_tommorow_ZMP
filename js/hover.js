@@ -224,7 +224,7 @@
 
     var blurb = pickBlurb(p);
     if (blurb) {
-      html += '<div class="hc-body">' + esc(blurb) + '</div>';
+      html += '<div class="hc-body">' + blurb + '</div>';
     }
 
     html += '<div class="hc-divider"></div>';

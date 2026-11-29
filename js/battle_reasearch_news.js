@@ -713,7 +713,7 @@ window.BattleResearchNews = (function () {
     if (!uiRoot) return;
 
     var html = '';
-    html += '<button id="rn-btn-research" style="' + btnStyle() + '">🔬 Research</button>';
+    html += '<button id="rn-btn-research" style="' + btnStyle() + '"> Research</button>';
     html += '<button id="rn-btn-newspaper" style="' + btnStyle() + '">📰 The Dispatch</button>';
     html += '<button id="rn-btn-diary" style="' + btnStyle() + '">📔 War Diary</button>';
 

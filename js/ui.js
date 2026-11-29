@@ -1858,7 +1858,7 @@ if (c.ownerName && !c.isHQ) {
     html += '<h2 class="scene-title">🗳️ Choose Your Presidential Candidate</h2>';
     html += '<p class="lead">Select who will represent you in the presidential election.</p>';
     html += '<p class="quiet">Each candidate has different costs and effects if they win.</p>';
-    html += '<p class="quiet">💰 Current funds: $' + st.funds + '</p>';
+    html += '<p class="quiet"> Current funds: $' + st.funds + '</p>';
     
     var candidates = [
       {
@@ -1997,7 +1997,7 @@ if (c.ownerName && !c.isHQ) {
     
     if (zmpSupport > 45) {
       stories.push({
-        headline: '📈 ZMP Dominates the Polls',
+        headline: ' ZMP Dominates the Polls',
         subhead: 'Student Union Coalition reaches new highs at ' + Math.round(zmpSupport) + '%',
         body: 'The ZMP\'s message is resonating with students. Insiders say the coalition\'s unity is at an all-time high.',
         color: '#5fae3c',
@@ -2072,7 +2072,7 @@ if (c.ownerName && !c.isHQ) {
         body: 'The library renovation has divided the student body. Some want quiet study spaces, others want collaborative areas.'
       },
       {
-        headline: '🎭 Drama Club Fundraiser',
+        headline: ' Drama Club Fundraiser',
         subhead: 'Spring musical budget still unresolved',
         body: 'The drama club is fundraising for their spring production. The council\'s decision on funding remains a hot topic.'
       },
@@ -2892,12 +2892,12 @@ if (c.ownerName && !c.isHQ) {
     html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
     var policyNames = {
       education: ' Education',
-      economy: '💰 Economy',
+      economy: ' Economy',
       healthcare: '🏥 Healthcare',
       infrastructure: '🏗️ Infrastructure',
       justice: '⚖️ Justice',
       technology: '💻 Technology',
-      arts: '🎭 Arts',
+      arts: ' Arts',
       sports: '🏅 Sports'
     };
     for (var pid in congress.policies) {
@@ -3774,17 +3774,17 @@ if (c.ownerName && !c.isHQ) {
     }
     
     var html = '';
-    html += '<h2 class="scene-title">👥 Select Your Cabinet</h2>';
+    html += '<h2 class="scene-title"> Select Your Cabinet</h2>';
     html += '<p class="lead">Choose which ministries ZMP will control. The rest will be given to coalition partners based on their support.</p>';
     
     var ministries = [
-      { id: 'finance', name: 'Finance Minister', icon: '💰', desc: 'Controls school budget and funding.' },
+      { id: 'finance', name: 'Finance Minister', icon: '', desc: 'Controls school budget and funding.' },
       { id: 'education', name: 'Education Minister', icon: '', desc: 'Oversees curriculum and teaching.' },
       { id: 'justice', name: 'Justice Minister', icon: '⚖️', desc: 'Manages discipline and council rules.' },
       { id: 'technology', name: 'Technology Minister', icon: '💻', desc: 'Handles IT, wifi, and labs.' },
       { id: 'health', name: 'Health Minister', icon: '🏥', desc: 'Manages healthcare and student welfare.' },
       { id: 'sports', name: 'Sports Minister', icon: '🏅', desc: 'Oversees athletics and gym.' },
-      { id: 'arts', name: 'Arts Minister', icon: '🎭', desc: 'Manages drama, music, and arts.' },
+      { id: 'arts', name: 'Arts Minister', icon: '', desc: 'Manages drama, music, and arts.' },
       { id: 'infrastructure', name: 'Infrastructure Minister', icon: '🏗️', desc: 'Handles buildings and facilities.' }
     ];
     
@@ -3872,7 +3872,7 @@ if (c.ownerName && !c.isHQ) {
       'election': '🗳️',
       'party': '',
       'event': '📋',
-      'cabinet': '💼',
+      'cabinet': '',
       'achievement': '',
       'newspaper': '📰',
       'president': '',
@@ -4900,8 +4900,8 @@ function checkAchievements(st) {
       st.momentum = Math.min(20, st.momentum + 3);
       st.unity = Math.min(100, st.unity + 3);
 
-      notes.push('📈 ZMP +' + reward + '% support!');
-      notes.push('💰 +$' + Math.round(cell.supporters * 0.3) + ' recovered!');
+      notes.push(' ZMP +' + reward + '% support!');
+      notes.push(' +$' + Math.round(cell.supporters * 0.3) + ' recovered!');
 
       st.log.push('Week ' + st.week + ': Raid destroyed BL cell in ' + cell.locationName);
 
@@ -4919,7 +4919,7 @@ function checkAchievements(st) {
       st.momentum = Math.max(-10, st.momentum - 2);
       st.unity = Math.max(0, st.unity - 3);
 
-      notes.push('📈 Cell grew stronger!');
+      notes.push(' Cell grew stronger!');
       notes.forEach(function(n) { toast(n); });
     }
 
@@ -4968,7 +4968,7 @@ function checkAchievements(st) {
       st.momentum = Math.max(-10, st.momentum - 3);
       st.unity = Math.max(0, st.unity - 5);
 
-      notes.push('📈 Cell grew stronger!');
+      notes.push(' Cell grew stronger!');
       notes.forEach(function(n) { toast(n); });
     }
 
@@ -5013,7 +5013,7 @@ function checkAchievements(st) {
       cell.strength = Math.min(5, cell.strength + 0.5);
       st.momentum = Math.max(-10, st.momentum - 1);
 
-      notes.push('📈 Cell grew stronger!');
+      notes.push(' Cell grew stronger!');
       notes.forEach(function(n) { toast(n); });
     }
 
@@ -6989,7 +6989,7 @@ api.sabotageCell = function() {
 
     var inner = '';
     inner += '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;">';
-    inner += '<h3 style="margin:0;color:#eee;font-size:1rem;">⚔️ War Actions</h3>';
+    inner += '<h3 style="margin:0;color:#eee;font-size:1rem;"> War Actions</h3>';
     inner += '<span style="font-size:0.85rem;color:#aaa;">ZMP: <b style="color:#7fdf7f;">' +
       n.zmp + '</b> · ZPF: <b style="color:#ff9f6b;">' + n.zpf +
       '</b> · Contested: <b>' + n.contested + '</b> · AP: <b>' + st.ap + '</b></span>';

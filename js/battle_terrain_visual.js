@@ -194,8 +194,7 @@ window.BattleTerrainVisual = (function () {
   // ============================================================
   // HEIGHT SHADING
   // ============================================================
-  // For each terrain cell, compute an approximate slope and
-  // shade based on a fixed light direction (from the NW, like HOI4).
+
   function shadeFor(h, sx, sy) {
     // Base colour from height
     var c;
@@ -205,7 +204,7 @@ window.BattleTerrainVisual = (function () {
     else if (h < 0.75) c = CFG.colors.steep;
     else c = CFG.colors.peak;
 
-    // Light from NW: slope in +x is dark, slope in -y is bright
+    
     var light = 0.5 + sx * 1.6 - sy * 1.2;
     if (light < 0) light = 0;
     if (light > 1) light = 1;
@@ -224,18 +223,7 @@ window.BattleTerrainVisual = (function () {
     return [r, g, b];
   }
 
-  // ============================================================
-  // RENDER — TERRAIN
-  // ============================================================
-    // ============================================================
-  // RENDER — TERRAIN (multi-band, smooth transitions)
-  // ============================================================
-    // ============================================================
-  // RENDER — TERRAIN (multi-band, smooth transitions)
-  // ============================================================
-  // Uses the parameters passed in by the draw() function,
-  // NOT the globals (which don't exist in this file).
-  // ============================================================
+  
   function drawTerrain(ctx, canvas, camera, terrainGrid, W, H, cols, rows) {
     var cs = W / cols;
     var chH = H / rows;

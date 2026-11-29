@@ -119,12 +119,12 @@
   // ============================================================
   var CONGRESS_NAMES = {
     education:      '📚 Education',
-    economy:        '💰 Economy',
+    economy:        ' Economy',
     justice:        '⚖️ Justice',
     technology:     '💻 Technology',
     health:         '🏥 Health',
     sports:         '🏅 Sports',
-    arts:           '🎭 Arts',
+    arts:           ' Arts',
     infrastructure: '🏗️ Infrastructure'
   };
 
@@ -157,7 +157,7 @@
 
   function renderCongressTab() {
     var st = EMP.getState();
-    var html = '<h2>🏛️ Congress</h2>';
+    var html = '<h2> Congress</h2>';
 
     if (!st || !st.players) {
       html += '<div class="stat sub">No match yet.</div>';
@@ -169,12 +169,12 @@
       html += '<hr class="rule">';
       html += '<div style="font-size:0.8rem;color:#888;">';
       html += '<div>📚 Education — +3 faculty per level</div>';
-      html += '<div>💰 Economy — +5 funds per level</div>';
+      html += '<div> Economy — +5 funds per level</div>';
       html += '<div>⚖️ Justice — +2 unity per level</div>';
       html += '<div>💻 Technology — +1 momentum per level</div>';
       html += '<div>🏥 Health — +2 volunteers per level</div>';
       html += '<div>🏅 Sports — +1 volunteers per level</div>';
-      html += '<div>🎭 Arts — +1 momentum per level</div>';
+      html += '<div> Arts — +1 momentum per level</div>';
       html += '<div>🏗️ Infrastructure — +3 funds per level</div>';
       html += '</div>';
       return html;
@@ -489,7 +489,7 @@
 
     if (zmpSupport > 45) {
       stories.push({
-        h: '📈 ZMP Dominates the Polls',
+        h: ' ZMP Dominates the Polls',
         s: 'The Student Union Coalition reaches ' + Math.round(zmpSupport) + '%.',
         c: '#5fae3c'
       });
@@ -523,7 +523,7 @@
       var f1 = faction(st.players[0].factionId);
       var f2 = faction(st.players[1].factionId);
       stories.push({
-        h: '⚔️ ' + (f1 ? f1.name : 'ZMP') + ' vs ' + (f2 ? f2.name : 'BL'),
+        h: ' ' + (f1 ? f1.name : 'ZMP') + ' vs ' + (f2 ? f2.name : 'BL'),
         s: 'The two-party contest continues. Week ' + week + '.',
         c: '#66aaff'
       });
@@ -532,7 +532,7 @@
     // Ambient stories
     var ambient = [
       { h: '📚 Library Renovation Debate', s: 'Students split on new design proposals.', c: '#888' },
-      { h: '🎭 Drama Club Fundraiser', s: 'Spring musical budget still unresolved.', c: '#888' },
+      { h: ' Drama Club Fundraiser', s: 'Spring musical budget still unresolved.', c: '#888' },
       { h: '🏈 Athletes Demand Better Facilities', s: 'Petition with 200+ signatures delivered.', c: '#888' },
       { h: '💻 Wifi Woes Continue', s: 'Students frustrated by slow internet speeds.', c: '#888' }
     ];
@@ -561,7 +561,7 @@
   // ============================================================
   function renderCabinetTab() {
     var st = EMP.getState();
-    var html = '<h2>💼 Cabinet</h2>';
+    var html = '<h2> Cabinet</h2>';
 
     if (!st || !st.players) {
       html += '<div class="stat sub">No match yet.</div>';
@@ -649,7 +649,7 @@
   // ============================================================
   function renderCoalitionTab() {
     var st = EMP.getState();
-    var html = '<h2>🏛️ Coalition</h2>';
+    var html = '<h2> Coalition</h2>';
 
     if (!st || !st.players) {
       html += '<div class="stat sub">No match yet.</div>';
@@ -665,7 +665,7 @@
 
     html += '<div class="result-box" style="border:3px solid #ffd700;padding:14px;' +
             'background:rgba(255,215,0,0.06);">';
-    html += '<h3 style="color:#ffd700;">🏛️ Coalition Formation</h3>';
+    html += '<h3 style="color:#ffd700;"> Coalition Formation</h3>';
     html += '<p>' + esc(factionName(p.leaderId)) + ' leads the attempt.</p>';
 
     if (p.leaderId === myFaction) {
@@ -852,7 +852,7 @@
   }
 
   UIMP._mpxPlayGreenAndWhite = function () {
-    playTrack('green_and_white.mp3', '👑 The monarchy is established!');
+    playTrack('green_and_white.mp3', ' The monarchy is established!');
   };
   UIMP._mpxPlayArb = function () {
     playTrack('arb.mp3', '🌍 Victory with Wein!');
@@ -962,10 +962,10 @@
   // 14. ACHIEVEMENTS
   // ============================================================
   var MP_ACH = [
-    { id: 'mp_first_blood', name: 'First Blood', icon: '⚔️',
+    { id: 'mp_first_blood', name: 'First Blood', icon: '',
       desc: 'Win a battle in multiplayer.',
       check: function (st) { return st.battle2Won === true || st.battle3Won === true; } },
-    { id: 'mp_crown_held', name: 'The Crown Holds', icon: '👑',
+    { id: 'mp_crown_held', name: 'The Crown Holds', icon: '',
       desc: 'Survive a Black League takeover attempt.',
       check: function (st) { return st.blTakeoverAttempted === true && st.finished !== true; } },
     { id: 'mp_landslide', name: 'Landslide', icon: '🗳️',
@@ -974,7 +974,7 @@
         var s = (st.lastElection && st.lastElection.seats && st.lastElection.seats.ZMP) || 0;
         return s >= ((D.MAJORITY) || 23);
       } },
-    { id: 'mp_dominant', name: 'Dominant Party', icon: '📈',
+    { id: 'mp_dominant', name: 'Dominant Party', icon: '',
       desc: 'Reach 55% national support.',
       check: function (st) { return ((st.partySupport && st.partySupport.ZMP) || 0) >= 55; } },
     { id: 'mp_bl_crushed', name: 'Black League Crushed', icon: '🏴',
@@ -986,13 +986,13 @@
     { id: 'mp_full_term', name: 'Full Term', icon: '⏳',
       desc: 'Reach week 104.',
       check: function (st) { return st.week >= 104; } },
-    { id: 'mp_coalition_master', name: 'Coalition Master', icon: '🤝',
+    { id: 'mp_coalition_master', name: 'Coalition Master', icon: '',
       desc: 'Form a cabinet with 3+ partners.',
       check: function (st) {
         return st.cabinetFormation && st.cabinetFormation.partners &&
                st.cabinetFormation.partners.length >= 3;
       } },
-    { id: 'mp_presidential', name: 'Mr. President', icon: '🎖️',
+    { id: 'mp_presidential', name: 'Mr. President', icon: '',
       desc: 'Elect Ahmad VI as president.',
       check: function (st) {
         return st.lastPresidentialElection && st.lastPresidentialElection.winner === 'ahmad';
@@ -1041,7 +1041,7 @@
     { id: 'mp_unity_rock', name: 'Rock of Unity', icon: '🪨',
       desc: 'Reach 90 unity.',
       check: function (st) { return (st.unity || 0) >= 90; } },
-    { id: 'mp_funded', name: 'Well Funded', icon: '💰',
+    { id: 'mp_funded', name: 'Well Funded', icon: '',
       desc: 'Hold $500 or more.',
       check: function (st) {
         var shared = st.shared || {};
@@ -1407,7 +1407,7 @@
       html += '<button class="mpx-mbtn" data-act="congress" style="padding:10px;' +
               'background:#1a2a35;color:#d8e8f0;border:1px solid #7fdcff;' +
               'border-radius:3px;font-family:inherit;font-size:0.85rem;' +
-              'cursor:pointer;text-align:left;">🏛️ Congress tab</button>';
+              'cursor:pointer;text-align:left;"> Congress tab</button>';
       html += '<button class="mpx-mbtn" data-act="ambitions" style="padding:10px;' +
               'background:#1a2a35;color:#d8e8f0;border:1px solid #7fdcff;' +
               'border-radius:3px;font-family:inherit;font-size:0.85rem;' +
@@ -1419,7 +1419,7 @@
       html += '<button class="mpx-mbtn" data-act="cabinet" style="padding:10px;' +
               'background:#1a2a35;color:#d8e8f0;border:1px solid #7fdcff;' +
               'border-radius:3px;font-family:inherit;font-size:0.85rem;' +
-              'cursor:pointer;text-align:left;">💼 Cabinet tab</button>';
+              'cursor:pointer;text-align:left;"> Cabinet tab</button>';
       html += '</div>';
 
       html += '<div style="margin-top:18px;padding-top:12px;border-top:1px solid #333;' +

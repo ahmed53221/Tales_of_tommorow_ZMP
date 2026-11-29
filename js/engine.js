@@ -468,8 +468,8 @@ function getCellLocations() {
     { id: 'cafeteria', name: 'Cafeteria', icon: '🍽️', desc: 'Where students eat. Good for recruiting.' },
     { id: 'gymnasium', name: 'Gymnasium', icon: '🏋️', desc: 'Athletes gather here. Strong support base.' },
     { id: 'library', name: 'Library', icon: '', desc: 'Quiet place for secret meetings.' },
-    { id: 'science_wing', name: 'Science Wing', icon: '🔬', desc: 'Tech-savvy students. Potential for propaganda.' },
-    { id: 'arts_wing', name: 'Arts Wing', icon: '🎭', desc: 'Creative types. Influence through culture.' },
+    { id: 'science_wing', name: 'Science Wing', icon: '', desc: 'Tech-savvy students. Potential for propaganda.' },
+    { id: 'arts_wing', name: 'Arts Wing', icon: '', desc: 'Creative types. Influence through culture.' },
     { id: 'computer_lab', name: 'Computer Lab', icon: '💻', desc: 'Digital propaganda hub.' },
     { id: 'basement', name: 'Basement', icon: '🕳️', desc: 'Hidden meetings. Hard to find.' },
     { id: 'roof', name: 'Roof', icon: '🏢', desc: 'Secret gatherings under the stars.' },
@@ -522,7 +522,7 @@ function placeBLChill(st, rng) {
       
       notes.push('⚫ Black League has placed a new cell in the ' + loc.name + '!');
       notes.push(' Cell strength: ' + strength + '/5');
-      notes.push('👥 Supporters: ' + (5 + Math.floor(rng() * 10)));
+      notes.push(' Supporters: ' + (5 + Math.floor(rng() * 10)));
       
       // If multiple cells exist, BL support grows
       if (system.cells.length >= 2) {
@@ -533,7 +533,7 @@ function placeBLChill(st, rng) {
             st.raw.bl[dm.id] = Math.max(0.5, (st.raw.bl[dm.id] || 0) + bonus);
           }
         }
-        notes.push('📈 BL support +' + bonus + '% from multiple cells!');
+        notes.push(' BL support +' + bonus + '% from multiple cells!');
       }
       
       st.log.push('Week ' + st.week + ': BL placed cell in ' + loc.name);
@@ -617,7 +617,7 @@ function crushCell(st, locationId, rng) {
   
   if (cellIndex === -1) {
     notes.push('🔍 No Black League cell found there.');
-    notes.push('🕊️ That location is clean. The school is safe there.');
+    notes.push(' That location is clean. The school is safe there.');
     return notes;
   }
   
@@ -626,7 +626,7 @@ function crushCell(st, locationId, rng) {
   notes.push('💥 CRUSHING BLACK LEAGUE CELL!');
   notes.push('📍 Location: ' + cell.icon + ' ' + cell.locationName);
   notes.push(' Cell strength: ' + Math.round(cell.strength) + '/5');
-  notes.push('👥 Supporters: ' + cell.supporters);
+  notes.push(' Supporters: ' + cell.supporters);
   
   // Calculate success chance based on your anti-fascist level and resources
   var afLevel = st.antiFascistMeasures ? st.antiFascistMeasures.level : 0;
@@ -643,7 +643,7 @@ function crushCell(st, locationId, rng) {
     return notes;
   }
   st.funds -= cost;
-  notes.push('💰 Spent $' + cost + ' on the operation.');
+  notes.push(' Spent $' + cost + ' on the operation.');
   
   if (rng() < successChance) {
     // SUCCESS!
@@ -670,9 +670,9 @@ function crushCell(st, locationId, rng) {
     cell.destroyed = true;
     system.totalCellsDestroyed += 1;
     
-    notes.push('📈 ZMP +' + reward + '% support!');
+    notes.push(' ZMP +' + reward + '% support!');
     notes.push('📉 BL -' + (cell.strength * 2) + '% support!');
-    notes.push('💰 +$' + Math.round(cell.supporters * 0.5) + ' recovered!');
+    notes.push(' +$' + Math.round(cell.supporters * 0.5) + ' recovered!');
     notes.push(' +' + Math.floor(cell.supporters / 3) + ' volunteers recruited!');
     notes.push('⚡ Momentum +2! Unity +2!');
     
@@ -698,8 +698,8 @@ function crushCell(st, locationId, rng) {
     st.momentum = clamp(st.momentum - 1, -10, 20);
     st.unity = clamp(st.unity - 2, 0, 100);
     
-    notes.push('📈 Cell grew stronger! Strength now: ' + Math.round(cell.strength) + '/5');
-    notes.push('👥 Supporters now: ' + cell.supporters);
+    notes.push(' Cell grew stronger! Strength now: ' + Math.round(cell.strength) + '/5');
+    notes.push(' Supporters now: ' + cell.supporters);
     notes.push('😤 The BL mocks your weakness.');
     
     st.log.push('Week ' + st.week + ': Failed to crush BL cell in ' + cell.locationName);
@@ -792,7 +792,7 @@ function resolveBattle(st, choice, rng) {
       st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
       st.unity = clamp(st.unity + 3, 0, 100);
       
-      notes.push('📈 IIA support grows significantly! ZMP gains moderate support.');
+      notes.push(' IIA support grows significantly! ZMP gains moderate support.');
       st.log.push('Week ' + st.week + ': Battle of Ca\'uf - ZMP+IIA victory');
       
     } else {
@@ -821,7 +821,7 @@ function resolveBattle(st, choice, rng) {
       st.unity = clamp(st.unity - 4, 0, 100);
       st.faculty = clamp(st.faculty - 5, 0, 100);
       
-      notes.push('📈 Black League support surges by 10%!');
+      notes.push(' Black League support surges by 10%!');
       st.log.push('Week ' + st.week + ': Battle of Ca\'uf - Black League victory');
     }
   } else if (choice === 'go_independent') {
@@ -847,7 +847,7 @@ function resolveBattle(st, choice, rng) {
         st.unity = clamp(st.unity + 8, 0, 100);
         st.faculty = clamp(st.faculty + 5, 0, 100);
         
-        notes.push('📈 ZMP support surges dramatically! The party is united!');
+        notes.push(' ZMP support surges dramatically! The party is united!');
         st.log.push('Week ' + st.week + ': Battle of Ca\'uf - ZMP solo victory');
         
       } else {
@@ -872,7 +872,7 @@ function resolveBattle(st, choice, rng) {
       }
       
     } else if (choice === 'ignore') {
-      notes.push('🕊️ The ZMP stays out of the conflict. Let them fight.');
+      notes.push(' The ZMP stays out of the conflict. Let them fight.');
       
       if (iiaSupport > blSupport) {
         notes.push('IIA emerges slightly stronger from the conflict.');
@@ -893,7 +893,7 @@ function resolveBattle(st, choice, rng) {
           }
         }
         st.affinity.bl = clamp((st.affinity.bl || 0) + 10, 0, 100);
-        notes.push('📈 Black League support grows by 5%!');
+        notes.push(' Black League support grows by 5%!');
         st.log.push('Week ' + st.week + ': Battle of Ca\'uf - Black League gains from neutrality');
       } else {
         notes.push('The conflict ends in a stalemate. Nothing changes.');
@@ -1306,7 +1306,7 @@ function resolveBattle2(st, choice, rng) {
       st.momentum = clamp((st.momentum || 0) + 4, -10, 20);
       st.unity = clamp(st.unity + 5, 0, 100);
       
-      notes.push('📈 IIA and ZMP both gain support!');
+      notes.push(' IIA and ZMP both gain support!');
       st.log.push('Week ' + st.week + ': Second Battle of Ca\'uf - Victory');
     } else {
       notes.push(' DEFEAT! The Black League overwhelms Ca\'uf!');
@@ -1336,7 +1336,7 @@ function resolveBattle2(st, choice, rng) {
       st.unity = clamp(st.unity - 5, 0, 100);
       st.faculty = clamp(st.faculty - 5, 0, 100);
       
-      notes.push('📈 Black League surges!');
+      notes.push(' Black League surges!');
       st.log.push('Week ' + st.week + ': Second Battle of Ca\'uf - Defeat');
     }
   } else if (choice === 'go_independent') {
@@ -1367,7 +1367,7 @@ function resolveBattle2(st, choice, rng) {
       st.momentum = clamp((st.momentum || 0) + 5, -10, 20);
       st.unity = clamp(st.unity + 6, 0, 100);
       
-      notes.push('📈 ZMP support surges!');
+      notes.push(' ZMP support surges!');
       st.log.push('Week ' + st.week + ': Second Battle of Ca\'uf - ZMP solo victory');
     } else {
       notes.push(' DISASTER! ZMP is crushed between two enemies!');
@@ -1397,7 +1397,7 @@ function resolveBattle2(st, choice, rng) {
       st.log.push('Week ' + st.week + ': Second Battle of Ca\'uf - ZMP disaster');
     }
   } else if (choice === 'ignore') {
-    notes.push('🕊️ ZMP stays neutral. The battle rages on.');
+    notes.push(' ZMP stays neutral. The battle rages on.');
     
     var iiaWins = (iiaStrength * (0.7 + rng() * 0.4)) > (blPower * (0.7 + rng() * 0.4));
     
@@ -1608,7 +1608,7 @@ function updateFactionDynamics(st, rng) {
     st.momentum = Math.min(20, st.momentum + 10);
     st.unity = Math.min(100, st.unity + 8);
     
-    notes.push('📈 ZMP +8% across all groups! Momentum +10!');
+    notes.push(' ZMP +8% across all groups! Momentum +10!');
     notes.push('💪 Foreign intervention has turned the tide!');
     st.log.push('Week ' + st.week + ': Wein intervention - ZMP boosted');
   }
@@ -1628,7 +1628,7 @@ function updateFactionDynamics(st, rng) {
       }
     }
     st.unity = Math.min(100, st.unity + 5);
-    notes.push('📈 ZMP +5%! ZPF +3%!');
+    notes.push(' ZMP +5%! ZPF +3%!');
     notes.push(' The ZPF is the only party that truly shares your goals.');
     st.log.push('Week ' + st.week + ': ZPF rescues ZMP');
   }
@@ -1688,7 +1688,7 @@ function resolveBLTakeoverFight(st, rng) {
     st.momentum = Math.min(20, st.momentum + 6);
     st.unity = Math.min(100, st.unity + 8);
     st.blNeutralized = true;
-    notes.push('📈 BL -15%! ZMP +5%!');
+    notes.push(' BL -15%! ZMP +5%!');
     return { notes: notes, outcome: 'victory' };
   } else {
     notes.push(' DEFEAT! The Black League has won!');
@@ -1699,7 +1699,7 @@ function resolveBLTakeoverFight(st, rng) {
         st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 10);
       }
     }
-    notes.push('📈 BL +10%! ZMP -10%!');
+    notes.push(' BL +10%! ZMP -10%!');
     return { notes: notes, outcome: 'defeat' };
   }
 }
@@ -1736,7 +1736,7 @@ function resolveGirlRepublicFight(st, rng) {
     }
     st.momentum = Math.min(20, st.momentum + 5);
     st.unity = Math.min(100, st.unity + 5);
-    notes.push('📈 ZMP +5%! Girl coalition -5%!');
+    notes.push(' ZMP +5%! Girl coalition -5%!');
     return { notes: notes, outcome: 'victory' };
   } else {
     notes.push('💖 The Girl Republic has won!');
@@ -1749,7 +1749,7 @@ function resolveGirlRepublicFight(st, rng) {
         st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 8);
       }
     }
-    notes.push('📈 Girl coalition +8%! ZMP -8%!');
+    notes.push(' Girl coalition +8%! ZMP -8%!');
     return { notes: notes, outcome: 'defeat' };
   }
 }
@@ -1768,7 +1768,7 @@ function resolveFacultyCoup(st, rng) {
   if (zmpRoll > facultyRoll) {
     notes.push(' The faculty coup has been defeated!');
     st.faculty = Math.min(100, st.faculty + 10);
-    notes.push('📈 Faculty +10% (they respect your strength)');
+    notes.push(' Faculty +10% (they respect your strength)');
     return { notes: notes, outcome: 'victory' };
   } else {
     notes.push('👨‍🏫 The faculty has won!');
@@ -1823,7 +1823,7 @@ function resolveDzehurjacaCharge(st, rng) {
     st.dzehurjacaAvailable = false;
     st.dzehurjacaCharged = true;
     
-    notes.push('📈 ZMP +12%! BL -15%! Girl coalition -8%!');
+    notes.push(' ZMP +12%! BL -15%! Girl coalition -8%!');
     notes.push('💪 The ZMP has achieved legendary status!');
     st.log.push('Week ' + st.week + ': DZEHURJACA CHARGE - VICTORY!');
     
@@ -2475,7 +2475,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.unity = clamp(st.unity + 10, 0, 100);
     st.faculty = clamp(st.faculty + 5, 0, 100);
     st.presidentialWinner = 'zmp';
-    notes.push('📈 ZMP +6% across all groups! Unity +10! Momentum +8!');
+    notes.push(' ZMP +6% across all groups! Unity +10! Momentum +8!');
     st.log.push('Week ' + st.week + ': Ahmad VI wins presidency - ZMP boost');
   }
   
@@ -2498,7 +2498,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.affinity.zpf = clamp((st.affinity.zpf || 0) + 10, 0, 100);
     st.affinity.iia = clamp((st.affinity.iia || 0) + 8, 0, 100);
     st.presidentialWinner = 'unity';
-    notes.push('📈 Broad support gains! Unity +12! Faculty +8!');
+    notes.push(' Broad support gains! Unity +12! Faculty +8!');
     st.log.push('Week ' + st.week + ': Bojkanic wins presidency - Unity boost');
   }
   
@@ -2522,7 +2522,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.momentum = clamp((st.momentum || 0) + 5, -10, 20);
     st.unity = clamp(st.unity + 4, 0, 100);
     st.presidentialWinner = 'iia';
-    notes.push('📈 IIA +9%! Red +4%! RB +4%!');
+    notes.push(' IIA +9%! Red +4%! RB +4%!');
     notes.push(' Left-wing parties rally behind the IIA candidate!');
     st.log.push('Week ' + st.week + ': IIA candidate wins presidency - Tech alliance boost');
   }
@@ -2548,7 +2548,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
     st.faculty = clamp(st.faculty - 3, 0, 100);
     st.presidentialWinner = 'zpf';
-    notes.push('📈 ZPF +8%! ZMP +2%! SPF +3%!');
+    notes.push(' ZPF +8%! ZMP +2%! SPF +3%!');
     notes.push(' Left-wing alliance grows stronger!');
     st.log.push('Week ' + st.week + ': Ganix wins presidency - ZPF surge');
   }
@@ -2572,7 +2572,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.faculty = clamp(st.faculty - 8, 0, 100);
     st.unity = clamp(st.unity - 3, 0, 100);
     st.presidentialWinner = 'republia';
-    notes.push('📈 Republia +5%! Sportica +15% (massive surge!)');
+    notes.push(' Republia +5%! Sportica +15% (massive surge!)');
     notes.push(' Right-wing nationalism is on the rise!');
     st.log.push('Week ' + st.week + ': Muhaga wins presidency - Right-wing surge');
   }
@@ -2593,7 +2593,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.momentum = clamp((st.momentum || 0) + 4, -10, 20);
     st.unity = clamp(st.unity + 3, 0, 100);
     st.presidentialWinner = 'sportica';
-    notes.push('📈 Sportica +8%! ZMP +2%!');
+    notes.push(' Sportica +8%! ZMP +2%!');
     st.log.push('Week ' + st.week + ': Klaus Schmidt wins presidency - Populist surge');
   }
   
@@ -2639,7 +2639,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.affinity.crnp = clamp((st.affinity.crnp || 0) + 15, 0, 100);
     st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
     st.faculty = clamp(st.faculty - 5, 0, 100);
-    notes.push('📈 CrNP +10%! Republia +3%!');
+    notes.push(' CrNP +10%! Republia +3%!');
     st.log.push('Week ' + st.week + ': CrNP wins presidency - Nationalist surge');
   }
   
@@ -2657,7 +2657,7 @@ function applyPresidentialEffects(st, winner, rng) {
     st.affinity.nhp = clamp((st.affinity.nhp || 0) + 15, 0, 100);
     st.unity = clamp(st.unity + 5, 0, 100);
     st.momentum = clamp((st.momentum || 0) + 4, -10, 20);
-    notes.push('📈 NHP +10%! ZMP +3%!');
+    notes.push(' NHP +10%! ZMP +3%!');
     st.log.push('Week ' + st.week + ': NHP wins presidency - Reformist hope');
   }
   
@@ -2674,7 +2674,7 @@ function applyPresidentialEffects(st, winner, rng) {
     }
     st.affinity.flo = clamp((st.affinity.flo || 0) + 15, 0, 100);
     st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
-    notes.push('📈 FLO +10%! Republia +2%!');
+    notes.push(' FLO +10%! Republia +2%!');
     st.log.push('Week ' + st.week + ': FLO wins presidency - Libertarian surge');
   }
   
@@ -2688,7 +2688,7 @@ function applyPresidentialEffects(st, winner, rng) {
       }
     }
     st.unity = clamp(st.unity + 5, 0, 100);
-    notes.push('📈 ZMP +3% (bonus for backing the winner)');
+    notes.push(' ZMP +3% (bonus for backing the winner)');
     st.log.push('Week ' + st.week + ': Player\'s candidate wins - Bonus ZMP boost');
   }
   
@@ -2718,7 +2718,7 @@ function resolvePresidentialChoice(st, choice, rng) {
   
   // Deduct funds
   st.funds -= cost;
-  notes.push('💰 Spent $' + cost + ' on campaign.');
+  notes.push(' Spent $' + cost + ' on campaign.');
   
   // Determine candidate name for display
   var candidateNames = {
@@ -2833,7 +2833,7 @@ function resolveBattle3(st, choice, rng) {
       st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
       st.unity = clamp(st.unity + 3, 0, 100);
       
-      notes.push('📈 Small support gains across the alliance.');
+      notes.push(' Small support gains across the alliance.');
       st.log.push('Week ' + st.week + ': The Last of Us - Victory');
     } else {
       notes.push(' GAME OVER - The Black League has conquered Ca\'uf!');
@@ -3172,7 +3172,7 @@ function resolveBattle4(st, choice, rng) {
       st.log.push('Week ' + st.week + ': The Last Dance - BL weakened');
     }
   } else if (choice === 'show_mercy') {
-    notes.push('🕊️ The ZMP shows mercy. The Black League retreats, licking their wounds.');
+    notes.push(' The ZMP shows mercy. The Black League retreats, licking their wounds.');
     blForce.members = Math.max(0, blForce.members - 20);
     blForce.morale = Math.max(10, blForce.morale - 10);
     zmpForce.morale = Math.min(100, zmpForce.morale + 5);
@@ -3334,7 +3334,7 @@ function resolveBattle4(st, choice, rng) {
       st.unity = clamp(st.unity + 15, 0, 100);
       st.faculty = clamp(st.faculty + 10, 0, 100);
       
-      notes.push('📈 ZMP +5% bonus for going alone! Unity +15! Momentum +12!');
+      notes.push(' ZMP +5% bonus for going alone! Unity +15! Momentum +12!');
       st.log.push('Week ' + st.week + ': The Last Dance - Black League destroyed by ZMP alone!');
     } else {
       notes.push(' DEFEAT! The ZMP could not defeat the Black League alone.');
@@ -3453,7 +3453,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 1);
         }
       }
-      notes.push('📈 BL +3% this week');
+      notes.push(' BL +3% this week');
       st.log.push('Week ' + st.week + ': BL Whispers - Ignored');
     } else if (choice === 'investigate') {
       notes.push('🔍 You investigate. You learn their plans and slow their growth.');
@@ -3491,7 +3491,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.fightingBlackLeague = true;
-      notes.push('📈 BL +10%! ZMP -5%! Others -1%');
+      notes.push(' BL +10%! ZMP -5%! Others -1%');
       st.log.push('Week ' + st.week + ': BL Ultimatum - Rejected');
     } else if (choice === 'negotiate') {
       notes.push(' You negotiate. They take your offer as weakness, but you buy time.');
@@ -3503,7 +3503,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.blGrowthSlow = Math.max(st.blGrowthSlow || 0, 2);
-      notes.push('📈 BL +5%, ZMP -2%. Growth slowed for 2 weeks.');
+      notes.push(' BL +5%, ZMP -2%. Growth slowed for 2 weeks.');
       st.log.push('Week ' + st.week + ': BL Ultimatum - Negotiated');
     }
     
@@ -3523,7 +3523,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 0.5);
         }
       }
-      notes.push('📈 BL +2% this week only');
+      notes.push(' BL +2% this week only');
       st.log.push('Week ' + st.week + ': BL Rising Tide - Propaganda');
     } else if (choice === 'consolidate') {
       notes.push(' You consolidate your forces. You lose ground but preserve strength.');
@@ -3535,7 +3535,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.unity = clamp(st.unity + 3, 0, 100);
-      notes.push('📈 BL +5%, ZMP -2%. Unity +3');
+      notes.push(' BL +5%, ZMP -2%. Unity +3');
       st.log.push('Week ' + st.week + ': BL Rising Tide - Consolidated');
     } else if (choice === 'ignore') {
       notes.push('😤 You ignore them. The Black League surges!');
@@ -3546,7 +3546,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 8);
         }
       }
-      notes.push('📈 BL +12%! ZMP -8%!');
+      notes.push(' BL +12%! ZMP -8%!');
       st.log.push('Week ' + st.week + ': BL Rising Tide - Ignored');
     }
     
@@ -3565,7 +3565,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.bl[dm.id] = Math.max(0.5, (st.raw.bl[dm.id] || 0) + 1);
         }
       }
-      notes.push('📈 BL +1%, ZMP unchanged');
+      notes.push(' BL +1%, ZMP unchanged');
       st.log.push('Week ' + st.week + ': BL Propaganda - Countered');
     } else if (choice === 'expose') {
       notes.push('💡 You expose their lies. Reveal the truth.');
@@ -3575,7 +3575,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) + 2);
         }
       }
-      notes.push('📈 BL +0%, ZMP +2%');
+      notes.push(' BL +0%, ZMP +2%');
       st.log.push('Week ' + st.week + ': BL Propaganda - Exposed');
     } else if (choice === 'ignore') {
       notes.push('😤 You let them talk. Actions speak louder.');
@@ -3586,7 +3586,7 @@ function resolveBattle4(st, choice, rng) {
           st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - 5);
         }
       }
-      notes.push('📈 BL +8%, ZMP -5%');
+      notes.push(' BL +8%, ZMP -5%');
       st.log.push('Week ' + st.week + ': BL Propaganda - Ignored');
     }
     
@@ -3607,7 +3607,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.blTakeoverTriggered = true;
-      notes.push('📈 BL +10%, ZMP -8%');
+      notes.push(' BL +10%, ZMP -8%');
       st.log.push('Week ' + st.week + ': BL Takeover - Stood');
     } else if (choice === 'hide') {
       notes.push('🕵️ You go into hiding. The Black League rules unchallenged.');
@@ -3619,7 +3619,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.blTakeoverTriggered = true;
-      notes.push('📈 BL +15%, ZMP -10%');
+      notes.push(' BL +15%, ZMP -10%');
       st.log.push('Week ' + st.week + ': BL Takeover - Hid');
     }
     
@@ -3646,7 +3646,7 @@ function resolveBattle4(st, choice, rng) {
         st.momentum = clamp((st.momentum || 0) + 5, -10, 20);
         st.unity = clamp(st.unity + 8, 0, 100);
         st.blCollapseTriggered = true;
-        notes.push('📈 BL -' + Math.round(reduction) + '%, ZMP +4%');
+        notes.push(' BL -' + Math.round(reduction) + '%, ZMP +4%');
         st.log.push('Week ' + st.week + ': BL Collapse - Success');
       } else {
         notes.push(' The resistance fails. The Black League grows stronger.');
@@ -3658,11 +3658,11 @@ function resolveBattle4(st, choice, rng) {
           }
         }
         st.blCollapseTriggered = true;
-        notes.push('📈 BL +6%, ZMP -3%');
+        notes.push(' BL +6%, ZMP -3%');
         st.log.push('Week ' + st.week + ': BL Collapse - Failed');
       }
     } else if (choice === 'neutral') {
-      notes.push('🕊️ You stay neutral. The Black League survives and blames you.');
+      notes.push(' You stay neutral. The Black League survives and blames you.');
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
           var dm = D.DEMOS[i];
@@ -3671,7 +3671,7 @@ function resolveBattle4(st, choice, rng) {
         }
       }
       st.blCollapseTriggered = true;
-      notes.push('📈 BL +2%, ZMP -1%');
+      notes.push(' BL +2%, ZMP -1%');
       st.log.push('Week ' + st.week + ': BL Collapse - Neutral');
     }
     
@@ -3755,7 +3755,7 @@ function checkRedMilitiaCoup(st, rng) {
     st.pendingEvent = {
       id: 'red_coup_event',
       week: st.week,
-      title: '🔥 THE RED UPRISING',
+      title: ' THE RED UPRISING',
       body: 'The Red Militia, backed by the Red Front and Red Bench, has barricaded the cafeteria and seized the gymnasium. They are demanding the immediate dissolution of the council and the establishment of a Student Commune. If you do not stop them, the school falls to the revolution.',
       choices: [
         {
@@ -4289,10 +4289,10 @@ function callPartyCongress(st, rng) {
       ]
     },
     {
-      title: '💰 The Budget Crisis',
+      title: ' The Budget Crisis',
       desc: 'The party\'s finances are in disarray. Members are demanding fiscal responsibility.',
       options: [
-        { text: '💰 Increase fundraising', effect: { economy: 2, funds: 10 }, desc: '+2 Economy policy, +$10 funds' },
+        { text: ' Increase fundraising', effect: { economy: 2, funds: 10 }, desc: '+2 Economy policy, +$10 funds' },
         { text: ' Cut wasteful spending', effect: { economy: 1, unity: 3 }, desc: '+1 Economy policy, +3 unity' }
       ]
     },
@@ -4347,7 +4347,7 @@ function resolveCongress(st, optionIndex, rng) {
   if (effect.economy) {
     var ecoPolicy = st.congress.policies.economy;
     ecoPolicy.level = Math.min(ecoPolicy.max, ecoPolicy.level + effect.economy);
-    notes.push('💰 Economy policy upgraded to level ' + ecoPolicy.level);
+    notes.push(' Economy policy upgraded to level ' + ecoPolicy.level);
   }
   if (effect.healthcare) {
     var healthPolicy = st.congress.policies.healthcare;
@@ -4362,7 +4362,7 @@ function resolveCongress(st, optionIndex, rng) {
   
   // Apply direct effects
   if (effect.faculty) { st.faculty = clamp(st.faculty + effect.faculty, 0, 100); notes.push('👨‍🏫 Faculty ' + (effect.faculty >= 0 ? '+' : '') + effect.faculty); }
-  if (effect.funds) { st.funds += effect.funds; notes.push('💰 Funds +' + effect.funds); }
+  if (effect.funds) { st.funds += effect.funds; notes.push(' Funds +' + effect.funds); }
   if (effect.unity) { st.unity = clamp(st.unity + effect.unity, 0, 100); notes.push('💪 Unity ' + (effect.unity >= 0 ? '+' : '') + effect.unity); }
   if (effect.volunteers) { st.volunteers += effect.volunteers; notes.push(' Volunteers +' + effect.volunteers); }
   if (effect.honor) {
@@ -4374,7 +4374,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
       }
     }
-    notes.push('📈 Honor +' + effect.honor + '%');
+    notes.push(' Honor +' + effect.honor + '%');
   }
   if (effect.buskids) {
     if (D && D.DEMOS) {
@@ -4385,7 +4385,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
       }
     }
-    notes.push('📈 Buskids +' + effect.buskids + '%');
+    notes.push(' Buskids +' + effect.buskids + '%');
   }
   
   // Earn congress points for resolving
@@ -4416,7 +4416,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.pendingEvent = {
         id: 'revolution_' + st.week,
         week: st.week,
-        title: '🔥 REVOLUTION!',
+        title: ' REVOLUTION!',
         body: 'The Black League has declared the election void and is calling for the overthrow of the government. The school is in chaos!',
         choices: [
           { text: 'Crush the revolution. Use force.', note: 'Authoritarian. May succeed or fail.', effects: { revolutionChoice: 'crush' } },
@@ -4455,7 +4455,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
         st.log.push('Week ' + st.week + ': ZMP walked off election - BL gains');
       } else {
-        notes.push('🕊️ The election is a mess. Neither side wins.');
+        notes.push(' The election is a mess. Neither side wins.');
         st.log.push('Week ' + st.week + ': ZMP walked off election - Stalemate');
       }
       
@@ -4475,7 +4475,7 @@ function resolveCongress(st, optionIndex, rng) {
       
       st.blSplintered = true;
       st.blackLeagueBanned = true;
-      notes.push('📈 ZMP gains support! Black League and splinters banned!');
+      notes.push(' ZMP gains support! Black League and splinters banned!');
       st.log.push('Week ' + st.week + ': ZMP banned extremist parties');
     }
     
@@ -4523,7 +4523,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.budgetVoteDone = true;
       
       if (choice === 'budget_for') {
-        notes.push('💰 Budget PASSES! Funds saved, but programs suffer.');
+        notes.push(' Budget PASSES! Funds saved, but programs suffer.');
         st.funds += 15;
         if (D && D.DEMOS) {
           for (var i = 0; i < D.DEMOS.length; i++) {
@@ -4535,7 +4535,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
         st.faculty = clamp(st.faculty - 5, 0, 100);
       } else if (choice === 'budget_against') {
-        notes.push('💰 Budget defeated! Programs preserved.');
+        notes.push(' Budget defeated! Programs preserved.');
         st.funds -= 10;
         if (D && D.DEMOS) {
           for (var i = 0; i < D.DEMOS.length; i++) {
@@ -4546,7 +4546,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
         st.faculty = clamp(st.faculty + 3, 0, 100);
       } else {
-        notes.push('💰 You abstained from the budget vote.');
+        notes.push(' You abstained from the budget vote.');
         st.unity = clamp(st.unity - 1, 0, 100);
       }
     } else if (choice === 'honor_code_for' || choice === 'honor_code_against' || choice === 'honor_code_abstain') {
@@ -4698,10 +4698,10 @@ function resolveCongress(st, optionIndex, rng) {
       st.unity = clamp(st.unity + 10, 0, 100);
       st.faculty = clamp(st.faculty + 5, 0, 100);
       st.presidentialWinner = 'zmp';
-      notes.push('📈 ZMP +8%! Unity +10! Momentum +8!');
+      notes.push(' ZMP +8%! Unity +10! Momentum +8!');
       
     } else if (winner.id === 'unity') {
-      notes.push('🕊️ The Unity candidate won! Bipartisanship prevails.');
+      notes.push(' The Unity candidate won! Bipartisanship prevails.');
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
           var dm = D.DEMOS[i];
@@ -4714,7 +4714,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.momentum = clamp((st.momentum || 0) + 4, -10, 20);
       st.faculty = clamp(st.faculty + 8, 0, 100);
       st.presidentialWinner = 'unity';
-      notes.push('📈 Broad support gains! Unity +8! Faculty +8!');
+      notes.push(' Broad support gains! Unity +8! Faculty +8!');
       
     } else if (winner.id === 'zpf') {
       notes.push('⚫ The ZPF won the presidency! Coalition partner ascendant.');
@@ -4728,7 +4728,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.affinity.zpf = clamp((st.affinity.zpf || 0) + 12, 0, 100);
       st.momentum = clamp((st.momentum || 0) + 2, -10, 20);
       st.presidentialWinner = 'zpf';
-      notes.push('📈 ZPF +6%! ZMP +3%! ZPF relations +12!');
+      notes.push(' ZPF +6%! ZMP +3%! ZPF relations +12!');
       
     } else if (winner.id === 'red') {
       notes.push(' The Red Front won the presidency! Left energized.');
@@ -4743,7 +4743,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
       st.faculty = clamp(st.faculty - 8, 0, 100);
       st.presidentialWinner = 'red';
-      notes.push('📈 Red +6%! ZMP +3%! Red relations +12!');
+      notes.push(' Red +6%! ZMP +3%! Red relations +12!');
       
     } else if (winner.id === 'republia') {
       notes.push('🔵 Republia won the presidency! Conservatives celebrate.');
@@ -4757,7 +4757,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.affinity.republia = clamp((st.affinity.republia || 0) + 12, 0, 100);
       st.faculty = clamp(st.faculty - 5, 0, 100);
       st.presidentialWinner = 'republia';
-      notes.push('📈 Republia +6%! ZMP +2%!');
+      notes.push(' Republia +6%! ZMP +2%!');
       
     } else if (winner.id === 'sportica') {
       notes.push('🏅 Sportica won the presidency! Athletes celebrate.');
@@ -4771,7 +4771,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.affinity.sportica = clamp((st.affinity.sportica || 0) + 12, 0, 100);
       st.momentum = clamp((st.momentum || 0) + 3, -10, 20);
       st.presidentialWinner = 'sportica';
-      notes.push('📈 Sportica +6%! ZMP +2%!');
+      notes.push(' Sportica +6%! ZMP +2%!');
     }
     
     if (winner.id === candidate) {
@@ -4783,7 +4783,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
       }
       st.unity = clamp(st.unity + 5, 0, 100);
-      notes.push('📈 ZMP +3% (bonus for backing the winner)');
+      notes.push(' ZMP +3% (bonus for backing the winner)');
     }
     
     st.presidentialResultsDone = true;
@@ -4993,7 +4993,7 @@ function resolveListNegotiation(st, listChoice, rng) {
       }
       st.affinity.red = clamp((st.affinity.red || 0) + 5, 0, 100);
       st.unity = clamp(st.unity + 2, 0, 100);
-      notes.push('📈 ZMP +2%, Red +2%');
+      notes.push(' ZMP +2%, Red +2%');
       st.log.push('Week ' + st.week + ': Local election - United Left Coalition wins');
       
     } else if (winningCoalition === 'grand') {
@@ -5013,13 +5013,13 @@ function resolveListNegotiation(st, listChoice, rng) {
       st.affinity.semp = clamp((st.affinity.semp || 0) + 3, 0, 100);
       st.affinity.pl = clamp((st.affinity.pl || 0) + 3, 0, 100);
       st.unity = clamp(st.unity + 3, 0, 100);
-      notes.push('📈 ZMP +1%, IIA +2%, SEMP +1%, PL +1%');
+      notes.push(' ZMP +1%, IIA +2%, SEMP +1%, PL +1%');
       st.log.push('Week ' + st.week + ': Local election - Grand Coalition wins');
       
     } else if (winningCoalition === 'bourgeois') {
       notes.push(' Bourgeois Coalition wins! (ZPF + Republia + Sportica + RB)');
       notes.push(' Significant boost to Red Front and IIA!');
-      notes.push('📈 Moderate boosts to ZPF, Republia, Sportica, and Red Bench.');
+      notes.push(' Moderate boosts to ZPF, Republia, Sportica, and Red Bench.');
       
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
@@ -5040,7 +5040,7 @@ function resolveListNegotiation(st, listChoice, rng) {
       st.affinity.sportica = clamp((st.affinity.sportica || 0) + 4, 0, 100);
       st.affinity.rb = clamp((st.affinity.rb || 0) + 4, 0, 100);
       st.unity = clamp(st.unity - 2, 0, 100);
-      notes.push('📈 Red +3%, IIA +3%, ZPF +2%, Republia +2%, Sportica +2%, RB +2%');
+      notes.push(' Red +3%, IIA +3%, ZPF +2%, Republia +2%, Sportica +2%, RB +2%');
       notes.push('📉 ZMP -1%');
       st.log.push('Week ' + st.week + ': Local election - Bourgeois Coalition wins');
       
@@ -5065,12 +5065,12 @@ function resolveListNegotiation(st, listChoice, rng) {
         st.affinity.crnp = clamp((st.affinity.crnp || 0) + 10, 0, 100);
         st.affinity.flo = clamp((st.affinity.flo || 0) + 10, 0, 100);
         st.affinity.nhp = clamp((st.affinity.nhp || 0) + 10, 0, 100);
-        notes.push('📈 CrNP +5%, FLO +5%, NHP +5%');
+        notes.push(' CrNP +5%, FLO +5%, NHP +5%');
         st.log.push('Week ' + st.week + ': Local election - Right-Wing wins (splinters gain)');
         
       } else {
         notes.push(' Black League gets a VERY significant boost!');
-        notes.push('📈 Republia, ZPF, and Sportica get moderate boosts.');
+        notes.push(' Republia, ZPF, and Sportica get moderate boosts.');
         
         if (D && D.DEMOS) {
           for (var i = 0; i < D.DEMOS.length; i++) {
@@ -5086,7 +5086,7 @@ function resolveListNegotiation(st, listChoice, rng) {
         st.affinity.republia = clamp((st.affinity.republia || 0) + 6, 0, 100);
         st.affinity.zpf = clamp((st.affinity.zpf || 0) + 4, 0, 100);
         st.affinity.sportica = clamp((st.affinity.sportica || 0) + 4, 0, 100);
-        notes.push('📈 BL +5%, Republia +3%, ZPF +2%, Sportica +2%');
+        notes.push(' BL +5%, Republia +3%, ZPF +2%, Sportica +2%');
         st.log.push('Week ' + st.week + ': Local election - Right-Wing wins (BL gains)');
       }
       
@@ -6341,7 +6341,7 @@ function trainParamilitaries(st, forceId, amount) {
   force.training = Math.min(10, force.training + amount);
   
   notes.push(' ' + force.name + ' training increased to ' + force.training + '/10');
-  notes.push('💰 Spent $' + cost);
+  notes.push(' Spent $' + cost);
   notes.push('💪 New strength: ' + calculateParamilitaryStrength(force));
   
   st.log.push('Week ' + st.week + ': Trained ' + force.name + ' to level ' + force.training);
@@ -6375,7 +6375,7 @@ function equipParamilitaries(st, forceId, amount) {
   force.equipment = Math.min(10, force.equipment + amount);
   
   notes.push(' ' + force.name + ' equipment increased to ' + force.equipment + '/10');
-  notes.push('💰 Spent $' + cost);
+  notes.push(' Spent $' + cost);
   notes.push('💪 New strength: ' + calculateParamilitaryStrength(force));
   
   st.log.push('Week ' + st.week + ': Equipped ' + force.name + ' to level ' + force.equipment);
@@ -6540,7 +6540,7 @@ function resolveDzehurjacaChargeEnhanced(st, rng) {
     st.dzehurjacaAvailable = false;
     st.dzehurjacaCharged = true;
     
-    notes.push('📈 ZMP +12%! BL -15%! Girl coalition -8%!');
+    notes.push(' ZMP +12%! BL -15%! Girl coalition -8%!');
     notes.push(' Black Legion decimated!');
     notes.push('💪 Dzehurjaca Legion strengthened!');
     notes.push(' DZEHURJACA CHARGE - LEGENDARY VICTORY!');
@@ -6651,9 +6651,9 @@ function resolveParamilitaryBattle(st, attackerId, defenderId, rng) {
     defender.members = Math.max(0, defender.members - defenderLosses);
     defender.morale = Math.max(10, defender.morale - 15);
     
-    notes.push('📈 ' + attacker.name + ' gains ' + Math.floor(defender.members * 0.1) + ' members');
+    notes.push(' ' + attacker.name + ' gains ' + Math.floor(defender.members * 0.1) + ' members');
     notes.push('📉 ' + defender.name + ' loses ' + defenderLosses + ' members');
-    notes.push('📈 ' + attacker.name + ' morale +5%');
+    notes.push(' ' + attacker.name + ' morale +5%');
     notes.push('📉 ' + defender.name + ' morale -15%');
     
     st.log.push('Week ' + st.week + ': ' + attacker.name + ' defeated ' + defender.name + ' in battle');
@@ -6670,9 +6670,9 @@ function resolveParamilitaryBattle(st, attackerId, defenderId, rng) {
     defender.morale = Math.min(100, defender.morale + 5);
     
     notes.push('📉 ' + attacker.name + ' loses ' + attackerLosses + ' members');
-    notes.push('📈 ' + defender.name + ' gains ' + Math.floor(attacker.members * 0.05) + ' members');
+    notes.push(' ' + defender.name + ' gains ' + Math.floor(attacker.members * 0.05) + ' members');
     notes.push('📉 ' + attacker.name + ' morale -15%');
-    notes.push('📈 ' + defender.name + ' morale +5%');
+    notes.push(' ' + defender.name + ' morale +5%');
     
     st.log.push('Week ' + st.week + ': ' + defender.name + ' defeated ' + attacker.name + ' in battle');
   }
@@ -7237,7 +7237,7 @@ function updatePartyRelationships(st, partyId, data, rng) {
     { id: 'foreign_mission', name: 'Foreign Diplomatic Mission', desc: 'Send envoys to gain foreign support. +15% funds, +5% ZMP.', effect: { funds: 15, zmp: 5 } },
     { id: 'purge_opposition', name: 'Purge Opposition', desc: 'Remove hostile elements from the council. -10% BL, -5% ZPF, +3% ZMP.', effect: { bl: -10, zpf: -5, zmp: 3 } },
     { id: 'state_of_emergency', name: 'Declare State of Emergency', desc: 'Take emergency powers. +8% ZMP, -20% faculty, -10% unity.', effect: { zmp: 8, faculty: -20, unity: -10 } },
-    { id: 'appoint_cabinet', name: '👥 Appoint Cabinet', desc: 'Appoint your own cabinet. +5% ZMP, +3% faculty.', effect: { zmp: 5, faculty: 3 } },
+    { id: 'appoint_cabinet', name: ' Appoint Cabinet', desc: 'Appoint your own cabinet. +5% ZMP, +3% faculty.', effect: { zmp: 5, faculty: 3 } },
     { id: 'veto_bill', name: ' Veto Bill', desc: 'Veto a legislature bill. -5% ZMP, +10% faculty.', effect: { zmp: -5, faculty: 10 } },
     { id: 'executive_order', name: '📜 Executive Order', desc: 'Issue an executive order on education. +4% ZMP, +5% honor.', effect: { zmp: 4, honor: 5 } }
   ];
@@ -7299,7 +7299,7 @@ function updatePartyRelationships(st, partyId, data, rng) {
             st.raw.zpf[dm.id] = Math.max(0.5, (st.raw.zpf[dm.id] || 0) + action.effect.zpf);
           }
         }
-        notes.push('📈 ZPF ' + (action.effect.zpf >= 0 ? '+' : '') + action.effect.zpf + '%');
+        notes.push(' ZPF ' + (action.effect.zpf >= 0 ? '+' : '') + action.effect.zpf + '%');
       }
     }
     
@@ -7606,9 +7606,7 @@ function updatePartyRelationships(st, partyId, data, rng) {
     return value >= 80;
   }
 
-  /* ---------------- Initialize Relations ---------------- */
-  // Fix this in engine.js - replace the initRelations function with this:
-/* ---------------- Initialize Relations ---------------- */
+
 function initRelations(st) {
   var relations = {};
   
@@ -7688,7 +7686,7 @@ function initRelations(st) {
     var oldStage = getRelationStageLabel(oldVal);
     var newStage = getRelationStageLabel(newVal);
     
-    notes.push('📈 Relations with ' + pid.toUpperCase() + ' improved from ' + oldStage + ' to ' + newStage);
+    notes.push(' Relations with ' + pid.toUpperCase() + ' improved from ' + oldStage + ' to ' + newStage);
     
     if (st.affinity) {
       st.affinity[pid] = clamp((st.affinity[pid] || 50) + amount * 0.3, 0, 100);
@@ -7789,7 +7787,7 @@ function initRelations(st) {
             st.coalitionPartners.splice(index, 1);
           }
           
-          notes.push('📈 Black League support grows significantly!');
+          notes.push(' Black League support grows significantly!');
           return notes;
         }
         
@@ -7802,7 +7800,7 @@ function initRelations(st) {
           st.coalitionPartners.splice(index, 1);
         }
         
-        notes.push('📈 Black League support grows! ' + pid.toUpperCase() + ' keeps ' + Math.round((0.03 + rng() * 0.01) * 100) + '% of its supporters.');
+        notes.push(' Black League support grows! ' + pid.toUpperCase() + ' keeps ' + Math.round((0.03 + rng() * 0.01) * 100) + '% of its supporters.');
         vulnerablePids.push(pid);
       }
     }
@@ -10013,7 +10011,7 @@ if (eff.zalgriliankingLegionRefuses) {
               st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) + transfer);
             }
           }
-          notes.push('📈 BL loses votes to ZMP!');
+          notes.push(' BL loses votes to ZMP!');
         } else {
           if (D && D.DEMOS) {
             for (var i = 0; i < D.DEMOS.length; i++) {
@@ -10027,7 +10025,7 @@ if (eff.zalgriliankingLegionRefuses) {
               st.raw.iia[dm.id] = Math.max(0.5, (st.raw.iia[dm.id] || 0) + toIIA);
             }
           }
-          notes.push('📈 BL loses votes to ZPF and IIA!');
+          notes.push(' BL loses votes to ZPF and IIA!');
           st.affinity.zpf = clamp((st.affinity.zpf || 0) + 5, 0, 100);
           st.affinity.iia = clamp((st.affinity.iia || 0) + 5, 0, 100);
         }
@@ -10050,7 +10048,7 @@ if (eff.zalgriliankingLegionRefuses) {
         st.momentum = clamp((st.momentum || 0) - 4, -10, 20);
         st.unity = clamp(st.unity - 5, 0, 100);
         st.faculty = clamp(st.faculty - 3, 0, 100);
-        notes.push('📈 BL +4%, ZMP -3%');
+        notes.push(' BL +4%, ZMP -3%');
         st.log.push('Week ' + st.week + ': Crisis - Push failed');
       }
       msg = 'You launch a desperate push against the Black League.';
@@ -10097,7 +10095,7 @@ if (eff.zalgriliankingLegionRefuses) {
         }
       }
       st.unity = clamp(st.unity + 2, 0, 100);
-      notes.push('📈 ZMP +1%');
+      notes.push(' ZMP +1%');
       st.log.push('Week ' + st.week + ': Crisis - Defensive position');
       msg = 'You fortify your position against the Black League.';
     } else if (actionId === 'crisis_counter_propaganda') {
@@ -10117,7 +10115,7 @@ if (eff.zalgriliankingLegionRefuses) {
         st.affinity.bl = clamp((st.affinity.bl || 0) - 8, 0, 100);
         st.momentum = clamp((st.momentum || 0) + 2, -10, 20);
         st.unity = clamp(st.unity + 2, 0, 100);
-        notes.push('📈 BL -3%, ZMP +2%');
+        notes.push(' BL -3%, ZMP +2%');
         st.log.push('Week ' + st.week + ': Crisis - Counter propaganda success');
       } else {
         notes.push(' Your counter-propaganda campaign fails.');
@@ -10132,7 +10130,7 @@ if (eff.zalgriliankingLegionRefuses) {
         st.affinity.bl = clamp((st.affinity.bl || 0) + 4, 0, 100);
         st.momentum = clamp((st.momentum || 0) - 1, -10, 20);
         st.unity = clamp(st.unity - 2, 0, 100);
-        notes.push('📈 BL +2%, ZMP -1%');
+        notes.push(' BL +2%, ZMP -1%');
         st.log.push('Week ' + st.week + ': Crisis - Counter propaganda failed');
       }
       msg = 'You launch a counter-propaganda campaign against the Black League.';
@@ -10236,7 +10234,7 @@ if (eff.zalgriliankingLegionRefuses) {
   if (!f) { return { ok: false, msg: 'No paramilitary force available.' }; }
   var gained = 15 + Math.floor(rng() * 15);
   f.members += gained;
-  notes.push('⚔️ Recruited ' + gained + ' fighters. Legion now has ' + f.members + ' members.');
+  notes.push(' Recruited ' + gained + ' fighters. Legion now has ' + f.members + ' members.');
   msg = 'You recruit new fighters.';
 
 } else if (actionId === 'dzehurjaca_charge_enhanced') {
@@ -10257,7 +10255,7 @@ if (eff.zalgriliankingLegionRefuses) {
     if (actionId === 'relations_wein') {
   var weinGain = 8 + rng() * 4;
   st.relations.wein = Math.min(100, (st.relations.wein || 40) + weinGain);
-  notes.push('📈 Relations with Arbeiter von Wein improved by ' + Math.round(weinGain) + '%');
+  notes.push(' Relations with Arbeiter von Wein improved by ' + Math.round(weinGain) + '%');
   notes.push(' Current Wein relations: ' + Math.round(st.relations.wein) + '%');
   
   // Check if Wein alliance threshold reached
@@ -10274,7 +10272,7 @@ if (eff.zalgriliankingLegionRefuses) {
         st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) + 2);
       }
     }
-    notes.push('📈 ZMP +2% across all groups!');
+    notes.push(' ZMP +2% across all groups!');
     notes.push('💪 Allied actions are now 50% more effective!');
   }
   msg = 'You send envoys to Arbeiter von Wein.';
@@ -10283,7 +10281,7 @@ if (eff.zalgriliankingLegionRefuses) {
   st.relations.wein = Math.min(100, (st.relations.wein || 40) + weinGain2);
   st.funds -= 15; // Already deducted, but track it
   notes.push('🎁 Generous gift sent to Arbeiter von Wein!');
-  notes.push('📈 Relations improved by ' + Math.round(weinGain2) + '%');
+  notes.push(' Relations improved by ' + Math.round(weinGain2) + '%');
   notes.push('🌍 Current Wein relations: ' + Math.round(st.relations.wein) + '%');
   
   if (st.relations.wein >= 70 && !st.hasArbeiterAlly) {
@@ -10298,7 +10296,7 @@ if (eff.zalgriliankingLegionRefuses) {
         st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) + 3);
       }
     }
-    notes.push('📈 ZMP +3% across all groups!');
+    notes.push(' ZMP +3% across all groups!');
   }
   msg = 'You send a generous gift to Wein.';
 } else if (actionId === 'relations_wein_alliance') {

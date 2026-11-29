@@ -122,12 +122,12 @@ window.UIMP = (function () {
             '<div class="tabs">' +
               '<button id="tab-poll"        onclick="UIMP._setTab(\'poll\')">Poll</button>' +
               '<button id="tab-seats"       onclick="UIMP._setTab(\'seats\')">🪑 Seats</button>' +
-              '<button id="tab-hist"        onclick="UIMP._setTab(\'hist\')">📈 Trend</button>' +
-              '<button id="tab-congress"    onclick="UIMP._setTab(\'congress\')">🏛️ Congress</button>' +
+              '<button id="tab-hist"        onclick="UIMP._setTab(\'hist\')"> Trend</button>' +
+              '<button id="tab-congress"    onclick="UIMP._setTab(\'congress\')"> Congress</button>' +
               '<button id="tab-ambitions"   onclick="UIMP._setTab(\'ambitions\')">🎯 Ambitions</button>' +
               '<button id="tab-news"        onclick="UIMP._setTab(\'news\')">📰 News</button>' +
               '<button id="tab-cells"       onclick="UIMP._setTab(\'cells\')">🗺️ Hunt Cells</button>' +
-              '<button id="tab-cabinet"     onclick="UIMP._setTab(\'cabinet\')">💼 Cabinet</button>' +
+              '<button id="tab-cabinet"     onclick="UIMP._setTab(\'cabinet\')"> Cabinet</button>' +
             '</div>' +
             '<div id="right-body"></div>' +
           '</div>' +
@@ -933,7 +933,7 @@ window.UIMP = (function () {
 
   function renderFormationPicker(s, pending, isMyFormation) {
     var html = '<div class="result-box" style="border:3px solid #ffd700;padding:14px;margin:10px 0;background:rgba(255,215,0,0.06);">';
-    html += '<h3 style="color:#ffd700;">🏛️ Coalition Formation — ' +
+    html += '<h3 style="color:#ffd700;"> Coalition Formation — ' +
       esc(factionName(pending.leaderId)) + ' leads</h3>';
     if (isMyFormation) {
       html += '<p><b>Your party leads the formation attempt.</b> Choose a template or decline.</p>';
@@ -1512,7 +1512,7 @@ window.UIMP = (function () {
         s.cabinetFormation.leader === myFaction) {
       var taken = s.cabinetFormation.pickedMinistries.length;
       var need = s.cabinetFormation.allocation.leader;
-      html += '<h2>💼 Pick Your Ministries</h2>';
+      html += '<h2> Pick Your Ministries</h2>';
       html += '<div class="stat sub">' + taken + ' / ' + need + ' selected</div>';
       html += '<div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;">';
       var ministries = EMP.MINISTRY_LIST || [];
@@ -1535,10 +1535,10 @@ window.UIMP = (function () {
 
     // ---- Normal cabinet view ----
     if (!s.cabinet) {
-      return '<h2>💼 Cabinet</h2><div class="stat sub">No cabinet has been formed yet.</div>';
+      return '<h2> Cabinet</h2><div class="stat sub">No cabinet has been formed yet.</div>';
     }
 
-    html += '<h2>💼 Cabinet</h2>';
+    html += '<h2> Cabinet</h2>';
     html += '<div class="stat sub">Leader: <b>' + esc(factionName(s.cabinet.leader)) + '</b></div>';
     if (s.cabinet.partners && s.cabinet.partners.length > 0) {
       html += '<div class="stat sub">Partners: ' +

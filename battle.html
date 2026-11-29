@@ -33,7 +33,7 @@
 
   <script>
     window.addEventListener('load', function () {
-      // Sanity check
+      
       if (!window.BattleMap || !window.BattleUnits || !window.BattleFront || !window.BattleHOI4) {
         var missing = [];
         if (!window.BattleMap) missing.push('battle_map.js (js/battle.js)');
@@ -68,7 +68,7 @@
         }
       } catch (e) {}
 
-      // Boot in order
+     
     BattleMap.init({});
     BattleUnits.init({ playerStrength: playerStrength, enemyStrength: enemyStrength });
     BattleFront.init();

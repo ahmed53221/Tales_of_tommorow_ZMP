@@ -1,7 +1,4 @@
-  /*
- * Weekly events. 2 years of events (104 weeks).
- * Events are distributed across the 2-year timeline.
- */
+
 (function () {
   'use strict';
 
@@ -264,16 +261,16 @@
     {
       id: 'week3_wifi', week: 3, handler: 'ZMP',
       title: 'The WiFi Blackout',
-      body: 'The science wing rolled out a new content filter on Monday. By Tuesday half the school could not reach the sites they actually use. The gamers have started a petition. The honors students have counter-petitioned. The IT club has quietly threatened to walk. The faculty says the filter is "necessary for academic focus." Nobody in the room believes that.',
+      body: 'The Red and Rb petition to blackout certain <span class="ro16"> sites on </span> <span class="party-bl"> the internet </span> .Everyone in ZMP and ZPF is against this well except for <span class="unb"> jihadist </span> coz <span class="party-rb"> haram </span> but they can not do nothing.IIA and PL are devided.Meanwhile BL is still too <span class="pride"> prideful </span> to vote',
       choices: [
-        { text: 'Force the filter open. Full access.',
-          effects: { demo: { gamers: 8, arts: 4, freshmen: 3 }, faculty: -6, unity: 3, momentum: 3 } },
+        { text: 'Force the filter open. Full access to sites.Long live the rights of people.',
+          effects: { demo: { gamers: 20, arts: 4, freshmen: 3 }, faculty: -6, unity: 3, momentum: 3 } },
         { text: 'Negotiate a compromise. Filter only during class hours.',
          
-          effects: { demo: { gamers: 3, honor: 2 }, faculty: 2, unity: 1 } },
-        { text: 'Back the faculty. The filter stays.',
+          effects: { demo: { gamers: -1, honor: -2 }, faculty: 2, unity: 1 } },
+        { text: 'Back the faculty and "religion". The filter stays.',
          
-          effects: { faculty: 8, demo: { gamers: -6, honor: 3, freshmen: -2 }, momentum: -2 } }
+          effects: { faculty: 8, demo: { gamers: -6, honor: -1, freshmen: -2 }, momentum: -2 } }
       ]
     },
 
@@ -660,12 +657,12 @@
       id: 'vending',
       week: 1,
       title: 'The Vending Machine Question',
-      body: 'The machine outside the gym has been broken since September. Facilities says it can be repaired, replaced with a healthier model, or removed. Everyone has an opinion and nobody has a budget.',
+      body: 'The machine outside the gym has no snacks.The SPT and their club <span class="party-spt"> sportica </span> support this and want more <span class="una"> vegan </span> stuff <span class="party-rep"> republia </span> supports them too.Naturally the Bl is too radical to say their opinion or vote.The Red rb and IIA are strongly against this.Now as we are the <span class="party-zmp"> interm government </span>.Till now we were regarded as <span class="white"> lone wolves </span> due to not participating in parlament.Now it is our time to choose and wolves don\'t eat <span class="una"> vegan stuff </span> .',
       choices: [
-        { text: 'Demand a full repair, same snacks, no changes.',
+        { text: 'Demand a full repair, and disband the vegan devils.',
           
-          effects: { demo: { freshmen: 3, athletes: 2, buskids: 2, honor: -1 }, momentum: 2 } },
-        { text: 'Push the healthy-options replacement.',
+          effects: { demo: { freshmen: 7, athletes: 5, buskids: 5, honor: 4 }, momentum: 2 } },
+        { text: 'Push the same options.',
           
           effects: { demo: { honor: 4, arts: 1, athletes: -3, freshmen: -3 }, faculty: 12 } },
         { text: 'Let the Red Bench own the issue; stay out.',
@@ -673,23 +670,7 @@
           effects: { party: { rb: 2 }, affinity: { rb: 12 }, unity: -2 } }
       ]
     },
-    {
-      id: 'wifi',
-      week: 3,
-      title: 'The Blocked-Sites List',
-      body: 'IT has quietly extended the content filter to cover game sites, streaming, and — by accident — the library catalogue. The lab crowd is furious and has a petition with 140 signatures.',
-      choices: [
-        { text: 'Champion the petition in full.',
-          note: 'The gamers will remember this.',
-          effects: { demo: { gamers: 8, freshmen: 2, honor: -2 }, faculty: -14, affinity: { iia: 18 }, momentum: 3 } },
-        { text: 'Negotiate a narrow fix: unblock the catalogue only.',
-          note: 'Sensible. Deeply unsatisfying.',
-          effects: { demo: { honor: 3, gamers: -2 }, faculty: 6, unity: 2 } },
-        { text: 'Support the filter. Study hall should be quiet.',
-          note: 'A choice with consequences.',
-          effects: { demo: { honor: 5, gamers: -10, arts: -1 }, faculty: 16, affinity: { zpf: 10, iia: -20 } } }
-      ]
-    },
+    
    
 {
   id: 'bl_ultimatum',
@@ -1859,7 +1840,7 @@
   id: 'local_elections',
   week: 3,
   title: ' Local Classroom Elections Announced!',
-  body: 'The classroom elections are being held across the school! Each classroom will elect representatives to the Student Council. This is where grassroots support is built. Your performance here will affect your national standing.',
+  body: 'The classroom elections are being held across the school!This will help <span class="party-zmp"> us </span> prepare for real ones in <span class="party-red"> local elections </span> the ZMP mostly supports <span class="party-iia"> democracy </span> Even tho it is against our program.The <span class="text-tricolor"> other </span> parties mostly do not care as leadership is <span class="party-rb">heavily centralised </span> so it carries little to no reward except for <span class="pride"> prestige </span> .',
   choices: [
     { 
       text: 'Campaign aggressively in every classroom.',
@@ -2164,7 +2145,7 @@
 {
   id: 'tiia_family_values',
   week: -1,
-  title: '🕊️ TIIA Proposes a Values Charter',
+  title: ' TIIA Proposes a Values Charter',
   body: 'TIIA has introduced a Values Charter — a statement of shared moral principles the school should teach. It is moderate, but it is religious.',
   choices: [
     { text: 'Support the Values Charter.',

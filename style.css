@@ -1387,7 +1387,7 @@ ol.ideology > li:focus-visible, ul.choices li:focus-visible, header#top nav butt
 .gol {color: #f3db04 !important; font-weight: 700;}
 
 
-/* Fix dark mode visibility for Black and Gray parties */
+
 [data-theme="dark"] .party-bl  { color: #cbd5e1 !important; } /* Turns light gray in dark mode */
 [data-theme="dark"] .party-rep { color: #94a3b8 !important; }
 [data-theme="dark"] .party-zpf { color: #22c55e !important; } /* Brighten dark green */

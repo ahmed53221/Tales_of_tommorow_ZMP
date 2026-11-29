@@ -230,10 +230,7 @@ window.BattleMap = (function () {
           h += fractalNoise(nx * 6.0, ny * 6.0) * kf * 0.15;
         }
 
-        // <<< RB FIX: carve a valley punch at Kalajevo (city position)
-        // so the city is reachable. City sits at world (620, 420) →
-        // normalized (0.443, 0.420). Radius 0.045 in normalized units
-        // ≈ 63 world units — enough for the city tile + approaches.
+       
         var calX = nx - 0.443;
         var calY = ny - 0.420;
         var calDist = Math.sqrt(calX * calX + calY * calY);
