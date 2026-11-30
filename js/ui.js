@@ -7078,7 +7078,7 @@ api.sabotageCell = function() {
       '<span class="pc">' + fmt(others) + '%</span></div>';
 
     var ideo = '<hr class="rule">' +
-      '<div class="ideo-line"><span>Support for spirit maximalism:</span><span>' +
+      '<div class="ideo-line"><span>Support for Zalgrilianism:</span><span>' +
       fmt(E.spiritSupport(st)) + '%</span></div>' +
       '<div class="ideo-line muted"><span>Support for gate closure:</span><span>' +
       fmt(E.gateSupport(st)) + '%</span></div>';

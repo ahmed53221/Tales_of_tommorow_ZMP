@@ -3755,8 +3755,8 @@ function checkRedMilitiaCoup(st, rng) {
     st.pendingEvent = {
       id: 'red_coup_event',
       week: st.week,
-      title: ' THE RED UPRISING',
-      body: 'The Red Militia, backed by the Red Front and Red Bench, has barricaded the cafeteria and seized the gymnasium. They are demanding the immediate dissolution of the council and the establishment of a Student Commune. If you do not stop them, the school falls to the revolution.',
+      title: ' THE RED UPRISING/Resurgence',
+      body: 'The Red Militia, backed by the Red Front and Red Bench, wants to end <span class="party-zmp"> our </span> rule over Their land and even <span class="party-rb"> far beyond </span>.They demand <span class="party-zmp"> our surrender </span> But they are so serious now that we do not even have picture of them so we have options.But logical one is preety <span class="party-zmp"> obvious </span>',
       choices: [
         {
           text: 'Deploy the Dzehurjaca Legion to crush the uprising.',

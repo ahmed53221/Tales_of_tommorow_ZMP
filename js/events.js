@@ -300,15 +300,15 @@
     {
       id: 'week8_old_zalians', week: 8, handler: 'ZMP',
       title: 'The Old Zalians Revolt',
-      body: 'A regional splinter of the ZMP has walked out of the party congress in the western districts. They call themselves the "Old Zalians." They are weak, scattered, and nationally irrelevant — but they have taken the party newspaper and the trade union halls in two towns, and they are denouncing the "council of collaborators" in the capital. The Marshal has not yet been asked to intervene.',
+      body: 'The <span class="party-zal"> Zalians </span> plan a <span class="pride"> revolution to bring social monarchism (Zalgrilianism) </span> to the <span class="ro16"> Western kingdoms </span> currently being controlled mostly by the Red and Rb government.But as <span class="party-zal"> Zalians </span> and <span class="party-zmp">  Zalgrilians </span> keep moving in to the area of aincient <span class="party-zal">  Zalian </span> capital of <span class="una"> Nezłe </span>.The Red and Rb fear <span class="una"> Zaliro-Zalgrilian </span> majority in next election they had decided to <span class="party-rb"> ban </span> the party.Now <span class="party-zal"> Zalians </span> are asking us for money for their <span class="pride"> little revolution </span> beginning with a protest.',
       choices: [
-        { text: 'Bring them back in. Offer them a place at the table.',
+        { text: 'Give them money.<span class="ro16">A Las Baricadas</span>.',
           
-          effects: { unity: 5, affinity: { zpf: 5 }, demo: { seniors: 3, honor: 2 }, momentum: -1,
+          effects: { funds: -25, unity: 5, affinity: { zpf: 15 }, demo: { seniors: 13, honor: 7 }, momentum: 4,
             setFlags: { oldZaliansAbsorbed: true, oldZaliansHostile: false } } },
-        { text: 'Do nothing. They are small.',
+        { text: 'Do nothing. They are small.And avoid upsetting Red.',
           
-          effects: { demo: { seniors: -2, buskids: -2 }, momentum: -2,
+          effects: { demo: { seniors: -10, buskids: -8 }, momentum: -2,
             setFlags: { oldZaliansHostile: true } } }
       ]
     },
@@ -319,15 +319,15 @@
     {
       id: 'week11_zalians_nezle', week: 11, handler: 'ZMP',
       title: 'The Zalians at Nezle',
-      body: 'The Zalian minority has been pushed out of the northern districts and into the valley at Nezle. They have appealed to the council for protection. The council has refused them twice. The Dzehurjaca Legion has offered to ride out and escort them home. The Marshal is waiting for orders.',
+      body: 'After the beginning of <span class="pride">  the revolution </span> <span class="party-zal"> Zalians </span> took the places bordering <span class="party-zmp"> Second Zalgrilian empire </span>.Establishing their capital at <span class="party-zal"> Nezłe </span>.They managed to lay siege to <span class="party-red"> Qualia </span>.But without proper equipment the siege was broken and <span class="party-zal"> Zalians </span> were pushed to <span class="party-zal"> Nezłe </span>.They are now beging us to come and save them.If <span class="party-zmp"> we </span> do not succed we close every door to cooperation with Red and Rb parties.',
       choices: [
         { text: 'This is not our fight. Let them go.',
           
           effects: { momentum: -3, unity: -2,
             setFlags: { zaliansAbandoned: true, dzehurjacaToNezle: false } } },
-        { text: 'The Dzehurjaca rides again. Order the Marshal out.',
+        { text: 'The Dzehurjaca shall <span class="party-zal"> save </span> our <span class="party-zmp"> holy land </span>.As the polish wing would say <span class="pride">  Albo do zwycięstwa lub porażki </span>.',
          
-          effects: { momentum: 6, unity: 4, faculty: -4,
+          effects: { momentum: 6, unity: 4, faculty: -4,demo: { seniors: 13, honor: 7 },
             setFlags: { dzehurjacaToNezle: true, zaliansAbandoned: false } } }
       ]
     },
@@ -386,23 +386,20 @@
       week: -1,
       handler: 'any',
       title: 'The Midterm Slump',
-      body: 'The honeymoon phase is over. The student body is exhausted by politics, and the faculty is tired of the constant campaigning. Attendance at council meetings has dropped to an all-time low. If you don\'t do something, the council will become irrelevant.',
+      body: '<span class="party-zmp"> We </span> have won everywhere we went in <span class="party-zal"> Qualia, </span> against the <span class="party-bl">Black league </span> We have preety good support.<span class="party-zmp"> We </span> need to <span class="gol"> celebrate </span> what do we do.',
       condition: function(st) { return st.week >= 25 && st.week <= 35 && !st.eventDone['midterm']; },
       choices: [
         { 
           text: 'Host a massive school festival to boost morale.',
-          note: 'Costs funds and volunteers, but unites the school.',
-          effects: { funds: -30, vol: -5, unity: 10, demo: { freshmen: 4, athletes: 4, arts: 4 }, momentum: 3 } 
+          effects: { funds: -30, vol: -5, unity: 10, demo: { freshmen: 8, athletes: 8, arts: 8 }, momentum: 3 } 
         },
         { 
-          text: 'Implement mandatory council attendance for clubs.',
-          note: 'Authoritarian. The faculty loves it, the students hate it.',
-          effects: { faculty: 12, unity: -5, demo: { honor: 4, buskids: -5, gamers: -3 } } 
+          text: '<span class="party-zmp">We </span> are going to a vaccation.7 days whole party.<span class="pride">See you in Miami </span>',
+          effects: { faculty: 12, unity: 20, funds: -150, demo: { honor: 25, buskids: 25, gamers: 25 } } 
         },
         { 
-          text: 'Lean into the apathy. Focus on backroom deals.',
-          note: 'Ignore the public. Strengthen your coalition.',
-          effects: { coalitionStability: 15, momentum: -3, demo: { freshmen: -2 } } 
+          text: 'Relax',
+          effects: { coalitionStability: 15, momentum: -3, demo: { freshmen: 2 } } 
         }
       ]
     },
@@ -548,25 +545,25 @@
         return st.flags && st.flags.dzehurjacaToNezle &&
           dzehurjacaStrength(st) > redRbBlStrength(st);
       },
-      title: 'Qualia Falls',
-      body: 'The Legion has broken the valley roads and pushed the Red Front back to Qualia. The town has fallen. The Red Front and Red Bench are trapped in the valley. The Marshal is asking the council for orders — annexation, vassalage, or terms.',
+      title: '<span class="party-zmp"> Zalgrilia victorious </span>',
+      body: '<span class="party-zmp">Our militia </span> along with <span class="party-zal"> Zalians </span> have did it <span class="party-zmp"> Qualia </span> has fallen for second time and <span class="party-zmp"> First time </span> in modern history.Like in <span class="ro16"> the old days </span>.When we as a part of <span class="pride">Mayan brotherhood </span> took it from <span class="party-zmp"> the old democratic city-sate of Qualia </span> / <span class="party-red">Anarchists</span> / <span class="party-zmp">Anti-Mayo-Zalians</span> / <span class="party-rb">Kafirs </span>.Yeah eveyone has a diffrent name for it.Anyway like old time the <span class="gol">Dzehurjaca </span>charged from the hills swarming <span class="party-rb"> the enemies </span>.Now there is olny one thing left the <span class="white"> peace deal </span>.<span class="party-zmp"> ¡Viva Zalgrilia </span> .',
       choices: [
-        { text: 'Annex them. Full incorporation into the ZMP.',
+        { text: 'Annex them. Full incorporation into the <span class="party-zmp"> Second Zalgrilian empire </span>.',
         
-          effects: { demo: { buskids: 6, freshmen: 4 }, momentum: 6, unity: 3,
+          effects: { demo: { buskids: 20, freshmen: 30 }, momentum: 6, unity: 3,
             setFlags: { qualiaAnnexed: true, qualiaVassalised: false, qualiaZalianRights: false } } },
-        { text: 'Vassalise them. A new federation.',
+        { text: 'Vassalise them. A new federation entering <span class="party-zmp"> Zalgrilian bloc </span>.',
           
           effects: { momentum: 4, unity: -2, faculty: 2,
             setFlags: { qualiaVassalised: true, qualiaAnnexed: false, qualiaZalianRights: false,
                         zspZlpFormed: true, redRbReformed: true } } },
-        { text: 'Rights for the Zalians. A settlement.',
+        { text: 'Rights for the Zalians. Mercy For Red and Rb.But <span class="party-zal"> new zalian </span> can not be banned.And <span class="party-zal">Zalian </span> and <span class="party-zmp"> Zalgrilian </span> get <span class="party-zmp">20% </span> of guaranteed seats in <span class="text-tricolor"> Western kingdoms parlament </span>.',
           
-          effects: { demo: { buskids: 3, freshmen: 3, honor: 4 }, unity: 5, faculty: 5,
+          effects: { demo: { buskids: 10, freshmen: 10, honor: 10 }, unity: 10, faculty: 10,
             setFlags: { qualiaZalianRights: true, qualiaAnnexed: false, qualiaVassalised: false } } }
       ]
     },
-
+//
     /* ============================================================
      * WEEK 16 — Second Zalgrilian Civil War (launch trigger)
      * ============================================================ */
@@ -593,10 +590,10 @@
       id: 'week16_qualia_annexed', week: 16, handler: 'ZMP',
       condition: function (st) { return st.flags && st.flags.qualiaAnnexed; },
       title: 'Qualia Absorbed',
-      body: 'The annexation of Qualia is complete. The Red Front and Red Bench have been dissolved into the ZMP. Their remnants continue to fight in the eastern districts — the Black League is now openly backing them.',
+      body: 'The annexation of Qualia is complete. The Red Front and Red Bench have been dissolved into the ZMP.It now acts as <span class="party-zmp">a part of empire</span> a state with their own crown.Crown was given to Rifet Pehlo,taking the claim of <span class="unb"> Rifet IX </span>.The <span class="party-zmp"> new province </span> has mostly stabilised.Only a minor <span class="party-bl">Black league</span> led insurgency keeps a bit of high mountains.But they will just <span class="party-rb"> starve </span> up there.<span class="party-zmp">Lang Livela Mekrusa Zalgrilia </span> .',
       choices: [
         { text: 'Integrate them. Full absorption.',
-          effects: { party: { red: -10, rb: -10, bl: 2, ZMP: 4 }, momentum: 2, unity: -2,
+          effects: { party: { red: -10, rb: -10, bl: -2, ZMP: 4 }, momentum: 2, unity: -2,
             setFlags: { redRbAbsorbed: true } } }
       ]
     },
@@ -723,33 +720,7 @@
 },
 
 
-{
-  id: 'bl_collapse',
-  week: -1,
-  title: '⚫ THE BLACK LEAGUE COLLAPSES!',
-  body: 'The Black League has overreached. Their brutality has turned the student body against them. But a cornered beast is most dangerous. They will not go quietly into the night.',
-  choices: [
-    { 
-      text: 'FINISH THEM. Total victory. No mercy for fascists.',
-      note: 'You pursue total victory. BL -15%, but they fight to the last. Some of your supporters may be hurt.',
-      effects: { blCollapse: 'finish' }
-    },
-    { 
-      text: 'Offer terms. Surrender their leaders and disband.',
-      note: 'You offer a deal. BL -10%, leaders expelled. The ideology remains but is weakened.',
-      effects: { blCollapse: 'terms' }
-    },
-    { 
-      text: 'Let them dissolve naturally. Focus on healing the school.',
-      note: 'BL dissolves slowly. -5% BL, but their ideas linger and may return.',
-      effects: { blCollapse: 'dissolve' }
-    }
-  ],
-  condition: function(st) { 
-    var blSupport = window.Engine.getPartySupport(st, 'bl');
-    return blSupport < 25 && blSupport > 10 && !st.blCollapseTriggered;
-  }
-},
+
 
 
 {
@@ -805,22 +776,20 @@
   id: 'intellectual_resistance',
   week: 24,
   title: ' The Intellectual Resistance',
-  body: 'A group of faculty and honor students have formed an underground resistance to the Black League. They need your support. But helping them is risky - the BL targets intellectuals and "enemies of the people."',
+  body: 'A group of faculty and honor students have formed a <span class="ro16"> Resistance </span>. They demand <span class="white"> Smartest </span> lead.Now they are not members of ZMP so logical solution is <span class="party-zmp"> The Dzehurjaca </span>',
   choices: [
     { 
-      text: 'Support them openly. We stand with the thinkers against fascism.',
-      note: 'Faculty +8, honor +6. BL +4% (targets intellectuals). You become a target.',
-      effects: { intellectualResistance: 'open' }
+      text: 'Support them openly. We stand with the thinkers ',
+      effects: { demo:{honor: 50, gamers: -20,Athletes: -20} }
     },
     { 
-      text: 'Support them secretly. Provide resources and protection.',
-      note: 'Faculty +4, honor +3. BL +1% (they suspect but can\'t prove).',
-      effects: { intellectualResistance: 'secret' }
+      text: 'Send Dzehurjaca in.',
+      
+      effects: { demo:{honor: -50, gamers: 20,Athletes: 20} }
     },
     { 
       text: 'Distance yourself. Too risky for the coalition.',
-      note: 'Faculty -5, honor -3. BL gains confidence. Intellectuals feel abandoned.',
-      effects: { intellectualResistance: 'distance' }
+      effects: { }
     }
   ]
 },
@@ -1019,19 +988,17 @@
     {
       id: 'scandal',
       week: 20,
-      title: 'The Locker Room Photo',
-      body: 'A photo is circulating of your treasurer using club funds for a very large pizza order. It was, in fairness a preety stupid idea',
+      title: '<span class="pride"> Grand Theft Pizza </span>',
+      body: 'It seems the <span class="party-zmp"> steward of our party </span> forgot that you need to pay when you order something.So he <span class="party-rb"> Stole </span> 20 PIZZAS! 20.Now the <span class="party-iia"> Dominos </span> want their money.He even went that far to <span class="gol"> change the boxes </span> into "free pizza" ones.Now what do we do do we <span class="party-iia"> pay </span> or do we try do downplay it.Anyhow our party will get a hit from this <span class="party-red"> idiotism </span>',
       choices: [
-        { text: 'Full transparency: publish every receipt.',
-          note: 'Painful now, clean later.',
-          effects: { demo: { honor: 4, arts: 2, freshmen: -3 }, faculty: 10, momentum: -3, unity: 3 } },
-        { text: 'Remove the treasurer immediately.',
-          note: 'Decisive. Costs you an operator.',
-          effects: { demo: { honor: 3, seniors: -2 }, vol: -4, unity: -6, faculty: 8 } },
-        { text: 'Say nothing and let the news cycle die.',
-          effects: { demo: { honor: -6, freshmen: -2, gamers: 1 }, party: { bl: 4, republia: 3 }, faculty: -8 } },
-        { text: 'Blame the Black League for leaking it.',
-          note: 'Dangerous. Effective if it lands.',
+        { text: 'Pay the Bill',
+          
+          effects: {funds: -20} },
+        { text: 'Sue the <span class="party-iia">Pizza place </span> on the counts of <span class="party-rb"> terrorism </span>.',
+          effects: { demo: { honor: 15, seniors: 20 }, vol: -4, unity: -14, faculty: -20 } },
+        { text: 'Do nothing.',
+          effects: { demo: { honor: -15, freshmen: -20, gamers: -7,}, party: { bl: 4, republia: 3 }, faculty: -8 } },
+        { text: 'Blame the Black League.',
           effects: { gamble: 'blame_bl' } }
       ]
     },
@@ -1078,21 +1045,6 @@
   ],
   condition: function(st) { return st.battle2Won === true; }
 },
-    {
-      id: 'league',
-      week: 25,
-      title: 'The Inter-School League Vote',
-      body: 'The district wants your school to keep hosting the inter-school activities league. It costs three Saturdays and brings four hundred visiting students through your hallways.',
-      choices: [
-        { text: 'Stay in the league. Host proudly.',
-          effects: { gates: -3, demo: { athletes: 5, arts: 4, honor: 2, buskids: -2 }, faculty: 8 } },
-        { text: 'Withdraw. Our school, our Saturdays.',
-          note: 'Gate closure. Popular with the isolationist blocs.',
-          effects: { gates: 4, demo: { buskids: 4, gamers: 3, athletes: -5, arts: -4 }, affinity: { bl: 15, semp: 12, republia: 10 } } },
-        { text: 'Host, but charge admission and keep the gate.',
-          effects: { gates: 1, funds: 30, demo: { honor: 2, arts: -1 }, faculty: -4 } }
-      ]
-    },
     {
       id: 'fall_of_center',
       week: 26,
@@ -1862,20 +1814,20 @@
   id: 'local_elections_history',
   week: 19,
   title: ' Classroom Elections - History Wing',
-  body: 'The History Wing is holding their classroom elections! The honor students and seniors dominate this area. The ZPF and Republia are strong here. How will you campaign?',
+  body: 'The History Wing is holding their classroom elections! This in the <span class="ro16"> history </span> of the elections here was always a playground for ZMP only being out of government once with every party in a coalition  from ZPF to SPT.But as these are <span class="ro16"> local elections </span> no one cares',
   choices: [
     { 
-      text: 'Campaign on academic excellence.',
+      text: 'Campaign on party program.',
       note: 'Appeals to honor students. ZMP gains 2-4% support.',
       effects: { LocalElection: 'academic' }
     },
     { 
-      text: 'Campaign on practical skills for the future.',
+      text: 'Campaign on the knowledge.',
       note: 'Appeals to seniors. ZMP gains 2-3% support.',
       effects: { LocalElection: 'practical' }
     },
     { 
-      text: 'Let the students decide. No campaign.',
+      text: 'Let the students decide.<span class="party-zmp">we </span> shall always win.',
       note: 'ZPF and Republia gain 3-5% support.',
       effects: { LocalElection: 'ignore_local' }
     }
