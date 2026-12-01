@@ -4014,11 +4014,11 @@ function renderEventImage(eventId, eventTitle) {
         
         html += '<button class="act" ' + (disabled ? 'disabled' : '') +
           ' onclick="UI.runMinistryAction(\'' + ministryId + '\',\'' + action.id + '\')">' +
-          '<b>' + esc(action.name) + '</b>' +
+          '<b>' + action.name + '</b>' +
           '<span class="cost">' + (action.cost.ap ? action.cost.ap + ' AP' : '') + 
           (action.cost.budget ? ' · $' + action.cost.budget : '') + '</span>' +
-          '<span class="d">' + esc(action.desc) + '</span>' +
-          (reqText ? '<span class="d" style="color:#ff6b6b;"> ' + esc(reqText) + '</span>' : '') +
+          '<span class="d">' + action.desc+ '</span>' +
+          (reqText ? '<span class="d" style="color:#ff6b6b;"> ' + reqText + '</span>' : '') +
           '</button>';
       });
       html += '</div>';
@@ -4136,7 +4136,7 @@ function renderEventImage(eventId, eventTitle) {
     }
     
     endingHtml += '<p style="font-size:0.9rem;color:#888;letter-spacing:0.1em;text-transform:uppercase;margin-top:' + (e.ending === 'natural_governing' ? '10px' : '20px') + ';">A chapter in history closes.</p>';
-    // Remove esc() from title and subtitle
+    
     endingHtml += '<h2 style="font-size:2.2rem;margin:10px 0 5px 0;">' + (e.title || '') + '</h2>';
     if (e.subtitle) {
       endingHtml += '<p style="font-size:1.1rem;color:#aaa;font-style:italic;">' + (e.subtitle || '') + '</p>';
@@ -4348,7 +4348,7 @@ function checkAchievements(st) {
       var m = ministries[mId];
       html += '<button class="act" onclick="UI.viewMinistry(\'' + mId + '\')" style="text-align:center;padding:10px;">';
       html += '<span style="font-size:1.5rem;display:block;">' + m.icon + '</span>';
-      html += '<span style="font-weight:bold;">' + esc(m.name) + '</span>';
+      html += '<span style="font-weight:bold;">' + m.name + '</span>';
       html += '</button>';
     }
     html += '</div>';
@@ -7526,14 +7526,14 @@ api.sabotageCell = function() {
     if (!pending) return 'No decision pending.';
     
     var html = '<h2 class="scene-title">A Matter of Policy</h2>';
-    html += '<p class="lead" style="font-family:var(--font-heading); font-style:italic;">How will you handle the <b>' + esc(pending.action.name) + '</b>?</p>';
+    html += '<p class="lead" style="font-family:var(--font-heading); font-style:italic;">How will you handle the <b>' + pending.action.name + '</b>?</p>';
     
     html += '<div style="display:flex; flex-direction:column; gap:12px; margin:30px 0;">';
     
     pending.action.options.forEach(function(opt) {
       html += '<div class="result-box" style="border-left:3px solid var(--border); padding:20px; background:#1a1a1a;">';
-      html += '<h3 style="margin:0 0 8px 0; color:#fff; font-size:1.2rem; font-family:var(--font-heading);">' + esc(opt.text) + '</h3>';
-      html += '<p style="color:#aaa; font-size:0.95rem; line-height:1.6; margin:0 0 20px 0;">' + esc(opt.desc) + '</p>';
+      html += '<h3 style="margin:0 0 8px 0; color:#fff; font-size:1.2rem; font-family:var(--font-heading);">' + opt.text + '</h3>';
+      html += '<p style="color:#aaa; font-size:0.95rem; line-height:1.6; margin:0 0 20px 0;">' + opt.desc + '</p>';
       
       html += '<button class="btn" style="width:100%; text-align:left; background:transparent; border:1px solid #444;" onclick="UI.resolveMinistryChoice(\'' + opt.id + '\')">Issue the Directive</button>';
       html += '</div>';
@@ -7562,7 +7562,7 @@ api.sabotageCell = function() {
     
     var html = '<div style="text-align:center; padding:30px 0; border-bottom:2px solid ' + color + '; margin-bottom:25px;">';
     html += '<h1 style="color:' + color + '; font-size:2rem; margin:0 0 10px 0; text-transform:uppercase; letter-spacing:2px; font-family:var(--font-heading);">' + header + '</h1>';
-    html += '<h3 style="color:#ddd; font-size:1.1rem; margin:0; font-family:var(--font-heading); font-style:italic;">"' + esc(res.optionText) + '"</h3>';
+    html += '<h3 style="color:#ddd; font-size:1.1rem; margin:0; font-family:var(--font-heading); font-style:italic;">"' + res.optionText + '"</h3>';
     html += '</div>';
     
     html += '<div style="max-width:650px; margin:0 auto; background:#161412; padding:25px; border-left:1px solid #333; border-right:1px solid #333;">';
@@ -7571,7 +7571,7 @@ api.sabotageCell = function() {
     html += '<div style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">';
     
     res.notes.forEach(function(n) {
-      html += '<p style="font-size:1rem; color:#c4c0b8; line-height:1.6; margin:0;">' + esc(n) + '</p>';
+      html += '<p style="font-size:1rem; color:#c4c0b8; line-height:1.6; margin:0;">' + n + '</p>';
     });
     
     html += '</div></div>';

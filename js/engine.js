@@ -3578,7 +3578,7 @@ function resolveBattle4(st, choice, rng) {
       notes.push(' BL +0%, ZMP +2%');
       st.log.push('Week ' + st.week + ': BL Propaganda - Exposed');
     } else if (choice === 'ignore') {
-      notes.push('😤 You let them talk. Actions speak louder.');
+      notes.push(' You let them talk. Actions speak louder.');
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
           var dm = D.DEMOS[i];
@@ -7170,7 +7170,16 @@ function updatePartyRelationships(st, partyId, data, rng) {
               { id: 'strict_filters', text: 'Install Strict Content Filters', desc: 'Block all gaming, streaming, and social media sites during school hours. The faculty insists this is necessary for academic focus.', effects: { faculty: 5, demo: { gamers: -5, arts: -2 } }, reaction: { partyId: 'iia', text: "The IIA condemns the Luddite policies, warning of a digital divide.", supportDelta: 3 } },
               { id: 'open_access', text: 'Open the Network to All', desc: 'Trust the students to manage their own distractions. It will make the labs happy, but the teachers will be furious.', effects: { faculty: -6, demo: { gamers: 6 } }, reaction: { partyId: 'zpf', text: "The Centre Party warns that this will destroy the moral fabric of the school.", supportDelta: 2 } }
             ]
-          }
+          },
+          { 
+            id: 'Black_divide', name: 'The <span class="party-bl"> Black hackers </span> ', desc: 'The <span class="party-bl"> Black league </span> is continiously trying to <span class="party-rb"> block </span> all games for <span class="party-zmp"> our </span> region.Now <span class="party-bl"> they </span> were dumb enough to not use <span class="party-iia"> VPN </span>.There is a <span class="ro16"> few </span> ways we could solve this .', 
+            cost: { ap: 1, budget: 0 },
+            options: [
+              { id: 'Black_divide_rjaca', text: 'The <span class="party-bl"> Black hackers </span> have left their <span class="pride"> IP </span> ', desc: 'We know their location.<span class="party-zmp"> Dzehurjaca </span> charge', effects: { faculty: -25, demo: { gamers: 27, arts: 12 } }, reaction: { partyId: 'iia', text: "The IIA condemns agressivenes.", supportDelta: 3 } },
+              { id: 'Black_divide_hack', text: 'Let\'s establish <span class="white">White hackers </span>', desc: 'They will protect <span class="ro16"> free </span> internet.¡<span class="party-zal">Viva pirates of the web </span>.', effects: { faculty: 6, demo: { gamers: 12 }, funds: -20 }, reaction: { partyId: 'zpf', text: "The ZPF wanted more direct intervention.", supportDelta: 2 } }
+            ]
+          },
+          
         ];
         break;
 
@@ -7417,152 +7426,25 @@ function updatePartyRelationships(st, partyId, data, rng) {
     return notes;
   }
 
-  function resolvePartyResurgence(st, choice, rng) {
-    var notes = [];
-    var zmpSupport = getPartySupport(st, 'ZMP');
-    
-    var targetParty = null;
-    var eatAmount = 0;
-    var partyName = '';
-    var partyId = '';
-    
-    if (choice === 'coopt_red' || choice === 'crush_red' || choice === 'ignore_red') {
-      targetParty = 'red';
-      partyName = 'Red Front';
-      partyId = 'red';
-      if (choice === 'coopt_red') eatAmount = 0.06 + rng() * 0.04;
-      else if (choice === 'crush_red') eatAmount = 0.10 + rng() * 0.06;
-      else eatAmount = 0.16 + rng() * 0.08;
-    } else if (choice === 'coopt_iia' || choice === 'crush_iia' || choice === 'ignore_iia') {
-      targetParty = 'iia';
-      partyName = 'IIA';
-      partyId = 'iia';
-      if (choice === 'coopt_iia') eatAmount = 0.06 + rng() * 0.02;
-      else if (choice === 'crush_iia') eatAmount = 0.08 + rng() * 0.04;
-      else eatAmount = 0.14 + rng() * 0.06;
-    } else if (choice === 'coopt_zpf' || choice === 'crush_zpf' || choice === 'ignore_zpf') {
-      targetParty = 'zpf';
-      partyName = 'ZPF';
-      partyId = 'zpf';
-      if (choice === 'coopt_zpf') eatAmount = 0.04 + rng() * 0.04;
-      else if (choice === 'crush_zpf') eatAmount = 0.08 + rng() * 0.06;
-      else eatAmount = 0.12 + rng() * 0.06;
-    } else if (choice === 'coopt_semp' || choice === 'crush_semp' || choice === 'ignore_semp') {
-      targetParty = 'semp';
-      partyName = 'SEMP';
-      partyId = 'semp';
-      if (choice === 'coopt_semp') eatAmount = 0.06 + rng() * 0.04;
-      else if (choice === 'crush_semp') eatAmount = 0.10 + rng() * 0.06;
-      else eatAmount = 0.16 + rng() * 0.08;
-    } else if (choice === 'coopt_republia' || choice === 'crush_republia' || choice === 'ignore_republia') {
-      targetParty = 'republia';
-      partyName = 'Republicans';
-      partyId = 'republia';
-      if (choice === 'coopt_republia') eatAmount = 0.08 + rng() * 0.04;
-      else if (choice === 'crush_republia') eatAmount = 0.10 + rng() * 0.06;
-      else eatAmount = 0.18 + rng() * 0.08;
-    } else if (choice === 'coopt_sportica' || choice === 'crush_sportica' || choice === 'ignore_sportica') {
-      targetParty = 'sportica';
-      partyName = 'Sportica';
-      partyId = 'sportica';
-      if (choice === 'coopt_sportica') eatAmount = 0.06 + rng() * 0.02;
-      else if (choice === 'crush_sportica') eatAmount = 0.08 + rng() * 0.06;
-      else eatAmount = 0.12 + rng() * 0.08;
-    } else if (choice === 'coopt_pl' || choice === 'crush_pl' || choice === 'ignore_pl') {
-      targetParty = 'pl';
-      partyName = 'Pep League';
-      partyId = 'pl';
-      if (choice === 'coopt_pl') eatAmount = 0.04 + rng() * 0.02;
-      else if (choice === 'crush_pl') eatAmount = 0.08 + rng() * 0.04;
-      else eatAmount = 0.10 + rng() * 0.06;
-    } else if (choice === 'coopt_rb' || choice === 'crush_rb' || choice === 'ignore_rb') {
-      targetParty = 'rb';
-      partyName = 'Red Bench';
-      partyId = 'rb';
-      if (choice === 'coopt_rb') eatAmount = 0.06 + rng() * 0.04;
-      else if (choice === 'crush_rb') eatAmount = 0.10 + rng() * 0.06;
-      else eatAmount = 0.14 + rng() * 0.08;
-    }
-    
-    if (!targetParty || !st.raw[targetParty]) {
-      notes.push('The ' + partyName + ' is not active right now.');
-      return notes;
-    }
-    
-    var strategy = choice.split('_')[0];
-    
-    if (strategy === 'coopt') {
-      notes.push(' You co-opt the ' + partyName + '\'s demands. You lose a devastating ' + Math.round(eatAmount * 100) + '% of your support to them!');
-      
-      if (D && D.DEMOS) {
-        for (var i = 0; i < D.DEMOS.length; i++) {
-          var dm = D.DEMOS[i];
-          var transfer = (st.raw.ZMP[dm.id] || 0) * eatAmount * 0.7;
-          st.raw[targetParty][dm.id] = Math.max(0.5, (st.raw[targetParty][dm.id] || 0) + transfer);
-          st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - transfer);
-        }
-      }
-      
-      st.relations[targetParty] = clamp((st.relations[targetParty] || 50) + 3, 0, 100);
-      st.affinity[targetParty] = clamp((st.affinity[targetParty] || 50) + 3, 0, 100);
-      st.unity = clamp(st.unity - 2, 0, 100);
-      st.momentum = clamp((st.momentum || 0) - 2, -10, 20);
-      
-    } else if (strategy === 'crush') {
-      notes.push(' You crush the ' + partyName + '. You lose a massive ' + Math.round(eatAmount * 100) + '% of your support to them! Faculty approves.');
-      
-      if (D && D.DEMOS) {
-        for (var i = 0; i < D.DEMOS.length; i++) {
-          var dm = D.DEMOS[i];
-          var transfer = (st.raw.ZMP[dm.id] || 0) * eatAmount * 0.8;
-          st.raw[targetParty][dm.id] = Math.max(0.5, (st.raw[targetParty][dm.id] || 0) + transfer);
-          st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - transfer);
-        }
-      }
-      
-      st.relations[targetParty] = clamp((st.relations[targetParty] || 50) - 12, 0, 100);
-      st.affinity[targetParty] = clamp((st.affinity[targetParty] || 50) - 10, 0, 100);
-      st.faculty = clamp(st.faculty + 5, 0, 100);
-      st.unity = clamp(st.unity - 4, 0, 100);
-      st.momentum = clamp((st.momentum || 0) - 3, -10, 20);
-      
-    } else {
-      notes.push('😤 You ignore the ' + partyName + '. You lose a catastrophic ' + Math.round(eatAmount * 100) + '% of your support to them! They grow massively stronger.');
-      
-      if (D && D.DEMOS) {
-        for (var i = 0; i < D.DEMOS.length; i++) {
-          var dm = D.DEMOS[i];
-          var transfer = (st.raw.ZMP[dm.id] || 0) * eatAmount * 0.9;
-          st.raw[targetParty][dm.id] = Math.max(0.5, (st.raw[targetParty][dm.id] || 0) + transfer);
-          st.raw.ZMP[dm.id] = Math.max(0.5, (st.raw.ZMP[dm.id] || 0) - transfer);
-        }
-      }
-      
-      st.relations[targetParty] = clamp((st.relations[targetParty] || 50) - 8, 0, 100);
-      st.affinity[targetParty] = clamp((st.affinity[targetParty] || 50) - 5, 0, 100);
-      st.unity = clamp(st.unity - 6, 0, 100);
-      st.momentum = clamp((st.momentum || 0) - 5, -10, 20);
-    }
-    
-    var triggerMap = {
-      'red': 'redResurgenceTriggered',
-      'iia': 'iiaRevivalTriggered',
-      'zpf': 'zpfRebirthTriggered',
-      'semp': 'sempSurgeTriggered',
-      'republia': 'republiaRisingTriggered',
-      'sportica': 'sporticaChallengeTriggered',
-      'pl': 'plPepTriggered',
-      'rb': 'rbLunchTriggered'
-    };
-    if (triggerMap[targetParty]) {
-      st[triggerMap[targetParty]] = true;
-    }
-    
-    var newZmpSupport = getPartySupport(st, 'ZMP');
-    notes.push(' Your support plummeted from ' + Math.round(zmpSupport) + '% to ' + Math.round(newZmpSupport) + '%!');
-    st.log.push('Week ' + st.week + ': ' + partyName + ' resurgence - ' + strategy + ' (lost ' + Math.round(eatAmount * 100) + '%)');
-    return notes;
+  function raisePartyDemo(st, partyId, demoBoosts) {
+  if (!st.raw || !st.raw[partyId]) return;
+
+  
+  if (typeof demoBoosts === 'string') {
+    var current = st.raw[partyId][demoBoosts] || 0;
+    st.raw[partyId][demoBoosts] = Math.max(0.5, current + 5);
+    return;
   }
+
+  
+  for (var dId in demoBoosts) {
+    if (demoBoosts.hasOwnProperty(dId)) {
+      var amount = demoBoosts[dId];
+      var current = st.raw[partyId][dId] || 0;
+      st.raw[partyId][dId] = Math.max(0.5, current + amount);
+    }
+  }
+}
 
   /* ---------------- Relation Helper Functions ---------------- */
   function getRelationStageLabel(value) {
@@ -8365,6 +8247,14 @@ function resolveRedCoup(st, response, rng) {
         if (eff.demo.hasOwnProperty(dm)) {
           st.raw[playerPid][dm] = Math.max(0.5, (st.raw[playerPid][dm] || 0) + eff.demo[dm]);
         }
+      }
+    }
+
+    // --- CATCH CUSTOM PARTY BOOSTS ---
+    if (eff.customPartyBoost) {
+      var boost = eff.customPartyBoost;
+      if (boost.party && boost.demos) {
+        raisePartyDemo(st, boost.party, boost.demos);
       }
     }
 
@@ -11552,8 +11442,6 @@ if (blResolved && !st._blResolvedSeen) {
   resolveReleasedVictory: resolveReleasedVictory,
   isRubiconActive: isRubiconActive,
   
-  // Party Resurgence
-  resolvePartyResurgence: resolvePartyResurgence,
   
   // Dzehurjaca
   resolveDzehurjacaCharge: resolveDzehurjacaCharge,

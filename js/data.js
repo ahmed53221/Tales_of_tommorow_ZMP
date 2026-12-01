@@ -115,14 +115,7 @@ var RELATIONS_ACTIONS = [
   }
 ];
 
-/* ---------------------------------------------------------------
- * Internal factions of the ZMP. Each ministry is assigned to one,
- * and influence / dissident trackers shift when ministers rotate.
- * ------------------------------------------------------------- */
-/* ---------------------------------------------------------------
- * Internal factions of the ZMP — exactly the four ideological
- * factions the player chooses between at the start.
- * ------------------------------------------------------------- */
+
 var MINISTER_FACTIONS = {
   secularists: {
     id: 'secularists',
@@ -158,15 +151,7 @@ var MINISTER_FACTIONS = {
   }
 };
 
-  /* ---------------------------------------------------------------
-   * Parties. `base` is raw appeal per demographic (normalised later).
-   * spirit / gates are the two ideological axes, 0-10.
-   *
-   * flagImg — path to PNG flag (optional; SVG fallback if missing)
-   * flag    — SVG descriptor used when flagImg is absent or fails
-   * blurb   — neutral description
-   * blurbs  — perspective descriptions keyed by viewer faction
-   * ------------------------------------------------------------- */
+
   var PARTIES = [
     {
       id: 'ZMP', name: 'Zalgrilian monarchist party', short: 'ZMP', tag: 'ZMP',

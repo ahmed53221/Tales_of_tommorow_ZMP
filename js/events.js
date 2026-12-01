@@ -409,24 +409,21 @@
       id: 'rival_school',
       week: -1,
       handler: 'any',
-      title: 'The Rival School Challenge',
-      body: 'A rival school across town has challenged your school to a debate and sports tournament. The whole district is watching. It is a chance to prove your school\'s superiority, but if you lose, it will be humiliating for your administration.',
+      title: '<span class="party-zmp">Grand theft agriculture </span>',
+      body: 'One ZMP member knew he didn\'t learn for <span class="party-rb"> test </span>.So he decided <span class="party-rb"> no tests </span> if no one can enter so he decided to go to the IIA hq <span class="party-iia"> village </span> and steal a <span class="unb"> tractor </span> and park it in front of the doors.<span class="party-iia">Police </span> like in the old traditions has been <span class="party-red"> bribed </span>.So what now',
       condition: function(st) { return st.week >= 35 && st.week <= 45 && !st.eventDone['rival_school']; },
       choices: [
         { 
-          text: 'Go all in. Fund the debate team and the athletes.',
-          note: 'High risk, high reward.',
-          effects: { funds: -20, demo: { honor: 5, athletes: 6 }, momentum: 4 } 
+          text: 'Support the <span class="party-zmp"> protest </span>.<span class="party-rb">Long live the anarchy </span>.',
+          effects: { funds: -20, demo: { honor: -5, athletes: 6, gamers: 20, freshman: 15 }, momentum: 4, faculty: -10 } 
         },
         { 
-          text: 'Focus only on the debate team.',
-          note: 'The faculty will approve, but the athletes will feel ignored.',
-          effects: { demo: { honor: 6, athletes: -3 }, faculty: 8, momentum: 2 } 
+          text: 'Nothing.',
+          effects: {  } 
         },
         { 
-          text: 'Cancel our participation. We have bigger issues.',
-          note: 'A safe choice, but it makes the school look weak.',
-          effects: { momentum: -4, demo: { athletes: -4, freshmen: -2 }, unity: -2 } 
+          text: 'Save <span class="party-iia"> the school </span>?.',
+          effects: { momentum: -4, demo: { athletes: -4, freshmen: -2 }, unity: -2, faculty: 25 } 
         }
       ]
     },
@@ -794,33 +791,7 @@
   ]
 },
 
-// THE ALLIANCE OF DEMOCRACIES - Week 30 (NEW)
-{
-  id: 'alliance_democracies',
-  week: 30,
-  title: ' The Alliance of Democracies',
-  body: 'The ZMP, ZPF, IIA, and Red Front are discussing a formal alliance against the Black League. This would be the largest democratic coalition in school history. But can they trust each other?',
-  choices: [
-    { 
-      text: 'Form the alliance. United we stand against fascism.',
-      note: 'All anti-fascist parties +3% support. BL -8%. Unity +5. History will remember this.',
-      effects: { allianceDemocracies: 'form' }
-    },
-    { 
-      text: 'Support the alliance but keep ZMP independence.',
-      note: 'You provide support. ZPF +3%, IIA +3%, ZMP +2%. BL -4%.',
-      effects: { allianceDemocracies: 'support' }
-    },
-    { 
-      text: 'Reject the alliance. The ZMP stands alone.',
-      note: 'ZMP +2%, but ZPF -3%, IIA -3%. BL +5% as they exploit the division.',
-      effects: { allianceDemocracies: 'reject' }
-    }
-  ],
-  condition: function(st) { 
-    return st.week > 28 && !st.allianceDemocraciesTriggered;
-  }
-},
+
 
 // THE FALL OF THE BLACK LEAGUE - Week 40+ (NEW)
 {
@@ -1298,17 +1269,14 @@
   choices: [
     { 
       text: 'Counter-rally. Match their energy.',
-      note: 'Costs volunteers and funds. They eat 2-4% of your support.',
       effects: { releasedSurge: 'counter' }
     },
     { 
       text: 'Expose their past ties to the Black League.',
-      note: 'Risky. May backfire. They eat 1-3% of your support but you damage their reputation.',
       effects: { releasedSurge: 'expose' }
     },
     { 
       text: 'Let them have their moment. Focus on your base.',
-      note: 'They eat 4-6% of your support.',
       effects: { releasedSurge: 'ignore' }
     }
   ],
@@ -1430,22 +1398,19 @@
   id: 'red_front_resurgence',
   week: -1,
   title: ' Red Front Resurgence',
-  body: 'The Red Front is back! They\'re organizing in the cafeteria and the bus queue. Their message of free lunches and student power is resonating with disaffected students. Your supporters are defecting to their cause.',
+  body: 'The Red Front is back! They\'re now posing more as <span class="text-tricolor"> gay </span> organisation than  as a <span class="party-zmp"> real </span> party.They are <span class="pride"> stinging </span> our eyes.Now how do <span class="party-zmp"> we </span> react to this..',
   choices: [
     { 
-      text: 'Co-opt their demands. Steal their thunder.',
-      note: 'You lose 3-5% support to Red Front, but gain some of their voters back.',
-      effects: { partyResurgence: 'coopt_red' }
+      text: '<span class="party-zmp"> Dzehurjaca </span>.You know what to do.<span class="party-rb"> paint </span> the streets red.Wow that is <span class="party-zmp"> thematic </span> their party is Red.Anyhow don\'t stop till every last one of these <span class="party-rb"> bastardos is hanging </span> from these trees .',
+      effects: { faculty: -70,  customPartyBoost: { party: 'red', demos: { gamers: -100, buskids: -80, athletes: -60 } }  }
     },
     { 
-      text: 'Crush them. No mercy for radicals.',
-      note: 'You lose 5-8% support to Red Front. Faculty approves.',
-      effects: { partyResurgence: 'crush_red' }
+      text: 'Negotiate.',
+      effects: {  customPartyBoost: { party: 'red', demos: { gamers: 3, buskids: 7 } }  }
     },
     { 
       text: 'Ignore them. They will burn out.',
-      note: 'You lose 8-12% support to Red Front! They grow stronger.',
-      effects: { partyResurgence: 'ignore_red' }
+      effects: {  customPartyBoost: { party: 'red', demos: { gamers: 15, buskids: 25 } }  }
     }
   ],
   condition: function(st) { 
@@ -1453,39 +1418,31 @@
     return st.week > 26 && 
            st.week < 45 && 
            redSupport < 15 && 
-           st.merged.indexOf('red') === -1 &&
-           !st.redResurgenceTriggered;
+           st.merged.indexOf('red') === -1 
   }
 },
 {
   id: 'iia_revival',
   week: -1,
-  title: ' IIA Tech Revival',
-  body: 'The Independent Innovation Alliance is making a comeback! They\'re promising better wifi, more funding for the computer lab, and a revolution in school technology. The gamers and tech-savvy students are listening.',
+  title: ' IIA vs ZMP',
+  body: 'The IIA is <span class="party-iia"> uniting </span> with many groups against <span class="party-zmp"> us </span>.They fear we will establish a <span class="pride"> monarchy </span>.I mean when could that happen.It is no more parties but <span class="party-zmp"> Green </span> vs <span class="party-iia"> Blue </span>',
   choices: [
     { 
-      text: 'Embrace technology. Match their promises.',
-      note: 'You lose 3-4% support to IIA, but gain some back.',
-      effects: { partyResurgence: 'coopt_iia' }
+      text: 'Launch a counter attack.',
+      effects: { customPartyBoost: { party: 'iia', demos: { gamers: 10, buskids: 10, athletes: 10, honor: 10, arts: 20, Seniors: 10, Freshmen:10} } }
     },
     { 
-      text: 'Attack their credibility. They failed before.',
-      note: 'You lose 4-6% support to IIA. Risky strategy.',
-      effects: { partyResurgence: 'crush_iia' }
-    },
-    { 
-      text: 'Dismiss them. They have no real plan.',
-      note: 'You lose 7-10% support to IIA! They gain momentum.',
-      effects: { partyResurgence: 'ignore_iia' }
+      text: 'Do nothing.',
+      effects: { customPartyBoost: { party: 'iia', demos: { gamers: 20, buskids: 20, athletes: 20, honor: 20, arts: 40, Seniors: 20, Freshmen:20} } }
     }
+    
   ],
   condition: function(st) { 
     var iiaSupport = window.Engine.getPartySupport(st, 'iia');
     return st.week > 27 && 
            st.week < 60 && 
            iiaSupport < 12 && 
-           st.merged.indexOf('iia') === -1 &&
-           !st.iiaRevivalTriggered;
+           st.merged.indexOf('iia') === -1 
   }
 },
 {
@@ -1515,30 +1472,26 @@
     return st.week > 25 && 
            st.week < 70 && 
            zpfSupport < 10 && 
-           st.merged.indexOf('zpf') === -1 &&
-           !st.zpfRebirthTriggered;
+           st.merged.indexOf('zpf') === -1
   }
 },
 {
   id: 'semp_spirit_surge',
   week: -1,
   title: ' SEMP Spirit Surge',
-  body: 'The Spirit Front is back with a vengeance! They\'re organizing massive spirit rallies and theme weeks. The freshmen and athletes are captivated by their energy and enthusiasm.',
+  body: 'The Semp is in a <span class="party-rb"> crisis </span>  They\'re asking <span class="party-zmp"> us </span> for money.Their fate is in <span class="party-zmp"> our </span> hands',
   choices: [
     { 
-      text: 'Out-spirit them. Match their energy.',
-      note: 'You lose 3-5% support to SEMP, but gain momentum.',
-      effects: { partyResurgence: 'coopt_semp' }
+      text: '<span class="party-zmp">Merge our parties </span> some <span class="party-rb"> rebels </span> will stay but we say that SEMP is <span class="party-rb"> dead </span>.People of other parties will come too.Wanting to be easily elected',
+      effects: { funds: 250,customPartyBoost: { party: 'semp', demos: { gamers: -100, buskids: -100, athletes: -100, honor: -100, arts: -100, Seniors: -100, Freshmen:-100, }  }, demo: {gamers: 20, buskids: 20, athletes: 20, honor: 20, arts: 20, Seniors: 20, Freshmen:20} }
     },
     { 
-      text: 'Criticize them as unserious. Focus on substance.',
-      note: 'You lose 5-8% support to SEMP. Faculty approves.',
-      effects: { partyResurgence: 'crush_semp' }
+      text: 'Give them money.',
+      effects: { funds: -100, party: {semp: 75}  }
     },
     { 
-      text: 'Let them party. We will govern.',
-      note: 'You lose 8-12% support to SEMP! They become a major force.',
-      effects: { partyResurgence: 'ignore_semp' }
+      text: 'Why bother us.',
+      effects: {  }
     }
   ],
   condition: function(st) { 
@@ -1546,134 +1499,9 @@
     return st.week > 25 && 
            st.week < 75 && 
            sempSupport < 8 && 
-           st.merged.indexOf('semp') === -1 &&
-           !st.sempSurgeTriggered;
-  }
-},
+           st.merged.indexOf('semp') === -1 
+  } },
 {
-  id: 'republia_rising',
-  week: -1,
-  title: '🇺🇸 Republia Rising',
-  body: 'The Republicans are gaining ground! Their message of order, discipline, and traditional values is resonating with students who are tired of progressive politics. The honor students and athletes are listening.',
-  choices: [
-    { 
-      text: 'Move to the center. Defang their issues.',
-      note: 'You lose 4-6% support to Republia, but avoid confrontation.',
-      effects: { partyResurgence: 'coopt_republia' }
-    },
-    { 
-      text: 'Attack their extremism. Expose their agenda.',
-      note: 'You lose 5-8% support to Republia. Risky but could work.',
-      effects: { partyResurgence: 'crush_republia' }
-    },
-    { 
-      text: 'Ignore them. They are a fringe group.',
-      note: 'You lose 9-13% support to Republia! They become a major force.',
-      effects: { partyResurgence: 'ignore_republia' }
-    }
-  ],
-  condition: function(st) { 
-    var repSupport = window.Engine.getPartySupport(st, 'republia');
-    return st.week > 30 && 
-           st.week < 80 && 
-           repSupport < 8 && 
-           st.merged.indexOf('republia') === -1 &&
-           !st.republiaRisingTriggered;
-  }
-},
-{
-  id: 'sportica_challenge',
-  week: -1,
-  title: ' Sportica Challenge',
-  body: 'Sportica is making a play for the athletes! They\'re promising better facilities, more funding for sports, and a gym that\'s actually functional. The athletes are abandoning your coalition.',
-  choices: [
-    { 
-      text: 'Invest in sports. Match their promises.',
-      note: 'You lose 3-4% support to Sportica, but gain some back.',
-      effects: { partyResurgence: 'coopt_sportica' }
-    },
-    { 
-      text: 'Attack their single-issue politics. Focus on academics.',
-      note: 'You lose 4-7% support to Sportica. Faculty approves.',
-      effects: { partyResurgence: 'crush_sportica' }
-    },
-    { 
-      text: 'Let the athletes decide. We have bigger issues.',
-      note: 'You lose 6-10% support to Sportica! They grow strong.',
-      effects: { partyResurgence: 'ignore_sportica' }
-    }
-  ],
-  condition: function(st) { 
-    var sporticaSupport = window.Engine.getPartySupport(st, 'sportica');
-    return st.week > 35 && 
-           st.week < 85 && 
-           sporticaSupport < 10 && 
-           st.merged.indexOf('sportica') === -1 &&
-           !st.sporticaChallengeTriggered;
-  }
-},
-{
-  id: 'pl_pep_power',
-  week: -1,
-  title: ' PL Pep Power',
-  body: 'The Pep League is organizing a massive school spirit campaign! Posters, glitter, rallies, and an unnerving amount of energy. The freshmen and arts students are flocking to their cause.',
-  choices: [
-    { 
-      text: 'Join forces. Co-host a mega-rally.',
-      note: 'You lose 2-3% support to PL, but gain momentum.',
-      effects: { partyResurgence: 'coopt_pl' }
-    },
-    { 
-      text: 'Criticize them as superficial. We have real work to do.',
-      note: 'You lose 4-6% support to PL. Faculty approves.',
-      effects: { partyResurgence: 'crush_pl' }
-    },
-    { 
-      text: 'Let them have their fun. Focus on governance.',
-      note: 'You lose 5-8% support to PL! They become a major force.',
-      effects: { partyResurgence: 'ignore_pl' }
-    }
-  ],
-  condition: function(st) { 
-    var plSupport = window.Engine.getPartySupport(st, 'pl');
-    return st.week > 40 && 
-           st.week < 90 && 
-           plSupport < 8 && 
-           st.merged.indexOf('pl') === -1 &&
-           !st.plPepTriggered;
-  }
-},
-{
-  id: 'rb_lunch_league',
-  week: -1,
-  title: ' Red Bench Lunch League',
-  body: 'The Red Bench is organizing a student strike! They\'re demanding free lunches, better cafeteria food, and a student-run kitchen. The bus kids and freshmen are joining the rebellion.',
-  choices: [
-    { 
-      text: 'Negotiate with them. Offer a compromise.',
-      note: 'You lose 3-5% support to RB, but gain some back.',
-      effects: { partyResurgence: 'coopt_rb' }
-    },
-    { 
-      text: 'Crush the strike. No negotiations with militants.',
-      note: 'You lose 5-8% support to RB. Faculty approves strongly.',
-      effects: { partyResurgence: 'crush_rb' }
-    },
-    { 
-      text: 'Let them strike. It will fizzle out.',
-      note: 'You lose 7-11% support to RB! They become a major force.',
-      effects: { partyResurgence: 'ignore_rb' }
-    }
-  ],
-  condition: function(st) { 
-    var rbSupport = window.Engine.getPartySupport(st, 'rb');
-    return st.week > 45 && 
-           st.week < 95 && 
-           rbSupport < 8 && 
-           st.merged.indexOf('rb') === -1 &&
-           !st.rbLunchTriggered;
-  }
-},{
   id: 'presidential_announcement_sdahh',
   week: 10,
   title: ' Presidential Election Campaigning',
