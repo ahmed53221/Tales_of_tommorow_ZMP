@@ -11302,26 +11302,40 @@ if (blResolved && !st._blResolvedSeen) {
   }
 
   function trackPlayer() {
-    // Generate today's date string (e.g., "2026-12-31")
     var today = new Date().toISOString().slice(0, 10);
-    
     var namespace = 'classcouncil-alpha';
     
-   
-    fetch('https://api.counterapi.com/v1/counter/' + namespace + '-total/up')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        var el = document.getElementById('total-players');
-        if (el) el.textContent = data.count.toLocaleString();
-      }).catch(function(e) { console.warn('Total tracker failed', e); });
+    var totalEl = document.getElementById('total-players');
+    var dailyEl = document.getElementById('daily-players');
 
-  
-    fetch('https://api.counterapi.com/v1/counter/' + namespace + '-day-' + today + '/up')
-      .then(function(res) { return res.json(); })
+    if (totalEl) totalEl.textContent = 'Loading...';
+    if (dailyEl) dailyEl.textContent = 'Loading...';
+
+    // --- TOTAL PLAYERS ---
+    fetch('https://api.counterapi.dev/v1/' + namespace + '/total/up')
+      .then(function(res) { 
+        if (!res.ok) throw new Error('Network response was not ok');
+        return res.json(); 
+      })
       .then(function(data) {
-        var el = document.getElementById('daily-players');
-        if (el) el.textContent = data.count.toLocaleString();
-      }).catch(function(e) { console.warn('Daily tracker failed', e); });
+        if (totalEl) totalEl.textContent = data.count.toLocaleString();
+      }).catch(function(e) { 
+        console.warn('Total tracker failed (likely adblocker or API limit):', e); 
+        if (totalEl) totalEl.textContent = 'Offline';
+      });
+
+    // --- DAILY PLAYERS ---
+    fetch('https://api.counterapi.dev/v1/' + namespace + '/day-' + today + '/up')
+      .then(function(res) { 
+        if (!res.ok) throw new Error('Network response was not ok');
+        return res.json(); 
+      })
+      .then(function(data) {
+        if (dailyEl) dailyEl.textContent = data.count.toLocaleString();
+      }).catch(function(e) { 
+        console.warn('Daily tracker failed:', e); 
+        if (dailyEl) dailyEl.textContent = 'Offline';
+      });
   }
 
   // Call this function once when the game boots
