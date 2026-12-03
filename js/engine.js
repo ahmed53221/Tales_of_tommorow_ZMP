@@ -11267,9 +11267,7 @@ if (blResolved && !st._blResolvedSeen) {
     return REFERENDUMS[partyId] || [];
   }
 
-  /* ---------------- Dynamic AI: IIA Coup ---------------- */
-  /* ---------------- Dynamic AI: IIA Coup ---------------- */
-  /* ---------------- Dynamic AI: IIA Coup ---------------- */
+
   function checkAIDynamics(st) {
     if (!st || st.finished) return;
     if (!st.flags) st.flags = {};

@@ -6152,10 +6152,87 @@ api.sabotageCell = function() {
       '<button class="btn alt" onclick="UI.showBriefing()">Read the briefing</button>' +
             '<hr class="rule">' +
       '<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#888; margin-bottom:15px; padding:0 10px;">' +
+      '<div id="player-counter-box" style="text-align:center; margin: 20px 0;">' +
+        '<button id="register-btn" class="btn" onclick="UI.registerPlayer()" style="background:#5fae3c; border-color:#3a7a1a; font-size:1.1rem; padding:10px 30px;"> Log In & Play</button>' +
+        '<div id="player-stats" style="display:none; font-size:0.9rem; color:#aaa; margin-top:10px;">' +
+          ' Total Players: <b id="total-players" style="color:#ffd700;">...</b> | ' +
+          ' Today: <b id="daily-players" style="color:#5fae3c;">...</b>' +
+        '</div>' +
+      '</div>' +
       '</div>';
       '</div>' +
       '</div>';
   }
+
+    api.registerPlayer = function() {
+    var btn = document.getElementById('register-btn');
+    var statsBox = document.getElementById('player-stats');
+    
+    // Check if this browser has already registered
+    var hasRegistered = localStorage.getItem('classcouncil_registered');
+    
+    if (hasRegistered) {
+      // If they already registered, just show the stats and hide the button
+      btn.style.display = 'none';
+      statsBox.style.display = 'block';
+      document.getElementById('total-players').textContent = localStorage.getItem('classcouncil_total') || 'Unknown';
+      document.getElementById('daily-players').textContent = localStorage.getItem('classcouncil_daily') || 'Unknown';
+      toast('You have already registered!');
+      return;
+    }
+
+    // If not registered, disable the button to prevent double-clicks
+    btn.textContent = 'Logging in...';
+    btn.disabled = true;
+
+    var today = new Date().toISOString().slice(0, 10);
+    var namespace = 'classcouncil-alpha-v2'; // Changed namespace to get a fresh start
+
+    // 1. Fetch Total Players
+    fetch('https://abacus.jasoncameron.dev/hit/' + namespace + '/total')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var total = data.value;
+        document.getElementById('total-players').textContent = total;
+        localStorage.setItem('classcouncil_total', total);
+        
+        // 2. Fetch Daily Players
+        return fetch('https://abacus.jasoncameron.dev/hit/' + namespace + '/day-' + today);
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var daily = data.value;
+        document.getElementById('daily-players').textContent = daily;
+        localStorage.setItem('classcouncil_daily', daily);
+
+        // Success!
+        localStorage.setItem('classcouncil_registered', 'true');
+        btn.style.display = 'none';
+        statsBox.style.display = 'block';
+        toast('Successfully registered as a player!');
+      })
+      .catch(function(e) {
+        console.warn('Tracker blocked or failed:', e);
+        // Even if the API is blocked, let them play.
+        btn.textContent = 'Play (Offline Mode)';
+        btn.disabled = false;
+        toast('Could not connect to player counter. You can still play.');
+      });
+  };
+
+  // Also, when the page loads, check if they already registered to show the stats immediately
+  window.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('classcouncil_registered')) {
+      var btn = document.getElementById('register-btn');
+      var statsBox = document.getElementById('player-stats');
+      if (btn) btn.style.display = 'none';
+      if (statsBox) {
+        statsBox.style.display = 'block';
+        document.getElementById('total-players').textContent = localStorage.getItem('classcouncil_total') || '...';
+        document.getElementById('daily-players').textContent = localStorage.getItem('classcouncil_daily') || '...';
+      }
+    }
+  });
 
   api.showLoreBrief = function() {
     scene = 'lore_brief';
