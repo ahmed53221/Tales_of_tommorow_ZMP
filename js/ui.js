@@ -5790,6 +5790,7 @@ api.sabotageCell = function() {
 
     if (scene === 'title')               { m.innerHTML = viewTitle(); return; }
     if (scene === 'briefing')            { m.innerHTML = viewBriefing(); return; }
+    if (scene === 'lore_brief') { m.innerHTML = viewLoreBrief(); return; }
     if (scene === 'ideology')            { m.innerHTML = viewIdeology(); return; }
     if (scene === 'week')                { m.innerHTML = viewWeek(); return; }
     if (scene === 'minister_decision')   { m.innerHTML = viewMinisterDecision(); return; }
@@ -6149,7 +6150,46 @@ api.sabotageCell = function() {
       '<div class="btn-row">' +
       '<button class="btn" onclick="UI.go(\'ideology\')">Begin the campaign</button>' +
       '<button class="btn alt" onclick="UI.showBriefing()">Read the briefing</button>' +
+            '<hr class="rule">' +
+      '<div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#888; margin-bottom:15px; padding:0 10px;">' +
       '</div>';
+      '</div>' +
+      '</div>';
+  }
+
+  api.showLoreBrief = function() {
+    scene = 'lore_brief';
+    renderAll();
+  };
+
+  function viewLoreBrief() {
+    var html = '<h2 class="scene-title"> A BRIEF HISTORY OF EVEYTHING</h2>';
+    html += '<p class="lead">The context of the game </p>';
+    
+    html += '<div class="result-box" style="background:rgba(0,0,0,0.4); padding:20px; max-height:500px; overflow-y:auto;">';
+    
+    html += '<h2><span class="una">Legend of the Zals </span> </h2>';
+    html += '<p>After First<span class="pride"> Mayan </span> civilwar the <span class="party-iia"> nobles</span> grew stronger emparor weaker.<span class="pride"> They </span> tried to <span class="party-rb">  enslave </span> minority of <span class="party-zal"> Zalians, </span> after Zalians helped them capture <span class="party-red"> Qualia </span><span class="party-zal"> Zalians </span> lost the war of revokation.And went to <span class="party-rb"> a long march north </span>in reality it was south they forgot the compass.In <span class="party-rb"> The march </span> the old duke <span class="una"> Milos II </span> died.There was no king just a horde wanting land.They pushed <span class="party-rep">  republians </span> out of MezoZermia.After <span class="una"> the rebuild </span> there was a <span class="party-zmp"> coup </span> that put <span class="party-zmp"> Ahmad VI </span> on the throne of Zalia.After taking out <span class="una"> Zalirians </span> the country was renamed into <span class="party-zmp"> Kingdom of Zalgrilia(KOZ) </span> </p>';
+    
+    html += '<h2><span class="unb">Under the Green Flag </span> </h2>';
+    html += '<p>The <span class="party-rb">tensions </span> have risen.And with spread of <span class="party-zmp">Zalinanse </span>.The <span class="party-bl">Zbungila</span>(the ancestors of Bl(nazi part)) had annexed everything except for <span class="party-zmp">Zalgrilia </span> and <span class="party-rep"> Republia </span> which led to the war of <span class="party-spt"> First coalition </span> they won. <span class="party-zmp"> Zalgrilia </span> took most of the land establishing the <span class="unb"> First Zalgrilian empire </span> but that did not last long as soon <span class="party-zmp"> Zalgrilia </span> supressed rebels of their own which led to <span class="party-rb"> War of Second coalition </span> destroying the empire .After 15 years they tried to compleatly destroy <span class="party-zmp"> Zalgrilia </span> in <span class="party-zmp">War of third coalition </span>.In the end <span class="party-zmp"> Zalgrilia </span> won vasalising <span class="party-zpf"> Eastern republia </span> and took <span class="party-zmp"> Republian land </span> but they went to other side of the map.And made new country there.During the war <span class="party-zmp">Rifko II </span> the explorer saw new land leading to <span class="party-iia"> new discoveries </span> </p>';
+    
+    html += '<h3><span class="party-zmp">New lands </span></h3>';
+    html += '<p>In the north there was massive <span class="white"> central empire </span> with <span class="white">IIA kingdom</span> they were vasalised long ago.Just before <span class="party-zmp">Zalgrilia </span> arrived.They fought <span class="ro16">16th revolution </span>.In the end <span class="party-zmp"> Zalgrilia </span> did too little too late.Then they pushed <span class="party-zmp">Zalgrilia </span> during <span class="party-rb"> First great war </span> / <span class="party-iia"> The war of independence / 17th Revolution </span>.After Zalgrilians retook <span class="party-zmp"> Claudio the Capitalia </span>.The <span class="party-iia"> True IIA group </span>revolted.Slowly being pushed from <span class="party-zmp"> both </span> <span class="party-iia"> sides </span> is something that they could not win on mayor 14th <span class="white"> IIA kingdom </span> fell and then on junisus 28th the <span class="white"> Central empire </span> fell marking the end of the war.Paving way for proclamation of <span class="party-zmp">Second Zalgrilian empire </span></p>';
+    
+    html += '<h3><span class="party-zmp">Tales of tomorrow </span></h3>';
+    html += '<p>Now the <span class="ro16"> known world </span> is devided into <span class="party-zmp"> east </span> and <span class="party-iia"> west </span>.One wants <span class="pride"> monarchy </span> other <span class="party-iia"> democracy </span>.The council is the only thing that keeps two superpowers at peace.Who will win? Press play and see.</p>';
+    
+    html += '<hr class="rule" style="margin:15px 0;">';
+    html += '<p><span class="party-zmp"> ¡Viva Zalgrilia </span></p>';
+    
+    html += '</div>';
+    
+    html += '<div class="btn-row" style="margin-top:15px;">';
+    html += '<button class="btn" onclick="UI.go(\'title\')">Back to Home</button>';
+    html += '</div>';
+    
+    return html;
   }
 
   function viewBriefing() {

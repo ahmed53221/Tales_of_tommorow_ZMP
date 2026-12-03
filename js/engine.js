@@ -7788,15 +7788,14 @@ function initRelations(st) {
         title: 'TOTAL ARMAGEDDON',
         subtitle: 'The Prophecy was true. The TNT Ending.',
         body: bodies[10],
-        story: 'They celebrated their victory over the Black League. Then the walls came down. ' +
-               'The Green Tyrants stood atop the rubble of the council chamber, victorious. ' +
-               'They had prosecuted the fascists, banned their splinters, and erased them from the school. ' +
-               'But they had not listened to the warnings. The Cultists were not a political party; they were a doomsday clock. ' +
-               'As the final wall shattered. ' +
-               'The explosion did not discriminate. It took the council. It took the faculty. It took the students. ' +
-               'It took the school. There is no government left to form. There is no future to build. ' +
-               'There is only the silence of the ash.',
-        epilogue: 'It seems they were right now we shall wait to emerge in this new world and we will not stop till every one of those bastardos is hanging from these trees.'
+        story: 'The victory had come.. ' +
+               'We won <span class="party-bl"> their </span> <span class="party-rb"> last stand </span> ' +
+               'Was held <span class="party-iia"> where it all began </span> <span class="party-red">The castle of Qualia </span> ' +
+               '<span class="party-zmp"> 100000 Zalgrilians </span> vs <span class="party-bl"> 652 cultists </span>' +
+               'Castle fell by morning and <span class="party-zmp"> Zalgriliana </span> ' +
+               'was heard from all sides. ' +
+               'For the <span class="pride"> pride </span> caught up with them.Three <span class="unb"> nukes </span> dropped destroying all that was above except for Bl "shells of faith" .',
+        epilogue: 'But without <span class="party-zmp"> us </span> up there <span class="party-pl"> life </span> recovered.Well it did not for the <span class="party-zmp"> true </span> wall had fallen the one we built.<span class="ro16">Two millenia ago </span>.To keep them away from harming <span class="party-zmp">Zalgrilians </span>.After we killed their <span class="party-rb"> whole royal family </span>.And let <span class="pride">Mayan brotherhood </span> in they could not be defeated by Bl for every <span class="party-bl"> Black league </span> member there were <span class="pride"> 999 Mayans </span>.Now <span class="party-zmp"> we came back up </span>.And mayan time has passed as <span class="party-zmp"> horde </span> can not fight tanks.In the end <span class="party-zmp"> bunkers </span> beat "shells of faith"'
       };
       return;
     }
@@ -11302,6 +11301,34 @@ if (blResolved && !st._blResolvedSeen) {
     }
   }
 
+  function trackPlayer() {
+    // Generate today's date string (e.g., "2026-12-31")
+    var today = new Date().toISOString().slice(0, 10);
+    
+    var namespace = 'classcouncil-alpha';
+    
+   
+    fetch('https://api.counterapi.com/v1/counter/' + namespace + '-total/up')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var el = document.getElementById('total-players');
+        if (el) el.textContent = data.count.toLocaleString();
+      }).catch(function(e) { console.warn('Total tracker failed', e); });
+
+  
+    fetch('https://api.counterapi.com/v1/counter/' + namespace + '-day-' + today + '/up')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var el = document.getElementById('daily-players');
+        if (el) el.textContent = data.count.toLocaleString();
+      }).catch(function(e) { console.warn('Daily tracker failed', e); });
+  }
+
+  // Call this function once when the game boots
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(trackPlayer, 1000); // 1 second delay so the UI renders first
+  });
+
   /* ---------------- The Ten Walls Prophecy ---------------- */
   /* ---------------- The Ten Walls Prophecy ---------------- */
   /* ---------------- The Ten Walls Prophecy ---------------- */
@@ -11347,15 +11374,14 @@ if (blResolved && !st._blResolvedSeen) {
         title: 'TOTAL ARMAGEDDON',
         subtitle: 'The Prophecy was true. The TNT Ending.',
         body: bodies[10],
-        story: 'They celebrated their victory over the Black League. Then the walls came down. ' +
-               'The Green Tyrants stood atop the rubble of the council chamber, victorious. ' +
-               'They had prosecuted the fascists, banned their splinters, and erased them from the school. ' +
-               'But they had not listened to the warnings. The Cultists were not a political party; they were a doomsday clock. ' +
-               'As the final wall shattered. ' +
-               'The explosion did not discriminate. It took the council. It took the faculty. It took the students. ' +
-               'It took the school. There is no government left to form. There is no future to build. ' +
-               'There is only the silence of the ash.',
-        epilogue: 'It seems they were right now we shall wait to emerge in this new world and we will not stop till every one of those bastardos is hanging from these trees.'
+        story: 'The victory had come.. ' +
+               'We won <span class="party-bl"> their </span> <span class="party-rb"> last stand </span> ' +
+               'Was held <span class="party-iia"> where it all began </span> <span class="party-red">The castle of Qualia </span> ' +
+               '<span class="party-zmp"> 100000 Zalgrilians </span> vs <span class="party-bl"> 652 cultists </span>' +
+               'Castle fell by morning and <span class="party-zmp"> Zalgriliana </span> ' +
+               'was heard from all sides. ' +
+               'For the <span class="pride"> pride </span> caught up with them.Three <span class="unb"> nukes </span> dropped destroying all that was above except for Bl "shells of faith" .',
+        epilogue: 'But without <span class="party-zmp"> us </span> up there <span class="party-pl"> life </span> recovered.Well it did not for the <span class="party-zmp"> true </span> wall had fallen the one we built.<span class="ro16">Two millenia ago </span>.To keep them away from harming <span class="party-zmp">Zalgrilians </span>.After we killed their <span class="party-rb"> whole royal family </span>.And let <span class="pride">Mayan brotherhood </span> in they could not be defeated by Bl for every <span class="party-bl"> Black league </span> member there were <span class="pride"> 999 Mayans </span>.Now <span class="party-zmp"> we came back up </span>.And mayan time has passed as <span class="party-zmp"> horde </span> can not fight tanks.In the end <span class="party-zmp"> bunkers </span> beat "shells of faith"'
       };
       return;
     }

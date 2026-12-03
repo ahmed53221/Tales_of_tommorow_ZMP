@@ -20,6 +20,7 @@
         <button class="nav-load" onclick="UI.loadGame('slot1')">Load</button>
         <button onclick="UI.showBriefing()">Briefing</button>
         <button onclick="UI.go('achievements')">Achievements</button>
+        <button  onclick="UI.showLoreBrief()">History</button>
         <button id="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
       </nav>
     </header>
@@ -45,6 +46,9 @@
           <button id="tab-poll" class="on" onclick="UI.setTab('poll')">Poll</button>
           <button id="tab-seats" onclick="UI.setTab('seats')"> Seats</button>
           <button id="tab-hist" onclick="UI.setTab('hist')"> Trend</button>
+          
+          Total: <b id="total-players" style="color:#ffd700;">...</b> | 
+         Today: <b id="daily-players" style="color:#5fae3c;">...</b>
           
           
           <button id="tab-news" onclick="UI.setTab('news')"> News</button>
