@@ -2943,6 +2943,10 @@ if (c.ownerName && !c.isHQ) {
     playMusic('arb.mp3', ' Victory with Wein! The Black League is destroyed!');
   }
 
+  function playSov() {
+    playMusic('green_and_white.mp3', ' Soviet!');
+  }
+
   function checkForNaturalGoverningMusic(st) {
     if (!st) return;
     

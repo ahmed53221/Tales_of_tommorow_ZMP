@@ -170,7 +170,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'This is us. Four squabbling factions held together because the alternative is worse. We are the only party that can govern.'
       },
       spirit: 5, gates: 5, coalition: 100,
-      base: { athletes: 30, honor: 22, gamers: 20, arts: 22, freshmen: 22, seniors: 20, buskids: 18 }
+      base: { athletes: 10, honor: 15, gamers: 52, arts: 0, freshmen: 19, seniors: 20, buskids: 20 }
     },
 
     {
@@ -189,7 +189,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'They too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.There is only one term for them <span class="party-rb"> Shaytan </span>.'
       },
       spirit: 4, gates: 5, coalition: 75,
-      base: { athletes: 10, honor: 12, gamers: 8, arts: 8, freshmen: 8, seniors: 14, buskids: 10 }
+      base: { athletes: 40, honor: 12, gamers: 18, arts: 8, freshmen: 8, seniors: 14, buskids: 10 }
     },
 
     {
@@ -206,7 +206,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'After splitting with us.They went too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.And now seem more like something <span class="party-red"> The Dajjal </span> would use.Then a force to spread <span class="unb"> Islam </span> with us.'
       },
       spirit: 10, gates: 7, coalition: 50,
-      base: { athletes: 6, honor: 4, gamers: 6, arts: 6, freshmen: 6, seniors: 4, buskids: 4 }
+      base: { athletes: 15, honor: 0, gamers: 0, arts: 25, freshmen: 6, seniors: 4, buskids: 4 }
     },
 
     {
@@ -226,7 +226,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'There will never be a <span class="text-tricolor"> coalition </span> with them as they are just some <span class="party-rb"> polytheists </span>.We might even need to call <span class="unb"> jihad against them.'
       },
       spirit: 2, gates: 2, coalition: 15,
-      base: { athletes: 6, honor: 4, gamers: 10, arts: 8, freshmen: 6, seniors: 4, buskids: 8 }
+      base: { athletes: 0, honor: 0, gamers: 0, arts: 28, freshmen: 15, seniors: 14, buskids: 18 }
     },
 
     {
@@ -245,7 +245,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'They are too much <span class="party-iia"> democratic </span> and want to strafe from good <span class="unb"> Iqta </span> system.So they are <span class="party-zmp"> good people </span> but poorly guided.'
       },
       spirit: 4, gates: 2, coalition: 60,
-      base: { athletes: 10, honor: 18, gamers: 24, arts: 12, freshmen: 14, seniors: 12, buskids: 10 }
+      base: { athletes: 20, honor: 10, gamers: 0, arts: 29, freshmen: 14, seniors: 12, buskids: 10 }
     },
 
     {
@@ -262,7 +262,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'After splitting with us.They went too much <span class="party-iia"> secular </span> they have been taken over by <span class="party-bl"> bad </span> people.And now seem more like something <span class="party-red"> The Dajjal </span> would use.Then a force to spread <span class="unb"> Islam </span> with us.'
       },
       spirit: 9, gates: 4, coalition: 65,
-      base: { athletes: 12, honor: 6, gamers: 6, arts: 14, freshmen: 12, seniors: 6, buskids: 6 }
+      base: { athletes: 0, honor: 0, gamers: 0, arts: 10, freshmen: 0, seniors: 0, buskids: 0 }
     },
 
     {
@@ -276,7 +276,7 @@ var MINISTER_FACTIONS = {
         RED:       'Comrades of convenience. They share our anger and none of our analysis.'
       },
       spirit: 5, gates: 3, coalition: 40,
-      base: { athletes: 6, honor: 4, gamers: 8, arts: 8, freshmen: 8, seniors: 6, buskids: 10 }
+      base: { athletes: 0, honor: 34, gamers: 0, arts: 0, freshmen: 8, seniors: 6, buskids: 10 }
     },
 
     {
@@ -295,7 +295,7 @@ var MINISTER_FACTIONS = {
         JIHADISTS: 'They are <span class="party-red"> enemy </span> of <span class="unb"> Islam </span>.They are <span class="party-rb">Iblis,Shaytan and The Dajjal worshipers </span> all at the same time.We the <span class="unb">True muslims </span> need to fight them till our Inevitable <span class="white"> Victory </span>.'
       },
       spirit: 6, gates: 8, coalition: 5,
-      base: { athletes: 4, honor: 2, gamers: 6, arts: 4, freshmen: 4, seniors: 6, buskids: 4 }
+      base: { athletes: 0, honor: 29, gamers: 0, arts: 0, freshmen: 0, seniors: 0, buskids: 0 }
     },
 
     {
@@ -323,7 +323,7 @@ var MINISTER_FACTIONS = {
         ZPF:       'Allies on order, rivals on everything else. We can work with them for a season.'
       },
       spirit: 4, gates: 9, coalition: 10,
-      base: { athletes: 12, honor: 18, gamers: 6, arts: 4, seniors: 12, freshmen: 6, buskids: 8 }
+      base: { athletes: 0, honor: 0, gamers: 10, arts: 0, seniors: 20, freshmen: 20, buskids: 20 }
     },
 
     {
@@ -337,7 +337,7 @@ var MINISTER_FACTIONS = {
         SPORTICA:  'This is us. The body before the mind. A school without sport is a school without spirit.'
       },
       spirit: 7, gates: 5, coalition: 55,
-      base: { athletes: 22, honor: 6, gamers: 6, arts: 4, freshmen: 8, seniors: 8, buskids: 6 }
+      base: { athletes: 15, honor: 0, gamers: 10, arts: 0, freshmen: 0, seniors: 0, buskids: 8 }
     },
 
         {
@@ -364,14 +364,14 @@ var MINISTER_FACTIONS = {
       blurb: 'Assorted single-issue candidates and one persistent write-in campaign.',
       blurbs: {},
       spirit: 5, gates: 5, coalition: 50,
-      base: { athletes: 2, honor: 2, gamers: 2, arts: 2, freshmen: 2, seniors: 2, buskids: 2 }
+      base: { athletes: 0, honor: 0, gamers: 1, arts: 0, freshmen: 1, seniors: 1, buskids: 0 }
     },    {
       id: 'zup', name: 'Zalgrilian United Party', short: 'ZUP', tag: 'ZUP', color: '#9a5cd0',
       flag: { pattern: 'solid', colors: ['#9a5cd0'], emblem: '☭' },
       blurb: 'The USPD analogue. Split from the ZMP over the war. Left-wing revolutionaries.',
       blurbs: { ZMP: 'The splitters. They talk revolution while we do the governing.' },
       spirit: 8, gates: 2, coalition: 20,
-      base: { athletes: 2, honor: 2, gamers: 8, arts: 8, freshmen: 6, seniors: 2, buskids: 8 }
+      base: { athletes: 0, honor: 0, gamers: 10, arts: 0, freshmen: 0, seniors: 0, buskids: 0 }
     },
     {
       id: 'ro16', name: 'RO16', short: 'RO16', tag: 'RO16', color: '#ff3300',
@@ -379,7 +379,7 @@ var MINISTER_FACTIONS = {
       blurb: 'Leaders of the 16th. The failed revolution. Heavily armed and uncompromising.',
       blurbs: { ZMP: 'Fanatics. They will burn the school before they let the crown return.' },
       spirit: 9, gates: 1, coalition: 5,
-      base: { athletes: 2, honor: 1, gamers: 4, arts: 2, freshmen: 2, seniors: 1, buskids: 10 }
+      base: { athletes: 0, honor: 0, gamers: 0, arts: 0, freshmen: 9, seniors: 0, buskids: 0 }
     },
     {
       id: 'si', name: 'Sanity League', short: 'Si', tag: 'Si', color: '#00aadd',
@@ -387,7 +387,7 @@ var MINISTER_FACTIONS = {
       blurb: 'The only thing stopping the Black League. Centrists who want the chaos to end.',
       blurbs: { ZMP: 'Reasonable people. We can work with them.' },
       spirit: 5, gates: 5, coalition: 50,
-      base: { athletes: 6, honor: 12, gamers: 6, arts: 6, freshmen: 8, seniors: 10, buskids: 6 }
+      base: { athletes: 0, honor: 0, gamers: 0, arts: 0, freshmen: 0, seniors: 9, buskids: 0 }
     },
 
   ];
