@@ -356,12 +356,12 @@
           redRbBlStrength(st) >= dzehurjacaStrength(st);
       },
       title: 'The Stalemate at Nezle',
-      body: 'The Legion reached the outskirts of Nezle, but the Red Front and Red Bench blocked the valley roads. The Black League has quietly sent arms to the Red Front. The Legion is sitting in the rain outside the town, waiting for orders it may not want to receive.',
+      body: 'When <span class="party-zmp"> our </span> troops entered <span class="ro16">Western kingdoms civil war </span> <span class="party-zmp"> we </span> expected an easy victory but that was not meant to be.In the beggining we <span class="gol">scored </span> some victories but then somehow came the <span class="party-iia"> miracle of circulina </span> IIA troops came in time just as we entered <span class="party-red"> Qualia </span> now <span class="party-iia"> they </span> along with the <span class="party-bl"> Black league </span> pushed us back to <span class="party-zmp"> Nezłe </span>.Where it seems it is a stalemate along 47th parallel, save for the forests ZMP <span class="party-zmp"> rules </span> trough terrain that could be used for Guerria Warfare.Now Nezłe-sud remains <span class="party-zmp">Zalgrilian </span>  while Nezłe-Norte remains <span class="party-iia"> Coalition controlled </span> ',
       choices: [
-        { text: 'Hold the line. Order the Legion to dig in.',
+        { text: 'Hold the line across the parallel',
           effects: { momentum: -2, faculty: -3, setFlags: { nezleStalemate: true } } },
-        { text: 'Withdraw the Legion. Bring them home.',
-          effects: { momentum: -6, unity: -5, faculty: 2, setFlags: { nezleWithdrawn: true } } }
+        { text: 'Retreat.',
+          effects: { momentum: -6, unity: -5, faculty: 2, setFlags: { nezleWithdrawn: true },demo: { honor: -25, buskids: -25, gamers: -25 } } }
       ]
     },
     {
@@ -569,15 +569,14 @@
       condition: function (st) {
         return st.flags && st.flags.nezleStalemate && !st.civilWar;
       },
-      title: 'The Second Zalgrilian Civil War',
-      body: 'The stalemate at Nezle has broken into open war. But the lines are not what you expected. The ZPF has declared for the Zalian Republic in the valley. The ZMP is being asked to choose: crown or council. You choose neither. You choose the ZMP. The war is ZMP against ZPF.',
+      title: 'The Civil war',
       choices: [
-        {
-          text: 'Mobilize the ZMP.',
-        
-          effects: { unity: 2, momentum: 2, setFlags: { civilWarStarted: true } }
-        }
-      ]
+    {
+      text: 'Accept the inevitable.',
+      effects: { triggerCivilWarEnding: true } 
+    }
+  ]
+   
     },
 
     /* ============================================================

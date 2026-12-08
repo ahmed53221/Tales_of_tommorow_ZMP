@@ -8257,6 +8257,30 @@ function resolveRedCoup(st, response, rng) {
       }
     }
 
+    if (eff.triggerCivilWarEnding) {
+       st.finished =true;
+       st.endingData = {
+              ending: 'alpha_civilwar',
+              title: 'THE SECOND ZALGRILLIAN CIVIL WAR',
+              subtitle: 'The coup survives.',
+              endingNumber: 'Ending - Charlie',
+              body: 'The Fight has begun',
+              story: 
+                '<span class="party-zmp">King </span> along with other loyal officers to ZMP have putsch the government in <span class="party-zmp"> Capitalia </span> ' +
+                'But as weapons are hugely on side of ZPF.It seems this will be a long <span class="party-rb">Civil war </span>.Beacuse <span class="party-zmp"> we </span> have the manpower <span class="party-zpf"> they </span> have the weaponary ' +
+                'For now, it is not possible to win but new shipments from LSF(<span class="gol"> Lithuanian </span> <span class="unb"> Special </span> <span class="party-red"> Forces </span>) can help us turn the tide.',
+              subending: 'Subending - SCW',
+              detail: 
+                '<div class="stat"><span>Week</span><span class="v">' + st.week + '</span></div>' +
+                '<div class="stat"><span>Outcome</span><span class="v" style="color:#cc0000;font-weight:bold;">END</span></div>',
+              epilogue: 
+                'Probably other side is getting weapons too from <span class="party-iia"> CIA, FBI </span> <span class="party-red">KGB </span> <span class="pride">Mossad </span> who knows.Only thing that is certain is <span class="party-zmp"> Zalgrilia </span> will tear itself apart before it can be rebuilt '
+            };
+            
+            
+            
+    }
+
     // --- ZALIAN LIST FORMATION ---
     if (eff.setFlags && eff.setFlags.zalianListFormed && !st.flags.zalianListFormed) {
       st.flags.zalianListFormed = true;
@@ -11299,51 +11323,9 @@ if (blResolved && !st._blResolvedSeen) {
     }
   }
 
-  function trackPlayer() {
-    var today = new Date().toISOString().slice(0, 10);
-    var namespace = 'classcouncil-alpha';
-    
-    var totalEl = document.getElementById('total-players');
-    var dailyEl = document.getElementById('daily-players');
 
-    if (totalEl) totalEl.textContent = 'Loading...';
-    if (dailyEl) dailyEl.textContent = 'Loading...';
 
-    // --- TOTAL PLAYERS ---
-    fetch('https://api.counterapi.dev/v1/' + namespace + '/total/up')
-      .then(function(res) { 
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json(); 
-      })
-      .then(function(data) {
-        if (totalEl) totalEl.textContent = data.count.toLocaleString();
-      }).catch(function(e) { 
-        console.warn('Total tracker failed (likely adblocker or API limit):', e); 
-        if (totalEl) totalEl.textContent = 'Offline';
-      });
 
-    // --- DAILY PLAYERS ---
-    fetch('https://api.counterapi.dev/v1/' + namespace + '/day-' + today + '/up')
-      .then(function(res) { 
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json(); 
-      })
-      .then(function(data) {
-        if (dailyEl) dailyEl.textContent = data.count.toLocaleString();
-      }).catch(function(e) { 
-        console.warn('Daily tracker failed:', e); 
-        if (dailyEl) dailyEl.textContent = 'Offline';
-      });
-  }
-
-  // Call this function once when the game boots
-  window.addEventListener('DOMContentLoaded', function() {
-    setTimeout(trackPlayer, 1000); // 1 second delay so the UI renders first
-  });
-
-  /* ---------------- The Ten Walls Prophecy ---------------- */
-  /* ---------------- The Ten Walls Prophecy ---------------- */
-  /* ---------------- The Ten Walls Prophecy ---------------- */
   function triggerProphecyWall(st) {
     var w = st.prophecy.wallsBroken;
 
@@ -11393,7 +11375,7 @@ if (blResolved && !st._blResolvedSeen) {
                'Castle fell by morning and <span class="party-zmp"> Zalgriliana </span> ' +
                'was heard from all sides. ' +
                'For the <span class="pride"> pride </span> caught up with them.Three <span class="unb"> nukes </span> dropped destroying all that was above except for Bl "shells of faith" .',
-        epilogue: 'But without <span class="party-zmp"> us </span> up there <span class="party-pl"> life </span> recovered.Well it did not for the <span class="party-zmp"> true </span> wall had fallen the one we built.<span class="ro16">Two millenia ago </span>.To keep them away from harming <span class="party-zmp">Zalgrilians </span>.After we killed their <span class="party-rb"> whole royal family </span>.And let <span class="pride">Mayan brotherhood </span> in they could not be defeated by Bl for every <span class="party-bl"> Black league </span> member there were <span class="pride"> 999 Mayans </span>.Now <span class="party-zmp"> we came back up </span>.And mayan time has passed as <span class="party-zmp"> horde </span> can not fight tanks.In the end <span class="party-zmp"> bunkers </span> beat "shells of faith"'
+        epilogue: 'But without <span class="party-zmp"> us </span> up there <span class="party-pl"> life </span> recovered.Well it did not for the <span class="party-zmp"> true </span> wall had fallen the one we built.<span class="ro16">Two millenia ago </span>.To keep them away from harming <span class="party-zmp">Zalgrilians </span>.After we killed their <span class="party-rb"> whole royal family </span>.That wall has now fallen.And let <span class="pride">Mayan brotherhood </span> in they could not be defeated by Bl for every <span class="party-bl"> Black league </span> member there were <span class="pride"> 999 Mayans </span>.Now <span class="party-zmp"> we came back up </span>.And mayan time has passed as <span class="party-zmp"> horde </span> can not fight tanks.In the end <span class="party-zmp"> bunkers </span> beat "shells of faith"'
       };
       return;
     }
