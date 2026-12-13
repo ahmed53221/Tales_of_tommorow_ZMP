@@ -305,7 +305,7 @@ window.EngineMP = (function () {
         requires: { investigate_bl: true } },
       { id: 'justice_ban_bl', name: 'Ban BL Splinters',
         desc: 'Ban splinter parties, +6 ZMP, +4 unity.',
-        cost: { ap: 0, budget: 50 }, effect: { banSplinters: true, zmp: 6, unity: 4 },
+        cost: { ap: 0, funds: 50 }, effect: { banSplinters: true, zmp: 6, unity: 4 },
         requires: { prosecute_bl: true } },
       { id: 'justice_dismantle_bl', name: 'Dismantle BL',
         desc: 'Destroy BL entirely. +15 ZMP, +10 unity, +10 faculty.',

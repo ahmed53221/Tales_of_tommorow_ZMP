@@ -1786,17 +1786,17 @@
     { 
       text: 'Declare a State of Emergency. We must crush them now.',
       note: 'Immediate crackdown. High risk of backlash, but prevents them from growing further.',
-      effects: { rubiconState: 'emergency' }
+      effects: { }
     },
     { 
       text: 'Go to ground. Wait for them to make a move.',
       note: 'Cautious approach. They will grow stronger, but you might see their traps.',
-      effects: { rubiconState: 'ground' }
+      effects: {  }
     },
     { 
       text: 'Appeal for unity. The school must stand together.',
       note: 'High risk. Can cause massive backlash if they are too strong.',
-      effects: { rubiconState: 'appeal' }
+      effects: {  }
     }
   ],
   // Activates if any splinter has 20%, or if you lost the second battle but won the third.

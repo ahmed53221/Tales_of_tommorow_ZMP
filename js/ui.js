@@ -316,6 +316,7 @@ var UI = (function () {
       autoSave();
     }
     
+    
     // --- ROUTING ---
     if (st && st.pendingListNegotiation) {
       scene = 'list_negotiation';
@@ -574,6 +575,17 @@ var UI = (function () {
       p.dzehurjaca.morale = Math.min(100, p.dzehurjaca.morale + 8);
       p.dzehurjaca.loyalty = Math.min(100, p.dzehurjaca.loyalty + 3);
       toast('Morale raised to ' + p.dzehurjaca.morale + '%.');
+    }
+         else if (actionId === 'requisition_arms') {
+      if (st.ap < 3) { toast('Need 3 AP.'); return; }
+      if (st.funds < 50) { toast('Need $50.'); return; }
+      st.ap -= 3; st.funds -= 50;
+      
+      p.dzehurjaca.members += 150;
+      p.dzehurjaca.equipment = Math.min(10, p.dzehurjaca.equipment + 3);
+      p.dzehurjaca.morale = Math.min(100, p.dzehurjaca.morale + 10);
+      
+      toast('Arms acquired! Legion strength surged.');
     }
     renderAll();
   };
@@ -6255,7 +6267,7 @@ api.sabotageCell = function() {
     html += '<p>In the north there was massive <span class="white"> central empire </span> with <span class="white">IIA kingdom</span> they were vasalised long ago.Just before <span class="party-zmp">Zalgrilia </span> arrived.They fought <span class="ro16">16th revolution </span>.In the end <span class="party-zmp"> Zalgrilia </span> did too little too late.Then they pushed <span class="party-zmp">Zalgrilia </span> during <span class="party-rb"> First great war </span> / <span class="party-iia"> The war of independence / 17th Revolution </span>.After Zalgrilians retook <span class="party-zmp"> Claudio the Capitalia </span>.The <span class="party-iia"> True IIA group </span>revolted.Slowly being pushed from <span class="party-zmp"> both </span> <span class="party-iia"> sides </span> is something that they could not win on mayor 14th <span class="white"> IIA kingdom </span> fell and then on junisus 28th the <span class="white"> Central empire </span> fell marking the end of the war.Paving way for proclamation of <span class="party-zmp">Second Zalgrilian empire </span></p>';
     
     html += '<h3><span class="party-zmp">Tales of tomorrow </span></h3>';
-    html += '<p>Now the <span class="ro16"> known world </span> is devided into <span class="party-zmp"> east </span> and <span class="party-iia"> west </span>.One wants <span class="pride"> monarchy </span> other <span class="party-iia"> democracy </span>.The council is the only thing that keeps two superpowers at peace.There is also <span class="party-zmp">Zalgrilian </span> council going along with <span class="party-iia"> normal council </span> too.Curently it is held by ZPF and coalition of six.This is also time of first <span class="party-zmp">Zalgrilian census </span> resulting in this: 35% <span class="una"> Zalirian </span> 30% <span class="unb"> Zalian </span> 25% <span class="party-zmp">Zalgrilians(mix of the first two) </span> 4% <span class="white">pol</span><span class="party-red">es</span> 3% <span class="gol">li</span><span class="unb">th</span><span class="party-red">uanians</span> 2% <span class="party-iia"> IIAianos </span> 1% others.In modern time <span class="party-zmp"> Zalgrilian calendar </span> was made too .Who will win? Press play and see.</p>';
+    html += '<p>Now the <span class="ro16"> known world </span> is devided into <span class="party-zmp"> east </span> and <span class="party-iia"> west </span>.One wants <span class="pride"> monarchy </span> other <span class="party-iia"> democracy </span>.The council is the only thing that keeps two superpowers at peace.There is also <span class="party-zmp">Zalgrilian </span> council going along with <span class="party-iia"> normal council </span> too.Curently it is held by ZPF and coalition of six.This is also time of first <span class="party-zmp">Zalgrilian census </span> resulting in this: 35% <span class="una"> Zalirian </span> 30% <span class="unb"> Zalian </span> 25% <span class="party-zmp">Zalgrilians(mix of the first two) </span> 4% <span class="white">pol</span><span class="party-red">es</span> 3% <span class="gol">li</span><span class="unb">th</span><span class="party-red">uanians</span> 2% <span class="party-iia"> IIAianos </span> 1% others.And other one .64% <span class="unb">Muslims </span>,10% <span class="party-zmp">Zalgrilian monoteistic </span>, 17% <span class="party-zmp">Zalgrilian polyteistic </span> 9% others In modern time <span class="party-zmp"> Zalgrilian calendar </span> was made too .Who will win? Press play and see.</p>';
     
     html += '<hr class="rule" style="margin:15px 0;">';
     html += '<p><span class="party-zmp"> ¡Viva Zalgrilia </span></p>';
@@ -6480,7 +6492,8 @@ api.sabotageCell = function() {
         { id: 'train_militia',   ap: 2, budget: 15, vol: 2, name: 'Train Legion',     desc: 'Increase Dzehurjaca training by 1.' },
         { id: 'equip_militia',   ap: 2, budget: 20, vol: 1, name: 'Equip Legion',     desc: 'Increase Dzehurjaca equipment by 1.' },
         { id: 'recruit_militia', ap: 1, budget: 8,  vol: 2, name: 'Recruit Fighters', desc: 'Add new members to the Legion.' },
-        { id: 'rally_militia',   ap: 1, budget: 5,  vol: 3, name: 'Rally the Legion', desc: 'Boost Dzehurjaca morale.' }
+        { id: 'rally_militia',   ap: 1, budget: 5,  vol: 3, name: 'Rally the Legion', desc: 'Boost Dzehurjaca morale.' },
+                { id: 'requisition_arms', ap: 3, budget: 50, vol: 0, name: 'Requisition Arms', desc: 'Black market weapons. Massively boosts equipment and members.' }
       ];
 
       milActions.forEach(function(a) {

@@ -732,6 +732,7 @@ var ACTIONS = [
     desc: 'Equip your paramilitary forces. Increases equipment by 1 level.' },
   { id: 'rally_militia', name: ' Rally Paramilitaries', ap: 1, budget: 5, vol: 3,
     desc: 'Boost morale of your paramilitary forces.' },
+            { id: 'requisition_arms', ap: 3, budget: 50, vol: 0, name: 'Requisition Arms', desc: 'Black market weapons. Massively boosts equipment and members.' },
   { id: 'recruit_militia', name: ' Recruit Paramilitaries', ap: 1, budget: 8, vol: 2,
     desc: 'Recruit new members to your paramilitary forces.' },
   { id: 'dzehurjaca_charge_enhanced', name: ' DZEHURJACA CHARGE', ap: 3, budget: 30, vol: 5,

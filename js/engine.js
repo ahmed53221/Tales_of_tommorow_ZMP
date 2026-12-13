@@ -1247,7 +1247,7 @@ function resolveBattle2(st, choice, rng) {
   var weinStrength = calculateParamilitaryStrength(weinForce);
   
   // Apply multipliers
-  var baseMultiplier = 2;
+  var baseMultiplier = 1.5;
   if (st.battle1Lost) {
     baseMultiplier = 4;
   }
@@ -1266,7 +1266,7 @@ function resolveBattle2(st, choice, rng) {
     // Wein helps if allied
     if (st.hasArbeiterAlly) {
       alliedForce += weinStrength * 0.3;
-      notes.push('🌍 Wein workers join the battle! (+' + Math.round(weinStrength * 0.3) + ' strength)');
+      notes.push(' Wein workers join the battle! (+' + Math.round(weinStrength * 0.3) + ' strength)');
     }
     
     var enemyForce = blPower;
@@ -2780,6 +2780,8 @@ function resolveBattle3(st, choice, rng) {
   
   if (choice === 'call_allies') {
     var alliedForce = (zmpStrength + iiaStrength) * alliedBonus;
+
+    
     
     // Wein helps if allied
     if (hasArbeiter) {
@@ -2836,9 +2838,41 @@ function resolveBattle3(st, choice, rng) {
       notes.push(' Small support gains across the alliance.');
       st.log.push('Week ' + st.week + ': The Last of Us - Victory');
     } else {
-      notes.push(' GAME OVER - The Black League has conquered Ca\'uf!');
-      st.gameOver = true;
       st.battle3Lost = true;
+      st.finished = true;
+      
+      st.endingData = {
+        ending: 'last_stand_annihilation',
+        title: '<span class="party-iia"> Bonnie </span> & <span class="party-zmp"> Clyde </span>',
+        subtitle: 'The barricades broke. The Legion is no more.',
+        endingNumber: 'Ending - Dictatorshop',
+        body: 'We lost.',
+        story: 
+          'In the end it <span class="party-rb"> all ended </span>' +
+          'Where it had started <span class="party-zmp"> our kingdom </span> and empire is no more.' +
+          'In the end  we <span class="party-red"> fought </span> ' +
+          'till the bitter end.' +
+          'Even the IIA came forward to help us ' +
+          'We were <span class="party-rb"> encircled </span> from all sides yet we refused to <span class="white"> surrender </span>' +
+          'Im the end we finished with IIA not against each other. ' +
+          'But yet side by side.',
+        subending: 'Subending - The Last Classroom',
+        detail: 
+          '<div class="stat"><span>Week</span><span class="v">' + st.week + '</span></div>' +
+          '<div class="stat"><span>Legion Survivors</span><span class="v" style="color:#cc0000;">0</span></div>' +
+          '<div class="stat"><span>Legion Morale</span><span class="v" style="color:#cc0000;">0%</span></div>' +
+          '<div class="stat"><span>Outcome</span><span class="v" style="color:#cc0000;font-weight:bold;">TOTAL ANNIHILATION</span></div>',
+        epilogue: 
+          'They went on to.' + '<span class="party-bl">The Fascchi council </span> was appointed without elections ' +
+          'The false government grew more align with the West ' +
+          'Mehmedera did not even hold a victory rally. He just walked into the principal\'s ' +
+          'office, sat down at the desk, and started signing official decrees and grating West more resources. ' +
+          'The first decree: All opposition organizations are banned. The second decree: ' +
+          'The curriculum will be revised to focus on "National Discipline and western culture." The third decree: ' +
+          'The library is closed until further notice, and all books deemed "anti-democratic" ' +
+          'will be burned in the courtyard. ' +
+          'By the end of the month, the school had a new name: The rasci-fasci school. ' 
+      };
       
       // Massive paramilitary losses
       zmpForce.members = Math.max(0, zmpForce.members - 60);
@@ -2857,6 +2891,34 @@ function resolveBattle3(st, choice, rng) {
       if (rng() < survivalChance) {
         notes.push(' MIRACLE! ZMP survives the last stand!');
         st.battle3Won = true;
+
+        st.finished = true;
+        st.endingData = {
+          ending: 'miracle_at_the_gates',
+          title: '<span class="unb"> CAPITALIA STANDS </span>',
+          subtitle: 'somehow we did it.',
+          endingNumber: 'Ending - bravo',
+          body: 'There were many of <span class="party-bl"> them </span> little of <span class="party-zmp"> us </span>.',
+          story: 
+            'When they came they fought us mile by mile <span class="party-bl"> every corner </span> of <span class="party-zmp"> Capitalia </span> was lit <span class="party-red"> ablase </span>. ' +
+            'Save for the center castle. ' +
+            'They came for an easy <span class="party-rb"> fight </span> in the end that was a 30 days battle ' +
+            '<span class="party-iia"> Zalgrilians </span> had won.In the end casulties were <span class="party-bl"> 17,000 of them </span> and <span class="party-zmp"> 71 of us </span>.',
+          subending: 'Subending - A Man in a high castle',
+          detail: 
+            '<div class="stat"><span>Week</span><span class="v">' + st.week + '</span></div>' +
+            '<div class="stat"><span>Legion Survivors</span><span class="v">' + st.paramilitaries.dzehurjaca.members + '</span></div>' +
+            '<div class="stat"><span>Legion Morale</span><span class="v" style="color:#5fae3c;">100%</span></div>' +
+            '<div class="stat"><span>Outcome</span><span class="v" style="color:#ffd700;font-weight:bold;">MIRACLE SURVIVAL</span></div>',
+          epilogue: 
+            'In the end <span class="party-bl"> the black league </span> threat had been stopped. ' +
+            'For <span class="party-zmp"> we </span> could not push out and <span class="party-bl"> they </span> could not push in. ' +
+            'And in the end we have become <span class="ro16"> A Man in a high castle </span>.'
+        };
+        
+        
+
+
         
         zmpForce.members += 30;
         zmpForce.morale = Math.min(100, zmpForce.morale + 15);
@@ -2915,7 +2977,7 @@ function resolveBattle3(st, choice, rng) {
       } else {
         notes.push(' GAME OVER - The ZMP is destroyed.');
         st.gameOver = true;
-        st.battle3Lost = true;
+        
         
         zmpForce.members = Math.max(0, zmpForce.members - 60);
         zmpForce.morale = Math.max(10, zmpForce.morale - 30);
@@ -5120,7 +5182,7 @@ function resolveListNegotiation(st, listChoice, rng) {
   // =========================================================
   // UNIVERSAL DEFEAT: Black League victory (fires immediately)
   // =========================================================
-      if (st.gameOver === true || st.battle3Lost === true) {
+      if (st.gameOver === true) {
       return {
         ending: 'black_league_victory',
         title: '<span class="party-bl">THE Dictatorship?</span>',
@@ -10352,29 +10414,34 @@ if (eff.zalgriliankingLegionRefuses) {
     var electionProcessed = st.electionProcessed || {};
 
     // --- NEW: PRE-ELECTION NEGOTIATION PHASE ---
+      var electionProcessed = st.electionProcessed || {};
+    
     if (isElectionWeek(st) && !electionProcessed[st.week]) {
-      if (!st.flags) st.flags = {};
-      
-      // If we haven't shown the negotiation screen yet for this election...
-      if (st.flags.negotiatedForWeek !== st.week) {
-        st.flags.negotiatedForWeek = st.week;
-        st.pendingListNegotiation = true;
-        return notes; // HALT the endWeek function immediately. Week does not advance.
-      }
-      
-      // If we HAVE shown it, proceed with the normal election logic
-      electionProcessed[st.week] = true;
-      st.electionProcessed = electionProcessed;
-
       var _f = null;
       for (var _i = 0; _i < D.FACTIONS.length; _i++) {
         if (D.FACTIONS[_i].id === st.faction) { _f = D.FACTIONS[_i]; }
       }
 
+      // 1. CHECK JIHADISTS FIRST: They skip everything.
       if (_f && _f.canParticipateInElections === false) {
+        electionProcessed[st.week] = true;
+        st.electionProcessed = electionProcessed;
         notes.push('Week ' + st.week + ' was an election week. The Jihadists did not participate.');
         st.log.push('Week ' + st.week + ': election held without the ZMP');
-      } else {
+      } 
+      // 2. NORMAL FACTIONS: They get the negotiation and the election.
+      else {
+        if (!st.flags) st.flags = {};
+        
+        if (st.flags.negotiatedForWeek !== st.week) {
+          st.flags.negotiatedForWeek = st.week;
+          st.pendingListNegotiation = true;
+          return notes; // Halts here. UI shows negotiation screen.
+        }
+        
+        electionProcessed[st.week] = true;
+        st.electionProcessed = electionProcessed;
+
         var electionNotes = runElection(st, rng);
         notes = notes.concat(electionNotes);
         

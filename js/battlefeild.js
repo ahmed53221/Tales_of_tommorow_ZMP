@@ -197,7 +197,7 @@ window.BattleUnits = (function () {
     // scale the number of divisions accordingly.
 
     var power = Math.max(40, playerStrength);
-    var base = Math.round(power / 8);
+     var base = Math.min(25, Math.round(power / 10));
 
     // 1. Home guard around ZMP HQ (west)
     var hq = BM.getCities().find(function (c) { return c.id === 'zmp_hq'; });
