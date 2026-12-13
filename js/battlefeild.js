@@ -223,7 +223,7 @@ window.BattleUnits = (function () {
       var type = i === 0 ? 'dragoon' : 'line';
       var angle = (i / 4) * Math.PI * 2;
       var r = 24 + (i % 2) * 10;
-      var u = makeUnit(type, 'zmp', danica.x + Math.cos(angle) * r, danica.y + Math.sin(angle) * r);
+      var u = makeUnit(type, 'bl', danica.x + Math.cos(angle) * r, danica.y + Math.sin(angle) * r);
       if (u) units.push(u);
     }
   }
@@ -258,13 +258,7 @@ window.BattleUnits = (function () {
     }
   }
 
-  // <<< RB ADD start — spawnRbArmy: 5 red units at Kalajevo + 2-unit garrisons at Perkia/Library/School
-  // ============================================================
-  // SPAWN RB+RED ARMY
-  // ============================================================
-  // 5 red units at Kalajevo + 2-unit garrisons at each RB city.
-  // IIA blue units arrive later via battle_front.js growth tick.
-  // ============================================================
+ 
   function spawnRbArmy() {
     var kal = BM.getCities().find(function (c) { return c.id === 'kalajevo'; });
     if (kal) {
@@ -280,7 +274,7 @@ window.BattleUnits = (function () {
     }
 
     // Garrisons at other RB cities
-    var rbCityIds = ['perkia', 'library', 'school'];
+    var rbCityIds = ['perkia', 'Qualia', 'school'];
     for (var c = 0; c < rbCityIds.length; c++) {
       (function (cityId) {
         var city = BM.getCities().find(function (cc) { return cc.id === cityId; });
@@ -296,11 +290,7 @@ window.BattleUnits = (function () {
       })(rbCityIds[c]);
     }
   }
-  // <<< RB ADD end
 
-  // ============================================================
-  // MOVEMENT HELPERS
-  // ============================================================
   function terrainSpeedMultiplier(unit) {
     var h = BM.heightAt(unit.x, unit.y);
     if (h > 0.55) return CFG.mountainPenalty;
@@ -341,10 +331,10 @@ window.BattleUnits = (function () {
     var nx = unit.x + (dx / dist) * step;
     var ny = unit.y + (dy / dist) * step;
 
-    // Reject moves into impassable terrain (mountains, h > 0.85)
+    
     var nh = BM.heightAt(nx, ny);
     if (nh > 0.85) {
-      // Slide along the mountain edge: try moving only in X or only in Y
+      
       var tryX = unit.x + (dx / dist) * step;
       var tryY = unit.y;
       var tryXh = BM.heightAt(tryX, tryY);
@@ -383,12 +373,7 @@ window.BattleUnits = (function () {
     unit.facing += Math.max(-turnRate, Math.min(turnRate, diff));
   }
 
-  // ============================================================
-  // SOFT PUSH-APART
-  // ============================================================
-  // Prevent friendly units from stacking on the same pixel.
-  // Enemy units do NOT push each other — they will fight in File 3.
-  // ============================================================
+  // 
   function applyPushApart() {
     var n = units.length;
     for (var i = 0; i < n; i++) {
@@ -494,11 +479,7 @@ window.BattleUnits = (function () {
     return found;
   }
 
-  // ============================================================
-  // MOVE ORDERS
-  // ============================================================
-  // Spread units around the target so they don't all path to one pixel.
-  // ============================================================
+  
   function issueMoveOrder(worldX, worldY) {
     var selected = units.filter(function (u) {
       return u.selected && u.side === 'zmp';

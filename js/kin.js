@@ -1,11 +1,4 @@
-/* king_minigame.js — Kapp-style standoff engine for the ZALGRILIANIST faction.
- * This is NOT a battle. It is a political-military standoff:
- * a Legion occupies a building, a crowd of strikers gathers, and
- * the whole thing hinges on whether the Legion holds and whether
- * the crowd disperses.
- *
- * Loads BEFORE zalgrilia.js.
- */
+
 window.KingMinigame = (function () {
   'use strict';
 

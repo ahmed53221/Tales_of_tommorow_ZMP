@@ -1,14 +1,4 @@
-// battle_front.js — File 3 of the HOI4-style battle system
-// ============================================================
-//   - Territory flips as soon as ANY unit stands near a cell
-//     (no "hold for 4 ticks" nonsense — that stalled the front)
-//   - Combat: org damage, breaking, retreat, destruction
-//   - BL Frontline AI: forms a line, pushes with superiority,
-//     keeps reserves, breaks out of pockets
-//   - RB Defensive AI: garrisons its cities, counter-attacks BL
-//     near RB territory, snowballs with IIA volunteers over time
-// Exposes: window.BattleFront
-// ============================================================
+
 
 window.BattleFront = (function () {
   'use strict';

@@ -96,7 +96,7 @@ window.BattleTerrainVisual = (function () {
     { name: 'Kalajevo',       x: 0.443, y: 0.420, size: 2 },
     { name: 'Perkia',         x: 0.300, y: 0.260, size: 2 },
     { name: 'Danica',         x: 0.643, y: 0.640, size: 2 },
-    { name: 'Library',        x: 0.443, y: 0.640, size: 2 },
+    { name: 'Qualia',        x: 0.443, y: 0.640, size: 2 },
     { name: 'School',         x: 0.500, y: 0.850, size: 2 },
 
     // Neighbourhoods (from the Google Maps image)

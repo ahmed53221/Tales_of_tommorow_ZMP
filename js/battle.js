@@ -1,35 +1,4 @@
-// battle_map.js — File 1 of the HOI4-style battle system
-// ============================================================
-// Renders the Kalajevo valley map on a 2D canvas with:
-//   - Mountains (western band + Kalajevo central massif)
-//   - Two rivers that rise in the north and merge mid-map
-//   - A visible railway running north-south through the valley
-//   - Cities as province nodes
-//   - Province ownership painted by color (ZMP green, BL black, RB red)
-//   - HOI4-style camera (pan with WASD / drag, zoom with wheel)
-//
-// THREE FACTIONS:
-//   - ZMP   : holds ZMP HQ (west) + Danica (central-east)
-//   - BL    : holds BL HQ (east)
-//   - RB    : owns EVERYTHING ELSE (Kalajevo, Perkia, Library, School)
-//             RB+Red = Red militia + blue IIA volunteers
-//
-// Coordinate system:
-//   World space is 1400 x 1000 (matches the old map)
-//   Provinces are laid out on a 28 x 20 grid (50px per cell in world space)
-//
-// Ownership layout at start:
-//   ZMP (dark green):
-//     - Western mountain band around ZMP HQ
-//     - The plains around Danica (central-east)
-//   BL (black):
-//     - Eastern plains around BL HQ
-//   RB (dark red):
-//     - Everything else: Kalajevo, Perkia, Library, School, and all
-//       provinces in between
-//
-// Loaded by battle.html. Exposes window.BattleMap.
-// ============================================================
+
 
 window.BattleMap = (function () {
   'use strict';
@@ -64,7 +33,7 @@ window.BattleMap = (function () {
       zmpEdge:    '#2f8f2f',   // brighter green border
       blOwned:    '#101010',   // near-black
       blEdge:     '#8a1010',   // dark red border
-      rbOwned:    '#7a1414',   // dark red
+      rbOwned:    '#aa1c1c',   // dark red
       rbEdge:     '#c03030',   // brighter red border
       neutral:    '#5a5a52',   // grey
       neutralEdge:'#7a7a72',
@@ -122,13 +91,7 @@ window.BattleMap = (function () {
     };
   }
 
-  // ============================================================
-  // TERRAIN GENERATION — realistic multi-octave version
-  // ============================================================
-  // Uses fractal value noise (multiple octaves) to build a
-  // natural-looking heightmap. Rivers, ridges, and valleys all
-  // emerge from the noise instead of being painted on top.
-  // ============================================================
+  
   function generateTerrain(seed) {
     var rng = makeRng(seed);
     var cols = CFG.TERRAIN_COLS;
@@ -242,11 +205,7 @@ window.BattleMap = (function () {
             h = h * (1 - calF) + targetH * calF;
           }
         }
-        // <<< RB FIX end
 
-        // --- 4. SECONDARY HILLS / SW RIDGE ---
-        // The hills between ZMP HQ and Kalajevo. Not a mountain,
-        // just a rolling rise that makes the corridor interesting.
         var sx = nx - 0.22;
         var sy = ny - 0.72;
         var sdist = Math.sqrt(sx * sx + sy * sy);
@@ -255,8 +214,7 @@ window.BattleMap = (function () {
           h += sf * sf * 0.30;
         }
 
-        // --- 5. NORTHERN HILLS (river sources) ---
-        // Rivers rise in hills — add a gentle rise across the north.
+
         if (ny < 0.18) {
           var northBand = (0.18 - ny) / 0.18;
           h += northBand * 0.22;
@@ -449,10 +407,10 @@ window.BattleMap = (function () {
     cities = [
       { id: 'zmp_hq',   name: 'ZMP HQ',   x: 140, y: 780, side: 'zmp',     isHQ: true },
       { id: 'bl_hq',    name: 'BL HQ',    x: 1260, y: 180, side: 'bl',      isHQ: true },
-      { id: 'danica',   name: 'Danica',   x: 900, y: 640, side: 'zmp' },
+      { id: 'danica',   name: 'Danica',   x: 900, y: 640, side: 'bl' },
       { id: 'kalajevo', name: 'Kalajevo', x: 620, y: 420, side: 'rb' },
       { id: 'perkia',   name: 'Perkia',   x: 420, y: 260, side: 'rb' },
-      { id: 'library',  name: 'Library',  x: 620, y: 640, side: 'rb' },
+      { id: 'Qualia',  name: 'Qualia',  x: 620, y: 640, side: 'rb' },
       { id: 'school',   name: 'School',   x: 700, y: 850, side: 'rb', isVictory: true }
     ];
   }

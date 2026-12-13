@@ -10668,27 +10668,26 @@ if (blResolved && !st._blResolvedSeen) {
   st.pendingEvent = {
     id: 'bl_defeated_chapter',
     week: st.week,
-    title: '🏳️ THE BLACK LEAGUE IS DEFEATED',
+    title: ' THE BLACK LEAGUE IS DEFEATED',
     body:
-      'The Black League is finished. The banners are down, the cells are scattered, ' +
-      'and the last of their leaders have fled or been captured. ' +
-      'For the first time in two years, the school is not at war. ' +
-      'But the war has left scars, and the question now is not who won — ' +
-      'it is what kind of school you are going to build with the peace.',
+      '<span class="party-zmp"> We </span> and <span class="party-iia"> our allies? </span> did it. ' +
+      'We have defeated <span class="party-bl"> black league </span>.' +
+      'And now we enter a bit of <span class="gol"> sandbox </span>. ' +
+      'We have defeated <span class="party-bl"> the enemies </span> ' +
+      'And now the parties that were <span class="party-rb"> gone </span> will be back and people that went to us beacuse they had no party will go back to <span class="party-iia"> their parties  </span>',
     choices: [
       {
-        text: 'The war is over. Now we govern.',
-        note: 'You turn to the future. The political phase begins.',
-        effects: { unity: 5, momentum: 3, faculty: 2 }
+        text: '<span class="pride"> Let\'s party </span>',
+
+        effects: { unity: 5, momentum: 3, faculty: 2, demo:{athletes: 10, gamers: 20, seniors:15} }
       },
       {
-        text: 'We must not forget what they did. Justice first.',
-        note: 'You commit to memory and accountability. Faculty approves; some students want to move on.',
-        effects: { unity: 2, faculty: 8, momentum: -1 }
+        text: '<span class="party-zmp"> Justicia Zalgriliano </span>.',
+        
+        effects: { unity: 2, faculty: 8, momentum: -1, demo:{athletes: 20, gamers: 10, seniors:15} }
       },
       {
-        text: 'No time to celebrate. There is work to do.',
-        note: 'You move straight to the next crisis. Momentum maintained, unity strained.',
+        text: 'Nothing',
         effects: { momentum: 4, unity: -2 }
       }
     ]

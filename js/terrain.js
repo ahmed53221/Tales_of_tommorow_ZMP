@@ -29,20 +29,11 @@ window.TerrainRules = (function() {
     return 'peak';
   }
 
-  // ============================================================
-  // PER-UNIT TERRAIN AFFINITY
-  // ============================================================
-  // Multipliers:
-  //   speed  - movement speed multiplier on this terrain
-  //   dmg    - damage multiplier when firing from this terrain
-  //   range  - effective range multiplier (only matters for LOS-blocked shots)
-  //   defence- incoming damage multiplier (< 1.0 = harder to kill here)
-  //
-  // Base = 1.0. Values above 1 = advantage, below 1 = disadvantage.
+ 
   var AFFINITY = {
     // ============ ZMP (player) ============
     dzehurjaca: {  // Elite cavalry — loves open ground
-      plain:   { speed: 1.15, dmg: 1.10, defence: 1.00 },
+      plain:   { speed: 4.15, dmg: 1.10, defence: 1.00 },
       hills:   { speed: 0.90, dmg: 1.00, defence: 0.95 },
       steep:   { speed: 0.60, dmg: 0.80, defence: 0.90 },
       peak:    { speed: 0.35, dmg: 0.60, defence: 0.85 },
@@ -104,7 +95,7 @@ window.TerrainRules = (function() {
 
     // ============ BLACK LEAGUE (enemy) — mirror affinities with slight variation ============
     black_rider: {
-      plain:   { speed: 1.15, dmg: 1.10, defence: 1.00 },
+      plain:   { speed: 5, dmg: 1.10, defence: 1.00 },
       hills:   { speed: 0.90, dmg: 1.00, defence: 0.95 },
       steep:   { speed: 0.60, dmg: 0.80, defence: 0.90 },
       peak:    { speed: 0.35, dmg: 0.60, defence: 0.85 },
@@ -114,7 +105,7 @@ window.TerrainRules = (function() {
       mud:     { speed: 0.30, dmg: 0.55, defence: 0.75 }
     },
     bl_line: {
-      plain:   { speed: 1.00, dmg: 1.00, defence: 1.00 },
+      plain:   { speed: 2.00, dmg: 1.00, defence: 1.00 },
       hills:   { speed: 0.90, dmg: 1.05, defence: 1.10 },
       steep:   { speed: 0.70, dmg: 1.00, defence: 1.15 },
       peak:    { speed: 0.50, dmg: 0.85, defence: 1.20 },
@@ -124,7 +115,7 @@ window.TerrainRules = (function() {
       mud:     { speed: 0.45, dmg: 0.65, defence: 0.80 }
     },
     bl_musket: {
-      plain:   { speed: 1.00, dmg: 1.00, defence: 1.00 },
+      plain:   { speed: 3.00, dmg: 1.00, defence: 1.00 },
       hills:   { speed: 0.85, dmg: 1.20, defence: 1.05 },
       steep:   { speed: 0.65, dmg: 1.35, defence: 1.10 },
       peak:    { speed: 0.45, dmg: 1.15, defence: 1.15 },
@@ -134,7 +125,7 @@ window.TerrainRules = (function() {
       mud:     { speed: 0.30, dmg: 0.35, defence: 0.75 }
     },
     bl_sniper: {
-      plain:   { speed: 0.90, dmg: 0.90, defence: 0.90 },
+      plain:   { speed: 2.90, dmg: 0.90, defence: 0.90 },
       hills:   { speed: 0.85, dmg: 1.15, defence: 0.90 },
       steep:   { speed: 0.65, dmg: 1.40, defence: 0.95 },
       peak:    { speed: 0.45, dmg: 1.55, defence: 1.00 },

@@ -372,7 +372,7 @@
       body: 'The Leaders of \'16 are holding their 30th Congress. But the IIA has leaked damning evidence about their leader\'s corruption. The Red Front is watching closely.',
       condition: function(st) { return st.week > 12 && st.raw.ro16 && !st.flags.ro16CongressDone; },
       choices: [
-        { text: 'Let the chips fall where they may.', note: 'The Red Front will intervene if they are strong enough.', effects: { ro16Congress: 'continue' } }
+        { text: 'Let the chips fall where they may.', effects: { ro16Congress: 'continue' } }
       ]
     },
 
