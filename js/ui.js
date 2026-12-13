@@ -3267,6 +3267,44 @@ if (c.ownerName && !c.isHQ) {
     renderAll();
   };
 
+  function viewAchievements() {
+    if (!st) {
+      return '<h2 class="scene-title"> Achievements</h2><p class="lead">Start a game to unlock achievements.</p>';
+    }
+
+    var html = '<h2 class="scene-title"> Achievements</h2>';
+    html += '<p class="lead">Your legacy in the school.</p>';
+
+    // 1. Get the global saved database
+    var db = loadAchievementsDB();
+    
+    // 2. Get the live game state (which updates st.unlockedAchievements)
+    var current = E.checkAchievements(st);
+    
+    html += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">';
+    
+    current.forEach(function(a) {
+      // If it's in the DB OR unlocked in this current playthrough, it's unlocked
+      var isUnlocked = (db[a.id] && db[a.id].unlocked) || a.unlocked;
+      
+      var color = isUnlocked ? '#ffd700' : '#555'; 
+      var bg = isUnlocked ? 'rgba(255,215,0,0.1)' : 'rgba(0,0,0,0.3)';
+      var border = isUnlocked ? '1px solid #ffd700' : '1px solid #333';
+      var icon = isUnlocked ? 'win' : 'vigs';
+
+      html += '<div style="background:' + bg + '; border:' + border + '; border-radius:6px; padding:10px; display:flex; align-items:flex-start; gap:10px;">';
+      html += '<div style="font-size:1.5rem;">' + icon + '</div>';
+      html += '<div>';
+      html += '<div style="font-weight:bold; color:' + color + '; font-size:0.95rem;">' + esc(a.name) + '</div>';
+      html += '<div style="font-size:0.8rem; color:#aaa; margin-top:2px; line-height:1.4;">' + esc(a.desc) + '</div>';
+      html += '</div>';
+      html += '</div>';
+    });
+
+    html += '</div>';
+    return html;
+  }
+
 
 
 
@@ -4246,51 +4284,57 @@ var ACHIEVEMENTS = [
   { id: 'militarist', name: 'Legion Commander', desc: 'Recruit 100 members for the Dzehurjaca.' },
   { id: 'putschist', name: 'Putschist', desc: 'Launch the King Putsch.' },
   { id: 'monarchist', name: 'The King\'s Men', desc: 'Restore the Monarchy.' },
-  { id: 'siege_master', name: 'Siege Master', desc: 'Complete the Securro Siege.' }
+  { id: 'siege_master', name: 'Siege Master', desc: 'Complete the Securro Siege.' },
+  { id: 'popular_jihadism', name: 'Popular Jihadism', desc: 'Reach 60% party support.' },
 ];
 
 function checkAchievements(st) {
   if (!st) return [];
+  
+  
+  if (!st.unlockedAchievements) st.unlockedAchievements = {};
 
   return ACHIEVEMENTS.map(function(a) {
-    var unlocked = false;
+    
+    var unlocked = st.unlockedAchievements[a.id] || false;
 
-    // Progressive / Milestones
-    if (a.id === 'first_steps') unlocked = st.week >= 2;
-    if (a.id === 'survivor') unlocked = st.week >= 50;
-    if (a.id === 'campaigner') unlocked = st.funds >= 150;
-    if (a.id === 'broke') unlocked = st.funds <= 0 && st.week > 1;
-    if (a.id === 'history_maker') unlocked = st.finished === true;
-
-    // Elections & Politics
-    if (a.id === 'election_winner') unlocked = st.seats && st.seats.ZMP >= 51;
-    if (a.id === 'landslide') unlocked = st.seats && st.seats.ZMP >= 70;
-    if (a.id === 'wipeout') unlocked = st.seats && st.seats.ZMP === 0 && st.week > 10;
-    if (a.id === 'president') unlocked = st.hasPresident === true;
-    if (a.id === 'coalition_builder') unlocked = st.coalitionPartners && st.coalitionPartners.length > 0;
-    if (a.id === 'white_league') unlocked = (st.whiteLeague && st.whiteLeague.formed) || st.playerParty === 'wl';
-    if (a.id === 'referendum_master') unlocked = st.justiceReformDone === true || st.royalDecreeThreshold === true;
-
-    // Stats & Management
-    if (a.id === 'iron_fist') unlocked = st.unity >= 80;
-    if (a.id === 'student_advocate') unlocked = st.faculty >= 80;
-    if (a.id === 'spin_doctor') unlocked = st.momentum >= 15;
-    if (a.id === 'advisory_board') unlocked = st.cabinetAdvisors && Object.keys(st.cabinetAdvisors).length === 3;
-    if (a.id === 'wein_ally') unlocked = st.hasArbeiterAlly === true;
-
-    // The Black League & Crises
-    if (a.id === 'bl_defeated') {
-      var blSupport = window.Engine && window.Engine.getPartySupport ? window.Engine.getPartySupport(st, 'bl') : 100;
-      unlocked = blSupport < 5;
+  
+    if (!unlocked) {
+      // --- PROGRESSIVE ---
+      if (a.id === 'first_steps') unlocked = st.week >= 2;
+      if (a.id === 'campaigner') unlocked = st.funds >= 150;
+      if (a.id === 'survivor') unlocked = st.week >= 50;
+      if (a.id === 'history_maker') unlocked = st.finished === true;
+          if (a.id === 'popular_jihadism') {
+      var zmpSupport = window.Engine && window.Engine.getPartySupport ? window.Engine.getPartySupport(st, 'ZMP') : 0;
+      unlocked = zmpSupport >= 60 && st.faction === 'jihadists'; 
     }
-    if (a.id === 'cell_hunter') unlocked = st.blackLeagueCells && st.blackLeagueCells.totalCellsDestroyed >= 3;
-    if (a.id === 'constitutionalist') unlocked = st.endingData && st.endingData.ending === 'constitutional_convention';
 
-    // Faction-Specific / Minigames
-    if (a.id === 'militarist') unlocked = st.paramilitaries && st.paramilitaries.dzehurjaca && st.paramilitaries.dzehurjaca.members >= 100;
-    if (a.id === 'putschist') unlocked = st.king && st.king.active === true;
-    if (a.id === 'monarchist') unlocked = st.monarchyRestored === true;
-    if (a.id === 'siege_master') unlocked = st.securroSiegeCompleted === true || (st.endingData && st.endingData.ending === 'securro_victory');
+      
+      if (a.id === 'coalition_builder') unlocked = st.coalitionPartners && st.coalitionPartners.length > 0;
+      if (a.id === 'election_winner') unlocked = st.seats && st.seats.ZMP >= 51;
+      if (a.id === 'president') unlocked = st.hasPresident === true;
+      if (a.id === 'iron_fist') unlocked = st.unity >= 80;
+      if (a.id === 'student_advocate') unlocked = st.faculty >= 80;
+      
+      
+      if (a.id === 'popular_jihadism') {
+        var zmpSupport = window.Engine && window.Engine.getPartySupport ? window.Engine.getPartySupport(st, 'ZMP') : 0;
+        unlocked = zmpSupport >= 60;
+      }
+
+      // --- FACTION / MINIGAME ---
+      if (a.id === 'militarist') {
+        unlocked = st.paramilitaries && st.paramilitaries.dzehurjaca && st.paramilitaries.dzehurjaca.members >= 100;
+      }
+      if (a.id === 'putschist') unlocked = st.king && st.king.active === true;
+      if (a.id === 'monarchist') unlocked = st.monarchyRestored === true;
+
+      
+      if (unlocked) {
+        st.unlockedAchievements[a.id] = true;
+      }
+    }
 
     return {
       id: a.id,

@@ -5491,7 +5491,8 @@ var ACHIEVEMENTS = [
   { id: 'putschist', name: 'Putschist', desc: 'Launch the King Putsch.' },
   { id: 'monarchist', name: 'The King\'s Men', desc: 'Restore the Monarchy.' },
   { id: 'survivor', name: 'Survivor', desc: 'Reach Week 50.' },
-  { id: 'history_maker', name: 'History Maker', desc: 'Reach any ending.' }
+  { id: 'history_maker', name: 'History Maker', desc: 'Reach any ending.' },
+    { id: 'popular_jihadism', name: 'Popular Jihadism', desc: 'Reach 60% party support.' },
 ];
 
 function checkAchievements(st) {
@@ -5505,6 +5506,10 @@ function checkAchievements(st) {
     if (a.id === 'campaigner') unlocked = st.funds >= 150;
     if (a.id === 'survivor') unlocked = st.week >= 50;
     if (a.id === 'history_maker') unlocked = st.finished === true;
+        if (a.id === 'popular_jihadism') {
+      var zmpSupport = window.Engine && window.Engine.getPartySupport ? window.Engine.getPartySupport(st, 'ZMP') : 0;
+      unlocked = zmpSupport >= 60 && st.faction === 'jihadists'; 
+    }
 
     // Political Achievements
     if (a.id === 'coalition_builder') unlocked = st.coalitionPartners && st.coalitionPartners.length > 0;
