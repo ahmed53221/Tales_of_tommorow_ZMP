@@ -4615,7 +4615,7 @@ function resolveCongress(st, optionIndex, rng) {
       st.honorCodeVoteDone = true;
       
       if (choice === 'honor_code_for') {
-        notes.push('📜 Honor code reform PASSES!');
+        notes.push(' Honor code reform PASSES!');
         if (D && D.DEMOS) {
           for (var i = 0; i < D.DEMOS.length; i++) {
             var dm = D.DEMOS[i];
@@ -4625,7 +4625,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
         st.faculty = clamp(st.faculty + 5, 0, 100);
       } else if (choice === 'honor_code_against') {
-        notes.push('📜 Honor code reform FAILS!');
+        notes.push(' Honor code reform FAILS!');
         if (D && D.DEMOS) {
           for (var i = 0; i < D.DEMOS.length; i++) {
             var dm = D.DEMOS[i];
@@ -4635,7 +4635,7 @@ function resolveCongress(st, optionIndex, rng) {
         }
         st.unity = clamp(st.unity - 3, 0, 100);
       } else {
-        notes.push('📜 You abstained from the honor code vote.');
+        notes.push(' You abstained from the honor code vote.');
       }
     }
     
@@ -7309,7 +7309,7 @@ function updatePartyRelationships(st, partyId, data, rng) {
     { id: 'state_of_emergency', name: 'Declare State of Emergency', desc: 'Take emergency powers. +8% ZMP, -20% faculty, -10% unity.', effect: { zmp: 8, faculty: -20, unity: -10 } },
     { id: 'appoint_cabinet', name: ' Appoint Cabinet', desc: 'Appoint your own cabinet. +5% ZMP, +3% faculty.', effect: { zmp: 5, faculty: 3 } },
     { id: 'veto_bill', name: ' Veto Bill', desc: 'Veto a legislature bill. -5% ZMP, +10% faculty.', effect: { zmp: -5, faculty: 10 } },
-    { id: 'executive_order', name: '📜 Executive Order', desc: 'Issue an executive order on education. +4% ZMP, +5% honor.', effect: { zmp: 4, honor: 5 } }
+    { id: 'executive_order', name: ' Executive Order', desc: 'Issue an executive order on education. +4% ZMP, +5% honor.', effect: { zmp: 4, honor: 5 } }
   ];
 
   function drawPresidentialCard(st, rng) {
@@ -11167,7 +11167,7 @@ if (blResolved && !st._blResolvedSeen) {
         threshold: threshold
       };
       
-      notes.push('📜 ' + partyId.toUpperCase() + ' has called a referendum: ' + def.name);
+      notes.push(' ' + partyId.toUpperCase() + ' has called a referendum: ' + def.name);
       st._pendingAIRefMusic = true; 
       break; 
     }

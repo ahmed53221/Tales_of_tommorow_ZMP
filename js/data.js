@@ -795,7 +795,7 @@ var ACTIONS = [
       effects: { affinity: 15 }
     },
     tenacious_negotiator: {
-      icon: '🗣️',
+      icon: '',
       name: 'Tenacious Negotiator',
       desc: 'Will not sign until the terms are right.',
       effects: { affinity: 20, unity: 2 }
@@ -935,7 +935,7 @@ var ACTIONS = [
       effects: { unity: 6, momentum: 2, spirit: 1 }
     },
     guided_by_amaterasu: {
-      icon: '🌅',
+      icon: '',
       name: 'Guided by Amaterasu',
       desc: 'Believes the sun itself is on his side.',
       effects: { unity: 5, spirit: 2 }
@@ -972,7 +972,7 @@ var ACTIONS = [
       effects: { unity: 8, momentum: 2, affinity: -5 }
     },
     the_weaver: {
-      icon: '♟️',
+      icon: '',
       name: 'The Weaver',
       desc: 'Has stitched stranger coalitions together. Knows what every man at the table wants.',
       effects: { affinity: 25, momentum: 1 }
@@ -998,7 +998,7 @@ var ACTIONS = [
 
     // --- The Age of Revolution ---
     the_incorruptible: {
-      icon: '🗡️',
+      icon: '',
       name: 'The Incorruptible',
       desc: 'Will not stop until the last enemy of the people is dealt with. Including friends.',
       effects: { momentum: 5, unity: -6, spirit: 2 }
@@ -1050,7 +1050,7 @@ var ACTIONS = [
 
     // --- Fin de siècle and the Great War ---
     little_chancellor: {
-      icon: '✝️',
+      icon: '',
       name: 'The Little Chancellor',
       desc: 'Prefers order to democracy. Will use the state against the streets if he has to.',
       effects: { unity: 6, faculty: 4, spirit: 1 }
@@ -1068,13 +1068,13 @@ var ACTIONS = [
       effects: { unity: 5, momentum: 1, affinity: 5 }
     },
     man_on_horseback: {
-      icon: '🐎',
+      icon: '',
       name: 'Man on Horseback',
       desc: 'The classical answer to a deadlock. Whether he dismounts is the question.',
       effects: { unity: 8, momentum: 3, faculty: -3 }
     },
     grey_eminence: {
-      icon: '🕶️',
+      icon: '',
       name: 'Grey Eminence',
       desc: 'Never seen. Always credited. Every cabinet fears his signature.',
       effects: { affinity: 20, momentum: 1, unity: 2 }
@@ -1154,13 +1154,13 @@ var ACTIONS = [
       effects: { momentum: 5, affinity: -8, unity: 2 }
     },
     the_old_orator: {
-      icon: '📜',
+      icon: '',
       name: 'The Old Orator',
       desc: 'His best speeches are twenty years behind him and he does not know it.',
       effects: { faculty: 4, momentum: -1, unity: 3 }
     },
     man_of_letters: {
-      icon: '🖋️',
+      icon: '',
       name: 'Man of Letters',
       desc: 'Writes for the morning paper and for the age. The two rarely agree.',
       effects: { momentum: 2, faculty: 4, unity: 2 }

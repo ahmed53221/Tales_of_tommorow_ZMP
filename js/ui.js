@@ -5376,7 +5376,7 @@ api.sabotageCell = function() {
     var phase = phases[cc.phase];
     var html = '';
 
-    html += '<h2 class="scene-title">📜 ' + esc(phase.title) + '</h2>';
+    html += '<h2 class="scene-title"> ' + esc(phase.title) + '</h2>';
     html += '<p class="lead">' + esc(phase.body) + '</p>';
     html += '<p class="quiet">' + (cc.phase + 1) + ' of ' + phases.length + ' clauses</p>';
     html += '<hr class="rule">';
@@ -6699,7 +6699,7 @@ api.sabotageCell = function() {
       '<h2 class="scene-title">Week ' + st.week + ' of ' + D.WEEKS + '</h2>' +
       '<p class="quiet">Running as <b>' + (f ? esc(f.name) : 'Unknown') + '</b>. ' +
       'Action points remaining: <b>' + st.ap + '</b>. ' + govStatus + '</p>' +
-      '<p>' + esc(weekFlavour()) + '</p>' +
+      '<p>' + '</p>' +
       '<div class="act-grid">' + acts + '</div>' +
       militaryPanel +
       kingPanel +
@@ -6810,20 +6810,7 @@ api.sabotageCell = function() {
     wireCivilWarButtons();
   }
 
-  function weekFlavour() {
-    var lines = [
-      'The corridor outside the council room smells of floor polish and cheap printer toner.',
-      'Someone has drawn a moustache on all four of your posters by the science wing.',
-      'Attendance at your volunteer meeting is up, though three of them came for the snacks.',
-      'The school paper has a mock-up of the ballot on its front page and your name is spelled wrong.',
-      'A freshman asks you, sincerely, what the council actually does. You do not answer well.',
-      'The gym is booked all week, which changes what is possible.',
-      'Two of your organisers are not speaking to each other and will not say why.',
-      'It rains all week. Nobody stays after school who does not have to.',
-      'A rumour goes round that the election has been moved. It has not.'
-    ];
-    return lines[(st.week - 1) % lines.length];
-  }
+  
 
   function viewCoalitionFormation() {
     var cur = E.current(st);

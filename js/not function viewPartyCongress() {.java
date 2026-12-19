@@ -107,7 +107,7 @@ not function viewPartyCongress() {
     html += '</div>';
     
     if (congress.congressHistory && congress.congressHistory.length > 0) {
-      html += '<h3 style="margin-top:15px;">📜 Congress History</h3>';
+      html += '<h3 style="margin-top:15px;"> Congress History</h3>';
       html += '<div style="max-height:120px;overflow-y:auto;font-size:0.8rem;">';
       var history = congress.congressHistory.slice(-10).reverse();
       history.forEach(function(h) {

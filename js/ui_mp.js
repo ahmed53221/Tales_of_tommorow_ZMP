@@ -110,7 +110,7 @@ window.UIMP = (function () {
             '<h2> Status</h2>' +
             '<div id="status"></div>' +
             '<hr class="rule">' +
-            '<h2>📜 Log</h2>' +
+            '<h2> Log</h2>' +
             '<div id="log"></div>' +
           '</div>' +
 

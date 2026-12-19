@@ -996,7 +996,7 @@
         return st.finished === true && st.winners &&
                st.winners.indexOf('p2') !== -1 && MP.amHost && !MP.amHost();
       } },
-    { id: 'mp_policy_max', name: 'Policy Master', icon: '📜',
+    { id: 'mp_policy_max', name: 'Policy Master', icon: '',
       desc: 'Max out any congress policy.',
       check: function (st) {
         if (!st.mpCongress) return false;
