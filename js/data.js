@@ -1168,7 +1168,7 @@ var ACTIONS = [
 
     // --- The opportunistic ---
     trimmers: {
-      icon: '⚖️',
+      icon: '',
       name: 'The Trimmer',
       desc: 'Has never taken a side that could cost him. Has never lost a vote.',
       effects: { affinity: 20, unity: 3, momentum: -1 }

@@ -1967,175 +1967,7 @@ if (c.ownerName && !c.isHQ) {
     previousWeek: 0
   };
 
-  function generateNewspaper(st, rng) {
-    if (!st) return [];
-    
-    var stories = [];
-    var blSupport = E.getPartySupport ? E.getPartySupport(st, 'bl') : 0;
-    var zmpSupport = E.getPartySupport ? E.getPartySupport(st, 'ZMP') : 0;
-    var week = st.week || 1;
-    
-    if (week === newspaper.previousWeek) return newspaper.stories;
-    if (week < newspaper.previousWeek + 2 && newspaper.stories.length > 0) {
-      return newspaper.stories;
-    }
-    newspaper.previousWeek = week;
-    
-    if (blSupport > 40) {
-      stories.push({
-        headline: '⚫ BLACK LEAGUE SURGES!',
-        subhead: 'Students fear as the League\'s influence grows to ' + Math.round(blSupport) + '%',
-        body: 'The Black League has tightened its grip on the school. Students report feeling unsafe in the hallways. Faculty is on high alert.',
-        color: '#cc0000',
-        type: 'crisis'
-      });
-    } else if (blSupport > 25) {
-      stories.push({
-        headline: ' Black League on the Move',
-        subhead: 'The detention bloc continues to expand its reach',
-        body: 'The Black League has been recruiting aggressively. Their message of defiance resonates with disaffected students.',
-        color: '#cc6600',
-        type: 'warning'
-      });
-    } else if (blSupport < 10 && st.battle3Won) {
-      stories.push({
-        headline: ' BLACK LEAGUE CRUSHED!',
-        subhead: 'The detention bloc lies in ruins after historic defeat',
-        body: 'After months of conflict, the Black League has been defeated. Students celebrate in the hallways. The council\'s victory is complete.',
-        color: '#5fae3c',
-        type: 'victory'
-      });
-    }
-    
-    if (zmpSupport > 45) {
-      stories.push({
-        headline: ' ZMP Dominates the Polls',
-        subhead: 'Student Union Coalition reaches new highs at ' + Math.round(zmpSupport) + '%',
-        body: 'The ZMP\'s message is resonating with students. Insiders say the coalition\'s unity is at an all-time high.',
-        color: '#5fae3c',
-        type: 'positive'
-      });
-    } else if (zmpSupport < 20) {
-      stories.push({
-        headline: '📉 ZMP in Crisis',
-        subhead: 'Internal divisions threaten the coalition\'s future',
-        body: 'Factional infighting has paralyzed the ZMP. Students are looking elsewhere for leadership.',
-        color: '#cc0000',
-        type: 'crisis'
-      });
-    }
-    
-    if (st.electionWeeks && st.electionWeeks.indexOf(week) > -1) {
-      stories.push({
-        headline: '🗳️ ELECTION DAY!',
-        subhead: 'Students head to the polls as ' + D.SEATS + ' seats are contested',
-        body: 'The school is buzzing with election fever. Voter turnout is expected to be high. Results will be announced tonight!',
-        color: '#ffd700',
-        type: 'election'
-      });
-    }
-    
-    if (st.battle1Lost === true) {
-      stories.push({
-        headline: ' THE BATTLE OF CA\'UF',
-        subhead: 'Devastating defeat shakes the student council',
-        body: 'The ZMP and IIA forces were routed at the Field of Ca\'uf. The Black League claims victory. "This is only the beginning," they say.',
-        color: '#cc0000',
-        type: 'crisis'
-      });
-    }
-    if (st.battle2Won === true) {
-      stories.push({
-        headline: ' VICTORY AT CA\'UF!',
-        subhead: 'Allied forces push back the Black League',
-        body: 'In a stunning reversal, the ZMP-led coalition has defeated the Black League at the Second Battle of Ca\'uf. The detention bloc is in retreat.',
-        color: '#5fae3c',
-        type: 'victory'
-      });
-    }
-    
-    var factionNames = {
-      'loyalists': 'The Loyalists',
-      'girls': 'The Girls\' Caucus',
-      'gamers': 'The Gamer Wing',
-      'spirit': 'The Spirit Maximalists'
-    };
-    if (st.faction && factionNames[st.faction]) {
-      var fName = factionNames[st.faction];
-      var fDesc = {
-        'loyalists': 'Continuity and stability are the watchwords. The old guard remains in control.',
-        'girls': 'Priya Raman\'s bloc continues to grow. The girls are taking over.',
-        'gamers': 'The lab crowd is organizing. Tech policy is back on the agenda.',
-        'spirit': 'Spirit week every week! The maximalists are transforming the school.'
-      };
-      stories.push({
-        headline: ' ' + fName + ' in Focus',
-        subhead: 'The dominant faction in the ZMP makes its mark',
-        body: fDesc[st.faction] || 'The faction is shaping the school\'s direction.',
-        color: '#8888cc',
-        type: 'feature'
-      });
-    }
-    
-    var communityStories = [
-      {
-        headline: ' Library Renovation Debate',
-        subhead: 'Students split on new design proposals',
-        body: 'The library renovation has divided the student body. Some want quiet study spaces, others want collaborative areas.'
-      },
-      {
-        headline: ' Drama Club Fundraiser',
-        subhead: 'Spring musical budget still unresolved',
-        body: 'The drama club is fundraising for their spring production. The council\'s decision on funding remains a hot topic.'
-      },
-      {
-        headline: '🏈 Athletes Demand Better Facilities',
-        subhead: 'Petition with 200+ signatures delivered to the council',
-        body: 'Athletes are demanding upgrades to the gym and sports fields. The council has promised to review the request.'
-      },
-      {
-        headline: '💻 Wifi Woes Continue',
-        subhead: 'Students frustrated by slow internet speeds',
-        body: 'The school\'s wifi network continues to struggle. Students report dropped connections during class and club meetings.'
-      },
-      {
-        headline: '🍕 Cafeteria Food Under Fire',
-        subhead: 'Student survey reveals widespread dissatisfaction',
-        body: 'A student survey has found that 78% of students are unhappy with cafeteria food. The Red Bench is capitalizing on the discontent.'
-      },
-      {
-        headline: '📅 Prom Committee Formed',
-        subhead: 'Seniors begin planning the biggest event of the year',
-        body: 'The prom committee has been formed and is already fundraising. "This will be the best prom ever," says committee chair.'
-      },
-      {
-        headline: '🎵 Battle of the Bands Announced',
-        subhead: 'Annual talent show set for Week ' + (st.week + 4),
-        body: 'The school\'s annual Battle of the Bands has been announced. Students are already forming bands and practicing.'
-      },
-      {
-        headline: '🧪 Science Fair Controversy',
-        subhead: 'Rumors of stolen project ideas swirl',
-        body: 'A scandal is brewing at the science fair. Students are accusing each other of stealing project ideas. Faculty is investigating.'
-      }
-    ];
-    
-    if (stories.length < 3) {
-      var available = communityStories.filter(function(s) {
-        return !newspaper.stories.some(function(existing) {
-          return existing.headline === s.headline;
-        });
-      });
-      if (available.length > 0) {
-        var pick = available[Math.floor(rng() * available.length)];
-        stories.push(pick);
-        newspaper.stories.push(pick);
-      }
-    }
-    
-    newspaper.stories = stories;
-    return stories;
-  }
+  
 
   var saveSlots = {
     slot1: null,
@@ -2270,7 +2102,7 @@ if (c.ownerName && !c.isHQ) {
     
     st.pendingReferendumVote = voteData;
     
-    // Play the AI referendum music
+    
     try { playMusic('referendum_ai.mp3'); } catch(e) {}
 
     scene = 'referendum_vote';
@@ -3712,8 +3544,8 @@ if (c.ownerName && !c.isHQ) {
     var ministries = [
       { id: 'finance', name: 'Finance Minister', icon: '', desc: 'Controls school budget and funding.' },
       { id: 'education', name: 'Education Minister', icon: '', desc: 'Oversees curriculum and teaching.' },
-      { id: 'justice', name: 'Justice Minister', icon: '⚖️', desc: 'Manages discipline and council rules.' },
-      { id: 'technology', name: 'Technology Minister', icon: '💻', desc: 'Handles IT, wifi, and labs.' },
+      { id: 'justice', name: 'Justice Minister', icon: '', desc: 'Manages discipline and council rules.' },
+      { id: 'technology', name: 'Technology Minister', icon: '', desc: 'Handles IT, wifi, and labs.' },
       { id: 'health', name: 'Health Minister', icon: '🏥', desc: 'Manages healthcare and student welfare.' },
       { id: 'sports', name: 'Sports Minister', icon: '🏅', desc: 'Oversees athletics and gym.' },
       { id: 'arts', name: 'Arts Minister', icon: '', desc: 'Manages drama, music, and arts.' },
@@ -4439,7 +4271,7 @@ function checkAchievements(st) {
     
     html += '<div class="result-box" style="margin-bottom:15px;">';
     html += '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;">';
-    html += '<span>⚫ Active Cells: <b style="color:#cc0000;">' + summary.active + '</b></span>';
+    html += '<span> Active Cells: <b style="color:#cc0000;">' + summary.active + '</b></span>';
     html += '<span> Destroyed: <b style="color:#5fae3c;">' + summary.destroyed + '</b></span>';
     html += '<span>⏳ Next Cell: <b>' + summary.nextPlacement + ' weeks</b></span>';
     html += '<span> Cells Placed: <b>' + summary.totalPlaced + '</b></span>';
@@ -4462,7 +4294,7 @@ function checkAchievements(st) {
       html += '<div style="font-weight:bold;font-size:0.9rem;">' + loc.name + '</div>';
       
       if (isActive) {
-        html += '<div style="font-size:0.8rem;color:#ff6b6b;">⚫ CELL ACTIVE</div>';
+        html += '<div style="font-size:0.8rem;color:#ff6b6b;"> CELL ACTIVE</div>';
         html += '<div style="font-size:0.7rem;color:#888;">Strength: ' + loc.strength + '/5</div>';
         html += '<div style="font-size:0.7rem;color:#888;">Supporters: ' + loc.supporters + '</div>';
         html += '<div style="font-size:0.7rem;color:#666;">Placed: Week ' + loc.weekPlaced + '</div>';
@@ -4478,7 +4310,7 @@ function checkAchievements(st) {
     html += '<div class="result-box" style="margin-top:10px;background:rgba(255,255,255,0.03);">';
     html += '<div style="display:flex;gap:15px;flex-wrap:wrap;font-size:0.8rem;">';
     html += '<span> <b>Active Cell</b> - Click to crush</span>';
-    html += '<span>⚫ <b>BL Support</b> grows from active cells</span>';
+    html += '<span> <b>BL Support</b> grows from active cells</span>';
     html += '<span>💥 <b>Crushing</b> gives one-time boost</span>';
     html += '<span>⏳ <b>New cells</b> spawn every 4 weeks</span>';
     html += '</div>';
@@ -4553,7 +4385,7 @@ function checkAchievements(st) {
     html += '<div class="result-box" style="border:1px solid #5fae3c; margin-bottom:10px; padding:8px;">';
     html += '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; text-align:center; font-size:0.8rem;">';
     html += '<div>🧠 Intel: <b style="color:#5fae3c;">' + (system.intelligence || 0) + '</b></div>';
-    html += '<div>⚫ Active: <b style="color:#ff6b6b;">' + summary.active + '</b></div>';
+    html += '<div> Active: <b style="color:#ff6b6b;">' + summary.active + '</b></div>';
     html += '<div> Destroyed: <b style="color:#5fae3c;">' + summary.destroyed + '</b></div>';
     html += '<div>⏳ Next: <b style="color:#ffd700;">' + summary.nextPlacement + 'w</b></div>';
     html += '</div>';
@@ -4578,7 +4410,7 @@ function checkAchievements(st) {
       html += '<div class="terr-name" style="font-size:0.7rem;">' + loc.name + '</div>';
 
       if (isActive && !isDestroyed) {
-        html += '<div class="terr-status" style="font-size:0.6rem;">⚫ ACTIVE</div>';
+        html += '<div class="terr-status" style="font-size:0.6rem;"> ACTIVE</div>';
         html += '<div class="terr-strength" style="font-size:0.55rem;">Str: ' + strength + '/5</div>';
         
         // Button to attack the cell
@@ -4674,7 +4506,7 @@ function checkAchievements(st) {
 
         system.totalCellsPlaced += 1;
 
-        toast('⚫ New Black League cell detected in ' + loc.name + '!');
+        toast(' New Black League cell detected in ' + loc.name + '!');
         st.log.push('Week ' + st.week + ': BL placed cell in ' + loc.name);
       }
     }
@@ -5992,7 +5824,7 @@ api.sabotageCell = function() {
     
     if (st.redLeader) {
       var leaderLabel = st.redLeader === 'friendly' ? ' Friendly' : 
-                         st.redLeader === 'independent' ? '⚖️ Independent' : ' Hostile';
+                         st.redLeader === 'independent' ? ' Independent' : ' Hostile';
       elHtml += '<h3>Red Front</h3>' +
         '<div class="stat sub"><span>Leadership</span><span class="v">' + leaderLabel + '</span></div>';
     }
@@ -6194,14 +6026,12 @@ api.sabotageCell = function() {
 
   function viewTitle() {
     return '' +
-      '<h2 class="scene-title">Class Council</h2>' +
-      '<p class="lead">The ZMP has run this school for two years on a promise nobody has ever written down.</p>' +
+      '<h2 class="scene-title">The Council-Future of <span class="una"> Zalgrilianism </span></h2>' +
+      '<p class="lead">The ZMP has run this school for a few weeks since the end of <span class="party-zmp">The great war </span>/<span class="party-iia">The war of independence </span>.</p>' +
       '<p>In nine weeks the whole school votes. ' + D.SEATS + ' seats on the council. ' + D.MAJORITY + ' for control. ' +
-      'Your coalition is a big tent held up by four poles that hate each other, and the first ' +
-      'thing you must decide is which of them holds the middle.</p>' +
-      '<p class="quiet">Every week you spend action points, funds and volunteers on the student body. ' +
-      'Every week something happens that you did not plan for. Watch the influence panel — ' +
-      'that is the only thing that counts.</p>' +
+      'The ZMP isn\'t  a unified party yet a party with multiple wings all <span class="party-rb"> hating </span> each other and now the ' +
+      'thing you must decide is which of them holds the majority of it.</p>' +
+      '<p class="quiet">Every week you spend action points, money to try and give your party that edge to win. </p> ' +
       '<hr class="rule">' +
       '<div class="btn-row">' +
       '<button class="btn" onclick="UI.go(\'ideology\')">Begin the campaign</button>' +
@@ -6344,7 +6174,7 @@ api.sabotageCell = function() {
       '<p><b>Goal.</b> Win ' + D.MAJORITY + ' of ' + D.SEATS + ' council seats, alone or in coalition, after ' + D.WEEKS + ' weeks of campaigning.</p>' +
       '<p><b>Seats.</b> Allocated by Sainte-Laguë across every party clearing a ' + D.THRESHOLD + '% threshold.</p>' +
       '<p><b>Elections.</b> Held every 16 weeks starting at week 9.</p>' +
-      '<p><b>Coalitions.</b> After each election, you can form one of several pre-defined coalitions:</p>' +
+      '<p><b>Coalitions.</b> After each election, you can form one of several coalitions:</p>' +
       '<ul style="margin-left:20px;margin-bottom:12px;">' +
       '<li><b>Zalgrilian Front:</b> ZMP + SEMP (Spirit alliance)</li>' +
       '<li><b>Left Block:</b> ZMP + SEMP + ZPF (Centre-left coalition)</li>' +
@@ -6354,7 +6184,13 @@ api.sabotageCell = function() {
       '</ul>' +
       '<p><b>Watch four numbers:</b> <i>Unity</i> — below 40 your own support bleeds. ' +
       '<i>Faculty tolerance</i> — below 25 you lose an action point. <i>Momentum</i> — multiplies ' +
-      'everything you do. <i>Funds</i> — rallies and flyers are not free.</p>' +
+      'everything you do. <i>Funds</i> — rallies and flyers are not free.</p>' + '<p><b>Us - the ZMP.</b> <span class="party-zmp"> We </span> are the bigger party that has split from old <span class="una">ZP-Zalgrilian party</p> our party up to this point has followed <span class="party-zal">Zalgrilianism </span> as it\'s party program but with new party congress has been called which might choose a <span class="party-iia">new </span> <span class="party-zmp">party </span> <span class="unb">program </span> till now the ZMP was hugely in favor of <span class="pride"> monarchism </span> wanting to place the ruler of <span class="party-zmp"> SZE </span> on the overall throne. Our opinions for now: <p><b> IIA </b> - <span class="gol"> neutral </span></p>' +
+      '<p><b> ZPF </b> - <span class="party-zmp"> friendly </span></p>' +
+      '<p><b> Red </b> - <span class="gol"> neutral </span></p>'  +
+      '<p><b> Rb </b> - <span class="party-spt"> cool </span></p>'  +
+      '<p><b> REP </b> - <span class="party-red"> cold </span></p>'  +
+      '<p><b> SPT </b> - <span class="party-rb"> hostile </span></p>'  +
+      '<p><b> BL </b> - <span class="party-rb"> hostile </span></p>'  +
       '<hr class="rule">' +
       '<h3>The student body</h3>' + rows +
       '<hr class="rule">' +

@@ -669,7 +669,7 @@
 {
   id: 'bl_ultimatum',
   week: 8,
-  title: '⚫ THE BLACK LEAGUE ULTIMATUM',
+  title: ' THE BLACK LEAGUE ULTIMATUM',
   body: 'The Black League has sent a formal ultimatum to the council: dissolve the student government or face "the consequence." Their blackshirts patrol the hallways. Students are terrified. This is a declaration of war on democracy itself.',
   choices: [
     { 
@@ -694,7 +694,7 @@
 {
   id: 'bl_rising',
   week: 12,
-  title: '⚫ THE BLACK LEAGUE RISING',
+  title: ' THE BLACK LEAGUE RISING',
   body: 'The Black League has grown to 25% support. Their message of "order through strength" is seducing disaffected students. They have declared the council "illegitimate" and are preparing for a "final solution" to student government.',
   choices: [
     { 
@@ -912,7 +912,7 @@
     {
       id: 'bl_propaganda',
       week: 16,
-      title: '⚫ The Black League Propaganda Machine',
+      title: ' The Black League Propaganda Machine',
       body: 'The Black League has launched a massive propaganda campaign. Posters are everywhere, students are wearing their colors, and their message is spreading like wildfire.',
       choices: [
         { 
@@ -1989,7 +1989,7 @@
 {
   id: 'crnp_restoration',
   week: -1,
-  title: '⚫ CrNP Proposes Restoration',
+  title: ' CrNP Proposes Restoration',
   body: 'CrNP has introduced the Restoration Act — a proposal to return the school to traditional authority, faculty discipline, and religious instruction. They are a small party, but they are loud.',
   choices: [
     { text: 'Crush the Restoration Act.',

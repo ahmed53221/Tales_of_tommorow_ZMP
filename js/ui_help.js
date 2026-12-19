@@ -101,8 +101,8 @@
   var CONGRESS_NAMES = {
     education:      '📚 Education',
     economy:        ' Economy',
-    justice:        '⚖️ Justice',
-    technology:     '💻 Technology',
+    justice:        ' Justice',
+    technology:     ' Technology',
     health:         '🏥 Health',
     sports:         '🏅 Sports',
     arts:           ' Arts',
@@ -151,8 +151,8 @@
       html += '<div style="font-size:0.8rem;color:#888;">';
       html += '<div>📚 Education — +3 faculty per level</div>';
       html += '<div> Economy — +5 funds per level</div>';
-      html += '<div>⚖️ Justice — +2 unity per level</div>';
-      html += '<div>💻 Technology — +1 momentum per level</div>';
+      html += '<div> Justice — +2 unity per level</div>';
+      html += '<div> Technology — +1 momentum per level</div>';
       html += '<div>🏥 Health — +2 volunteers per level</div>';
       html += '<div>🏅 Sports — +1 volunteers per level</div>';
       html += '<div> Arts — +1 momentum per level</div>';
@@ -350,7 +350,7 @@
         var border = c.discovered ? '#cc0000' : '#666';
         html += '<div style="background:rgba(204,0,0,0.1);border:2px solid ' +
                 border + ';border-radius:6px;padding:8px;text-align:center;">';
-        html += '<div style="font-size:1.5rem;">' + (c.icon || '⚫') + '</div>';
+        html += '<div style="font-size:1.5rem;">' + (c.icon || '') + '</div>';
         html += '<div style="font-size:0.75rem;font-weight:bold;">' +
                 (c.discovered ? esc(c.locationName) : '???') + '</div>';
         html += '<div style="font-size:0.65rem;color:#888;">Str ' +
@@ -450,13 +450,13 @@
 
     if (blSupport > 40) {
       stories.push({
-        h: '⚫ BLACK LEAGUE SURGES!',
+        h: ' BLACK LEAGUE SURGES!',
         s: 'Students fear as the League reaches ' + Math.round(blSupport) + '%',
         c: '#cc0000'
       });
     } else if (blSupport > 25) {
       stories.push({
-        h: '⚫ Black League on the Move',
+        h: ' Black League on the Move',
         s: 'The detention bloc expands its reach across the corridors.',
         c: '#cc6600'
       });
@@ -515,7 +515,7 @@
       { h: '📚 Library Renovation Debate', s: 'Students split on new design proposals.', c: '#888' },
       { h: ' Drama Club Fundraiser', s: 'Spring musical budget still unresolved.', c: '#888' },
       { h: '🏈 Athletes Demand Better Facilities', s: 'Petition with 200+ signatures delivered.', c: '#888' },
-      { h: '💻 Wifi Woes Continue', s: 'Students frustrated by slow internet speeds.', c: '#888' }
+      { h: ' Wifi Woes Continue', s: 'Students frustrated by slow internet speeds.', c: '#888' }
     ];
     if (stories.length < 2) {
       stories.push(ambient[(week + stories.length) % ambient.length]);

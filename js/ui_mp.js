@@ -920,7 +920,7 @@ window.UIMP = (function () {
         var c = cells[ci];
         if (c.destroyed) continue;
         html += '<button class="chip" data-target="' + c.location + '">' +
-          (c.icon || '⚫') + ' ' + esc(c.locationName) + '</button>';
+          (c.icon || '') + ' ' + esc(c.locationName) + '</button>';
       }
     }
 
@@ -1476,7 +1476,7 @@ window.UIMP = (function () {
       for (var i = 0; i < active.length; i++) {
         var c = active[i];
         html += '<div class="cell-tile' + (c.discovered ? ' cell-discovered' : '') + '">' +
-          '<div class="cell-icon">' + (c.icon || '⚫') + '</div>' +
+          '<div class="cell-icon">' + (c.icon || '') + '</div>' +
           '<div class="cell-name">' + esc(c.locationName) + '</div>' +
           '<div class="cell-strength">Str ' + Math.round(c.strength) + '/5</div>' +
           (c.discovered ? '<div class="cell-supporters">' + c.supporters + ' supporters</div>' : '') +

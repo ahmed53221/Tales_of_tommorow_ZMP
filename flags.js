@@ -17,7 +17,7 @@ window.FactionFlags = (function () {
       name: 'Centre Party',
       flag: 'img/zpf.png',
       color: '#006400',
-      icon: '⚖️',
+      icon: '',
       alt: 'Zalgrilian republican'
     },
     IIA: {
@@ -25,7 +25,7 @@ window.FactionFlags = (function () {
       name: 'Independent Innovation Alliance',
       flag: 'img/iia.png',
       color: '#2244dd',
-      icon: '💻',
+      icon: '',
       alt: 'Tech alliance'
     },
     BL: {
@@ -33,7 +33,7 @@ window.FactionFlags = (function () {
       name: 'Black League',
       flag: 'img/bl.png',
       color: '#141414',
-      icon: '⚫',
+      icon: '',
       alt: 'Black League'
     },
     RED: {

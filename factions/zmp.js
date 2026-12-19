@@ -929,7 +929,7 @@
     if (iiaAffinity > 60 && iiaGuard) {
       var iiaStrength = E.calculateParamilitaryStrength(iiaGuard) * 0.3;
       dzehurjacaStrength += iiaStrength;
-      notes.push('💻 IIA Tech Guard supports the charge: +' + Math.round(iiaStrength) + '.');
+      notes.push(' IIA Tech Guard supports the charge: +' + Math.round(iiaStrength) + '.');
     }
 
     var dzehurjacaRoll = dzehurjacaStrength * (0.85 + rng() * 0.3);

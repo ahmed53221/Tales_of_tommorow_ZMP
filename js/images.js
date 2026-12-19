@@ -127,10 +127,10 @@ window.GameImages = (function() {
     
     var partySymbols = {
       'ZMP': '',
-      'zpf': '⚖️',
+      'zpf': '',
       'red': '',
-      'bl': '⚫',
-      'iia': '💻',
+      'bl': '',
+      'iia': '',
       'semp': '✨',
       'republia': '🔵',
       'sportica': '🏅',
@@ -225,8 +225,8 @@ window.GameImages = (function() {
     var icons = {
       'finance': '',
       'education': '',
-      'justice': '⚖️',
-      'technology': '💻',
+      'justice': '',
+      'technology': '',
       'health': '🏥',
       'sports': '🏅',
       'arts': '',

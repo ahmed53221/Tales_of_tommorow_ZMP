@@ -263,8 +263,8 @@ window.EngineMP = (function () {
   var MINISTRY_LIST = [
     { id: 'finance',        name: 'Finance',        icon: '', desc: 'Controls the school budget.' },
     { id: 'education',      name: 'Education',      icon: '📚', desc: 'Oversees curriculum and teaching.' },
-    { id: 'justice',        name: 'Justice',        icon: '⚖️', desc: 'Manages discipline and rules.' },
-    { id: 'technology',     name: 'Technology',     icon: '💻', desc: 'Handles IT, wifi, and labs.' },
+    { id: 'justice',        name: 'Justice',        icon: '', desc: 'Manages discipline and rules.' },
+    { id: 'technology',     name: 'Technology',     icon: '', desc: 'Handles IT, wifi, and labs.' },
     { id: 'health',         name: 'Health',         icon: '🏥', desc: 'Manages student welfare.' },
     { id: 'sports',         name: 'Sports',         icon: '🏅', desc: 'Oversees athletics and gym.' },
     { id: 'arts',           name: 'Arts',           icon: '', desc: 'Manages drama, music, and arts.' },
@@ -785,11 +785,11 @@ window.EngineMP = (function () {
     if (st.paramilitaries) return st.paramilitaries;
     st.paramilitaries = {
       dzehurjaca:    { name: 'Dzehurjaca Legion', short: 'Dzehurjaca', icon: '',     members: 100,   training: 8, equipment: 9, morale: 85, loyalty: 90, faction: 'ZMP', isElite: true },
-      black_legion:  { name: 'Black Legion',      short: 'Black Legion', icon: '⚫', members: 200,   training: 7, equipment: 6, morale: 80, loyalty: 95, faction: 'BL' },
-      iia_guard:     { name: 'IIA Tech Guard',    short: 'IIA Guard',    icon: '💻', members: 150,   training: 4, equipment: 5, morale: 65, loyalty: 70, faction: 'IIA' },
+      black_legion:  { name: 'Black Legion',      short: 'Black Legion', icon: '', members: 200,   training: 7, equipment: 6, morale: 80, loyalty: 95, faction: 'BL' },
+      iia_guard:     { name: 'IIA Tech Guard',    short: 'IIA Guard',    icon: '', members: 150,   training: 4, equipment: 5, morale: 65, loyalty: 70, faction: 'IIA' },
       red_militia:   { name: 'Red Militia',       short: 'Red Militia',  icon: '', members: 400,   training: 2, equipment: 2, morale: 60, loyalty: 75, faction: 'RED' },
       wein_workers:  { name: 'Arbeiter von Wein', short: 'Wein Workers', icon: '🌍', members: 10000, training: 1, equipment: 1, morale: 50, loyalty: 60, faction: 'wein', isForeign: true },
-      zpf_defenders: { name: 'ZPF Defenders',     short: 'ZPF Defenders',icon: '⚖️', members: 80,    training: 5, equipment: 4, morale: 70, loyalty: 80, faction: 'ZPF' },
+      zpf_defenders: { name: 'ZPF Defenders',     short: 'ZPF Defenders',icon: '', members: 80,    training: 5, equipment: 4, morale: 70, loyalty: 80, faction: 'ZPF' },
       semp_spirit:   { name: 'SEMP Spirit Warriors', short: 'Spirit Warriors', icon: '✨', members: 60, training: 3, equipment: 3, morale: 90, loyalty: 85, faction: 'SEMP' },
       pl_pep:        { name: 'PL Pep Brigade',    short: 'Pep Brigade',  icon: '🎉', members: 50,    training: 2, equipment: 1, morale: 95, loyalty: 70, faction: 'PL' },
       republia_guard:{ name: 'Republia Guard',   short: 'Republia Guard', icon: '🔵', members: 70,  training: 6, equipment: 5, morale: 75, loyalty: 85, faction: 'REPUBLIA' },
@@ -3472,7 +3472,7 @@ function resolveListNegotiation(st, listChoice, rng) {
       { id: 'library',           name: 'Library',           icon: '📚' },
       { id: 'science_wing',      name: 'Science Wing',      icon: '' },
       { id: 'arts_wing',         name: 'Arts Wing',         icon: '' },
-      { id: 'computer_lab',      name: 'Computer Lab',      icon: '💻' },
+      { id: 'computer_lab',      name: 'Computer Lab',      icon: '' },
       { id: 'basement',          name: 'Basement',          icon: '🕳️' },
       { id: 'roof',              name: 'Roof',              icon: '🏢' },
       { id: 'parking_lot',       name: 'Parking Lot',       icon: '🚗' },
@@ -3507,7 +3507,7 @@ function resolveListNegotiation(st, listChoice, rng) {
           intelLevel: 0
         });
         system.totalCellsPlaced += 1;
-        notes.push('⚫ Black League placed a new cell in the ' + loc.name + '.');
+        notes.push(' Black League placed a new cell in the ' + loc.name + '.');
       }
     }
     system.cells.forEach(function (cell) {

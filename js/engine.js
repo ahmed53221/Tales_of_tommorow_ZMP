@@ -470,7 +470,7 @@ function getCellLocations() {
     { id: 'library', name: 'Library', icon: '', desc: 'Quiet place for secret meetings.' },
     { id: 'science_wing', name: 'Science Wing', icon: '', desc: 'Tech-savvy students. Potential for propaganda.' },
     { id: 'arts_wing', name: 'Arts Wing', icon: '', desc: 'Creative types. Influence through culture.' },
-    { id: 'computer_lab', name: 'Computer Lab', icon: '💻', desc: 'Digital propaganda hub.' },
+    { id: 'computer_lab', name: 'Computer Lab', icon: '', desc: 'Digital propaganda hub.' },
     { id: 'basement', name: 'Basement', icon: '🕳️', desc: 'Hidden meetings. Hard to find.' },
     { id: 'roof', name: 'Roof', icon: '🏢', desc: 'Secret gatherings under the stars.' },
     { id: 'parking_lot', name: 'Parking Lot', icon: '🚗', desc: 'After-school recruitment.' },
@@ -520,7 +520,7 @@ function placeBLChill(st, rng) {
       
       system.totalCellsPlaced += 1;
       
-      notes.push('⚫ Black League has placed a new cell in the ' + loc.name + '!');
+      notes.push(' Black League has placed a new cell in the ' + loc.name + '!');
       notes.push(' Cell strength: ' + strength + '/5');
       notes.push(' Supporters: ' + (5 + Math.floor(rng() * 10)));
       
@@ -563,7 +563,7 @@ function getCellStatus(st) {
   var active = system.cells.filter(function(c) { return !c.destroyed; });
   var destroyed = system.cells.filter(function(c) { return c.destroyed; });
   
-  var status = '⚫ Black League Cells:\n';
+  var status = ' Black League Cells:\n';
   status += 'Active: ' + active.length + ' | Destroyed: ' + destroyed.length + '\n';
   status += 'Total placed: ' + system.totalCellsPlaced + '\n';
   
@@ -1616,7 +1616,7 @@ function updateFactionDynamics(st, rng) {
   // 5. ZPF - The ONLY true ally (fighting for same goal)
   // ZPF helps ZMP when in trouble
   if (zpfSupport > 20 && zmpSupport < 25 && !st.zpfRescueTriggered) {
-    notes.push('⚫ ZPF TO THE RESCUE!');
+    notes.push(' ZPF TO THE RESCUE!');
     notes.push('The ZPF has rallied to support the ZMP in its time of need.');
     st.zpfRescueTriggered = true;
     
@@ -1661,7 +1661,7 @@ function resolveBLTakeoverFight(st, rng) {
   // ZPF helps if relations are good
   if (st.affinity.zpf && st.affinity.zpf > 50) {
     zmpStrength += zpfSupport * 0.3;
-    notes.push('⚫ ZPF joins the fight against the Black League!');
+    notes.push(' ZPF joins the fight against the Black League!');
   }
   
   // Wein helps if allied
@@ -1716,7 +1716,7 @@ function resolveGirlRepublicFight(st, rng) {
   // ZPF helps if relations are good
   if (st.affinity.zpf && st.affinity.zpf > 40) {
     zmpStrength += zpfSupport * 0.2;
-    notes.push('⚫ ZPF supports the ZMP against the Girl Republic!');
+    notes.push(' ZPF supports the ZMP against the Girl Republic!');
   }
   
   var zmpRoll = zmpStrength * (0.7 + rng() * 0.6);
@@ -2504,7 +2504,7 @@ function applyPresidentialEffects(st, winner, rng) {
   
   // WINNER: IIA Candidate (Technocratic Centre)
   else if (winner.id === 'iia') {
-    notes.push('💻 IIA Candidate WINS THE PRESIDENCY! Tech alliance takes power!');
+    notes.push(' IIA Candidate WINS THE PRESIDENCY! Tech alliance takes power!');
     
     // IIA +9% (major boost), ZMP +2%, Red +4%, RB +4%
     if (D && D.DEMOS) {
@@ -2529,7 +2529,7 @@ function applyPresidentialEffects(st, winner, rng) {
   
   // WINNER: Ganix (ZPF - Left-Wing Centre-Left)
   else if (winner.id === 'ganix') {
-    notes.push('⚫ Ganix WINS THE PRESIDENCY! ZPF left-wing surge!');
+    notes.push(' Ganix WINS THE PRESIDENCY! ZPF left-wing surge!');
     
     // ZPF +8% (massive boost), SEMP/SPF also gains
     if (D && D.DEMOS) {
@@ -3078,7 +3078,7 @@ function resolveBattle4(st, choice, rng) {
     var zpfAffinity = st.affinity.zpf || 75;
     if (zpfAffinity > 50) {
       alliedForce += zpfStrength * 0.2;
-      notes.push('⚖️ ZPF Defenders join the battle!');
+      notes.push(' ZPF Defenders join the battle!');
     }
     
     var enemyForce = blStrength * 0.8;
@@ -3266,7 +3266,7 @@ function resolveBattle4(st, choice, rng) {
     // IIA helps if relations are good
     if (iiaHelps) {
       alliedForceAlone += iiaStrength * 0.2;
-      notes.push('💻 IIA Tech Guard supports the charge!');
+      notes.push(' IIA Tech Guard supports the charge!');
     }
     
     var enemyForceAlone = blStrength * 1.2;
@@ -3859,7 +3859,7 @@ function checkRedMilitiaCoup(st, rng) {
     if (st.week !== 7) return notes;
     
     st.blackLeagueSurgeTriggered = true;
-    notes.push('⚫ BLACK LEAGUE SURGE: The Black League launches a major offensive!');
+    notes.push(' BLACK LEAGUE SURGE: The Black League launches a major offensive!');
     notes.push('They are taking support from everyone, including you!');
     
     var surgeStrength = 0.05 + rng() * 0.025;
@@ -4779,7 +4779,7 @@ function resolveCongress(st, optionIndex, rng) {
       notes.push(' Broad support gains! Unity +8! Faculty +8!');
       
     } else if (winner.id === 'zpf') {
-      notes.push('⚫ The ZPF won the presidency! Coalition partner ascendant.');
+      notes.push(' The ZPF won the presidency! Coalition partner ascendant.');
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
           var dm = D.DEMOS[i];
@@ -5375,9 +5375,7 @@ function resolveListNegotiation(st, listChoice, rng) {
     };
   }
 
-  // =========================================================
-  // NOT YET — KEEP PLAYING
-  // =========================================================
+  
   return null;
 
   
@@ -5473,11 +5471,7 @@ function resolveListNegotiation(st, listChoice, rng) {
     };
   }
 
-  /* ---------------- Achievements System ---------------- */
-  /* ---------------- Achievements System ---------------- */
-// ============================================================
-// ACHIEVEMENT SYSTEM
-// ============================================================
+  
 
 var ACHIEVEMENTS = [
   { id: 'first_steps', name: 'First Steps', desc: 'Survive your first week in office.' },
@@ -6166,7 +6160,7 @@ function initParamilitaries(st) {
     black_legion: {
       name: 'Black Legion',
       short: 'Black Legion',
-      icon: '⚫',
+      icon: '',
       members: 200,
       training: 7,
       equipment: 6,
@@ -6181,7 +6175,7 @@ function initParamilitaries(st) {
     iia_guard: {
       name: 'IIA Tech Guard',
       short: 'IIA Guard',
-      icon: '💻',
+      icon: '',
       members: 150,
       training: 4,
       equipment: 5,
@@ -6228,7 +6222,7 @@ function initParamilitaries(st) {
     zpf_defenders: {
       name: 'ZPF Defenders',
       short: 'ZPF Defenders',
-      icon: '⚖️',
+      icon: '',
       members: 80,
       training: 5,
       equipment: 4,
@@ -6555,7 +6549,7 @@ function resolveDzehurjacaChargeEnhanced(st, rng) {
   if (iiaAffinity > 60) {
     var iiaStrength = calculateParamilitaryStrength(iiaGuard) * 0.3;
     dzehurjacaStrength += iiaStrength;
-    notes.push('💻 IIA Tech Guard supports the charge! +' + iiaStrength + ' strength');
+    notes.push(' IIA Tech Guard supports the charge! +' + iiaStrength + ' strength');
   }
   
   // Random variation
@@ -10523,7 +10517,7 @@ if (eff.zalgriliankingLegionRefuses) {
     
     if (st.week % 3 === 0) {
       var blSupport = getPartySupport(st, 'bl');
-      notes.push('⚫ The Black League continues to grow... (' + Math.round(blSupport) + '%)');
+      notes.push(' The Black League continues to grow... (' + Math.round(blSupport) + '%)');
       st.log.push('Week ' + st.week + ': Black League at ' + Math.round(blSupport) + '%');
     }
 

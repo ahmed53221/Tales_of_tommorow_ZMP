@@ -51,8 +51,8 @@ not function viewPartyCongress() {
       economy: ' Economy',
       healthcare: '🏥 Healthcare',
       infrastructure: '🏗️ Infrastructure',
-      justice: '⚖️ Justice',
-      technology: '💻 Technology',
+      justice: ' Justice',
+      technology: ' Technology',
       arts: ' Arts',
       sports: '🏅 Sports'
     };
@@ -80,7 +80,7 @@ not function viewPartyCongress() {
     }
     html += '</div>';
     
-    html += '<h3 style="margin-top:15px;">⚖️ Faction Influence</h3>';
+    html += '<h3 style="margin-top:15px;"> Faction Influence</h3>';
     html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">';
     var factionNames = {
       loyalists: ' Loyalists',
