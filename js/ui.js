@@ -254,6 +254,17 @@ var UI = (function () {
       st.log.push('Faction chosen: ' + f.name + '.');
       toast(f.name + ' takes the middle of the party.');
     }
+    var track = null;
+    if (fid === 'zalgrilian') track = 'god_save_the_king.mp3';
+    else if (fid === 'secularists') track = 'secular_republic.mp3';
+    else if (fid === 'securro') track = 'securro_march.mp3';
+    else if (fid === 'jihadists') track = 'jihad_nasheed.mp3';
+
+    if (track && typeof playMusic === 'function') {
+      playMusic(track);
+    } 
+
+
     scene = 'week';
     renderAll();
   };
@@ -2720,64 +2731,102 @@ if (c.ownerName && !c.isHQ) {
     renderAll();
   };
 
-  var audioContext = null;
+
+
+      var audioContext = null;
+  var currentMusicSource = null;
+  var currentAudioEl = null;
+  var currentAbort = null;
+
+  function stopMusic() {
+    try {
+      if (currentAbort) {
+        currentAbort.abort();
+        currentAbort = null;
+      }
+      if (currentMusicSource) {
+        currentMusicSource.stop();
+        currentMusicSource.disconnect();
+        currentMusicSource = null;
+      }
+      if (currentAudioEl) {
+        currentAudioEl.pause();
+        currentAudioEl.currentTime = 0;
+        currentAudioEl = null;
+      }
+    } catch (e) {}
+  }
 
   function playMusic(filename, toastMessage) {
+    stopMusic();
+
     try {
       if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
       }
-      
       if (audioContext.state === 'suspended') {
         audioContext.resume();
       }
-      
-      var audioUrl = 'js/' + filename;
-      
-      fetch(audioUrl)
-        .then(function(response) {
-          if (!response.ok) {
-            throw new Error('Audio file not found: ' + audioUrl);
-          }
-          return response.arrayBuffer();
+
+      var audioUrl = filename.indexOf('js/') === 0 ? filename : ('js/' + filename);
+
+      currentAbort = new AbortController();
+      var thisAbort = currentAbort;
+
+      fetch(audioUrl, { signal: thisAbort.signal })
+        .then(function (r) {
+          if (!r.ok) throw new Error('404 ' + audioUrl);
+          return r.arrayBuffer();
         })
-        .then(function(arrayBuffer) {
-          return audioContext.decodeAudioData(arrayBuffer);
+        .then(function (buf) {
+          return audioContext.decodeAudioData(buf);
         })
-        .then(function(audioBuffer) {
+        .then(function (audioBuffer) {
+          
+          if (currentAbort !== thisAbort) return;
+
           var source = audioContext.createBufferSource();
           source.buffer = audioBuffer;
-          
-          var gainNode = audioContext.createGain();
-          gainNode.gain.value = 0.7;
-          
-          source.connect(gainNode);
-          gainNode.connect(audioContext.destination);
-          
+
+          var gain = audioContext.createGain();
+          gain.gain.value = 0.7;
+
+          source.connect(gain);
+          gain.connect(audioContext.destination);
           source.start(0);
-          
-          console.log('🎵 Music playing:', filename);
-          if (toastMessage) {
-            toast(toastMessage);
-          }
+
+          currentMusicSource = source;
+          if (toastMessage) toast(toastMessage);
         })
-        .catch(function(error) {
-          console.warn('Could not play music:', error);
-          try {
-            var fallback = new Audio('js/' + filename);
-            fallback.volume = 0.7;
-            fallback.play().catch(function(e) {
-              console.warn('Fallback audio also failed:', e);
-            });
-          } catch(e2) {
-            console.warn('All audio playback failed:', e2);
-          }
+        .catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+
+          
+          var fallback = new Audio(audioUrl);
+          fallback.volume = 0.7;
+          currentAudioEl = fallback;
+          fallback.play().catch(function (err) {
+            console.warn('Music failed:', audioUrl, err);
+          });
         });
-        
-    } catch(e) {
-      console.warn('Audio playback failed:', e);
+    } catch (e) {
+      console.warn('playMusic error:', e);
     }
   }
+
+  var FACTION_MUSIC = {
+    secularists: 'secular_republic.mp3',
+    securro:     'securro_march.mp3',
+    zalgrilian:  'god_save_the_king.mp3',
+    jihadists:   'jihad_nasheed.mp3'
+  };
+
+  function playFactionMusic(fid) {
+    var track = FACTION_MUSIC[fid];
+    if (track) playMusic(track);
+  }
+  
+  
 
   function playGreenAndWhite() {
     playMusic('green_and_white.mp3', ' The monarchy is established!');
@@ -6280,9 +6329,9 @@ api.sabotageCell = function() {
         if (a.vol) { cost.push(a.vol + ' vol'); }
         return '<button class="act" ' + (bad ? 'disabled' : '') +
           ' onclick="UI.chooseAction(\'' + a.id + '\')">' +
-          '<b>' + esc(a.name) + '</b>' +
+          '<b>' + a.name + '</b>' +
           '<span class="cost">' + cost.join(' / ') + '</span>' +
-          '<span class="d">' + esc(a.desc) + '</span></button>';
+          '<span class="d">' + a.desc + '</span></button>';
       }).join('');
     }
 

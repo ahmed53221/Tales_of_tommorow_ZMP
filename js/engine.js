@@ -9867,7 +9867,7 @@ if (eff.zalgriliankingLegionRefuses) {
       eff.momentum = 2;
       msg = 'A rally in the gym. Loud, warm, briefly convincing.';
     } else if (actionId === 'posters') {
-      eff.demo = { freshmen: 1.8 * mult, gamers: 0.8 * mult, arts: 0.9 * mult, athletes: 0.6 * mult };
+      eff.demo = { freshmen: 1.8 * mult, gamers: 2.8 * mult, arts: 0.01 * mult, athletes: 1 * mult };
       msg = 'Posters go up on every door in the building.';
     } else if (actionId === 'recruit') {
       var got = Math.round(2 + rng() * 3 + (st.momentum || 0) * 0.2);
@@ -9876,13 +9876,7 @@ if (eff.zalgriliankingLegionRefuses) {
     } else if (actionId === 'fundraise') {
       var raised = Math.round(16 + st.volunteers * 1.6 + rng() * 12);
       eff.funds = raised;
-      msg = 'The bake sale clears $' + raised + '.';
-    } else if (actionId === 'negotiate') {
-      var gain = Math.round(8 + rng() * 10 + (st.momentum || 0) * 0.4);
-      eff.affinity = {};
-      eff.affinity[targetId] = gain;
-      eff.coalitionStability = 2;
-      msg = 'Talks with ' + partyName(targetId) + ' go somewhere. Affinity +' + gain + '.';
+      msg = 'We got' + raised + '.';
     } else if (actionId === 'attack') {
       eff.party = {};
       eff.party[targetId] = -3.5 * mult;
@@ -9910,62 +9904,6 @@ if (eff.zalgriliankingLegionRefuses) {
       } else {
         msg = 'Intensive coalition talks with ' + partyName(targetId) + ' bear fruit. Affinity +' + cGain + '.';
       }
-    } else if (actionId === 'gov_investigate') {
-      var blSupport = getPartySupport(st, 'bl');
-      var risk = 0.3 + (blSupport / 100) * 0.3;
-      if (rng() < risk) {
-        notes.push('The investigation backfires! The Black League rallies against you.');
-        applyEffects(st, { party: { bl: 5 }, demo: { freshmen: -2, honor: -3 }, faculty: -8 }, rng);
-      } else {
-        notes.push('The investigation reveals Black League activities. Support drops!');
-        applyEffects(st, { party: { bl: -8 }, demo: { honor: 3, freshmen: 2 }, faculty: 5 }, rng);
-      }
-      msg = 'You launch an investigation into the Black League.';
-    } else if (actionId === 'gov_economy') {
-      if (rng() < 0.6) {
-        var gain = 4 + rng() * 4;
-        notes.push('Economic policies succeed! The school budget is healthier.');
-        applyEffects(st, { demo: { honor: gain, seniors: gain * 0.7, freshmen: gain * 0.5 }, funds: 15, faculty: 5 }, rng);
-      } else {
-        notes.push('Economic reforms face resistance. Mixed results.');
-        applyEffects(st, { demo: { honor: 1, freshmen: -1 }, funds: 5, faculty: -3 }, rng);
-      }
-      msg = 'You manage the school\'s finances and economy.';
-    } else if (actionId === 'gov_healthcare') {
-      notes.push('Healthcare reforms are implemented. Students appreciate the changes.');
-      applyEffects(st, { demo: { buskids: 6, freshmen: 4, honor: 2, athletes: 2 }, unity: 3, faculty: 5 }, rng);
-      msg = 'You improve school healthcare services.';
-    } else if (actionId === 'gov_education') {
-      if (rng() < 0.5) {
-        notes.push('Education reforms are popular! Faculty and students approve.');
-        applyEffects(st, { demo: { honor: 5, gamers: 4, arts: 3 }, faculty: 8, unity: 3 }, rng);
-      } else {
-        notes.push('Education reforms are controversial. Mixed reactions.');
-        applyEffects(st, { demo: { honor: 2, freshmen: -2 }, faculty: -5, unity: -2 }, rng);
-      }
-      msg = 'You reform the school\'s education programs.';
-    } else if (actionId === 'gov_infrastructure') {
-      notes.push('Infrastructure projects begin. The school is improving!');
-      applyEffects(st, { demo: { athletes: 6, gamers: 4, buskids: 5, honor: 3 }, funds: -10, faculty: 10 }, rng);
-      msg = 'You invest in school infrastructure.';
-    } else if (actionId === 'gov_social') {
-      notes.push('Social programs are launched. Community support grows.');
-      applyEffects(st, { demo: { freshmen: 6, buskids: 5, arts: 3, seniors: 2 }, volunteers: 5, unity: 4 }, rng);
-      msg = 'You implement student welfare programs.';
-    } else if (actionId === 'rally_foreign') {
-      var foreignNotes = rallyForeignSupport(st, rng);
-      notes = notes.concat(foreignNotes);
-      msg = 'You rally foreign support for the ZMP.';
-    } else if (actionId === 'learn_economy') {
-      notes.push('Harvard economic advisors improve your policies.');
-      st.harvardAdvisor = true;
-      st.economyBoost = 0.25;
-      msg = 'You study economics with Harvard advisors.';
-    } else if (actionId === 'who_healthcare') {
-      notes.push('WHO healthcare programs are implemented.');
-      st.whoAdvisor = true;
-      st.healthcareBoost = 0.25;
-      msg = 'WHO healthcare programs launched.';
     } else if (actionId === 'crisis_push_bl') {
       var hasAllies = st.coalitionPartners && st.coalitionPartners.length > 0;
       var blSupport2 = getPartySupport(st, 'bl');
