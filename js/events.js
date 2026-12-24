@@ -977,7 +977,7 @@
   id: 'last_of_us',
   week: 22, // Make sure this matches your timeline
   title: 'The Last of Us',
-  body: 'As expected <span class="party-bl"> The Black League </span> has absolutely  destroyed us at Ca\'uf. We are losing now let <span class="party-zmp> us </span> use tactics of <span class="party-rb"> The Great War of freedom </span>. If we lose <span class="party-zmp"> Claudio de Capitalia </span> we are done for. <span class="party-zmp"> We shall </span> play <span class="ro16"> Guerrias </span> once more.But shall <span class="party-zmp">We be victorious. Zalgrilia </span> lives to see another day.May God save us all.I mean look at it First Great War , <span class="party-zmp"> Zalgrilian </span> war of succesion we survived them but <span class="pride"> they </span> only brought us closer to the edge and that is where we are.<span class="unb">The Edge</span>',
+  body: 'As expected <span class="party-bl"> The Black League </span> has absolutely  destroyed us at Ca\'uf. We are losing now let <span class="party-zmp"> us </span> use tactics of <span class="party-rb"> The Great War of freedom </span>. If we lose <span class="party-zmp"> Claudio de Capitalia </span> we are done for. <span class="party-zmp"> We shall </span> play <span class="ro16"> Guerrias </span> once more.But shall <span class="party-zmp">We be victorious. Zalgrilia </span> lives to see another day.May God save us all.I mean look at it First Great War , <span class="party-zmp"> Zalgrilian </span> war of succesion we survived them but <span class="pride"> they </span> only brought us closer to the edge and that is where we are.<span class="unb">The Edge</span>',
   
   // THIS IS THE KEY:
   condition: function(st) { 
