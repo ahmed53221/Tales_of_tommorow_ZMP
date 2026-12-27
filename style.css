@@ -8,7 +8,7 @@
 * { margin: 0; padding: 0; }
 
 :root {
-  /* LIGHT MODE (Default) */
+
   --bg-main: #cfd8e3; 
   --bg-panel: #f4f6f9; 
   --bg-header: #2a5c8a; 
@@ -16,10 +16,10 @@
   --border: #8ba5c0; 
   --border-light: #e1e8f0;
   
-  --text-main: #1a2a3a;      /* Dark text */
+  --text-main: #1a2a3a;      
   --text-secondary: #4a5a6a;
   --text-muted: #7a8a9a;
-  --text-heading: #1a2a3a;   /* FIXED: Was white, now dark */
+  --text-heading: #1a2a3a;   
   
   --accent-red: #c0392b;
   --accent-green: #4d9b44;
@@ -31,7 +31,7 @@
   --font-body: 'Tahoma', 'Arial', sans-serif;
 }
 
-/* DARK MODE OVERRIDES */
+
 [data-theme="dark"] {
   --bg-main: #12161f;
   --bg-panel: #1e2432;
@@ -40,10 +40,10 @@
   --border: #334155;
   --border-light: #1e293b;
   
-  --text-main: #e2e8f0;      /* White text */
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-heading: #ffffff;   /* White headings */
+  --text-main: #e2e8f0;      
+  --text-secondary: #58616d;
+  --text-muted: #454e5c;
+  --text-heading: #ffffff;   
   
   --accent-red: #ef4444;
   --accent-green: #22c55e;
@@ -1193,7 +1193,7 @@ table.demo td.win { font-weight: 700; color: var(--accent-green); }
 .ref-opposition {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: #222222;
   padding: 16px;
   margin-top: 16px;
   box-shadow: var(--shadow-sm);
@@ -1219,7 +1219,7 @@ table.demo td.win { font-weight: 700; color: var(--accent-green); }
   margin-top: 8px;
   padding: 8px 12px;
   border-left: 3px solid var(--accent-red);
-  background: #fef2f2;
+  background: #645e5e;
   font-size: 0.85rem;
   color: var(--text-main);
 }
