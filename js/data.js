@@ -9,13 +9,13 @@ window.GameData = (function () {
    * Demographics of the student body. Weights sum to 1.
    * ------------------------------------------------------------- */
   var DEMOS = [
-    { id: 'athletes', name: 'Athletes',        weight: 0.16, blurb: 'Team kids. Care about gym time, buses to away games, and the trophy case.' },
-    { id: 'honor',    name: 'Honor Students',  weight: 0.15, blurb: 'GPA maximalists. Care about quiet study hall and transcript-safe policy.' },
-    { id: 'gamers',   name: 'Gamers',          weight: 0.14, blurb: 'Computer lab regulars. Care about wifi, the blocked-sites list, and club funding.' },
-    { id: 'arts',     name: 'Arts & Drama',    weight: 0.13, blurb: 'Theatre, band, art room. Care about the spring musical budget above all.' },
-    { id: 'freshmen', name: 'Freshmen',        weight: 0.18, blurb: 'Largest bloc, softest loyalties. Persuadable, forgetful, easily excited.' },
-    { id: 'seniors',  name: 'Seniors',         weight: 0.14, blurb: 'Short time horizons. Care about prom, parking, and senior privileges.' },
-    { id: 'buskids',  name: 'Bus Riders',      weight: 0.10, blurb: 'Commuters from the far routes. Anything after 3:15pm excludes them.' }
+    { id: 'athletes', name: 'Athletes',        weight: 0.16 },
+    { id: 'honor',    name: 'Honor Students',  weight: 0.15 },
+    { id: 'gamers',   name: 'Gamers',          weight: 0.14 },
+    { id: 'arts',     name: 'Arts & Drama',    weight: 0.13, },
+    { id: 'freshmen', name: 'Freshmen',        weight: 0.18,  },
+    { id: 'seniors',  name: 'Seniors',         weight: 0.14,  },
+    { id: 'buskids',  name: 'Bus Riders',      weight: 0.10,  }
   ];
 
   /* ---------------------------------------------------------------
@@ -177,7 +177,7 @@ var MINISTER_FACTIONS = {
       id: 'zpf', name: 'Zalgrilian popular front', short: 'ZPF', tag: 'ZPF', color: '#006400',
       flagImg: 'img/zpf.png',
       flag: { pattern: 'cross', colors: ['#006400', '#ffffff'], emblem: '✝' },
-      blurb: 'The Catholic centre. Traditional values, social conservatism, moderate on economics.',
+      blurb: 'The Social democrats of <span class="una"> ZMP </span> Our only difference is <span class="pride"> monarchism </span> vs <span class="party-iia"> democracy </span>.',
       blurbs: {
         ZMP:       'The only party that truly shares our goals. Traditionalist, but honest. Our natural coalition partner.',
         BL:        'Soft. Sentimental. They say they want order and then refuse to do what order requires. Useless.',
@@ -252,9 +252,9 @@ var MINISTER_FACTIONS = {
       id: 'pl', name: 'Pep League', short: 'PL', tag: 'PL', color: '#e0518f',
       flagImg: 'img/pl.png',
       flag: { pattern: 'bicolor', colors: ['#e0518f', '#ffffff'], emblem: '★' },
-      blurb: 'Runs on posters, glitter, and an unnerving amount of energy.',
+      blurb: 'Same as IIA they are just a regional party.',
       blurbs: {
-        ZMP:       'Charming and useless. Good for a rally, hopeless in a committee.',
+        ZMP:       'Same as IIA they are just a regional party',
         BL:        'The pep squad. They turn everything into a pageant and call it politics.',
         IIA:       'Enthusiastic. Low-information. Occasionally right by accident.',
         ZALGRILIAN:'The Secularists that left <span class="party-zmp"> our </span> party they will come back as they have no <span class="party-iia"> real </span> <span class="party-zmp"> leadership </span> nor a <span class="party-bl"> stupid idea </span> to believe in   ',
@@ -269,7 +269,7 @@ var MINISTER_FACTIONS = {
       id: 'rb', name: 'Red Bench', short: 'RB', tag: 'RB', color: '#d32020',
       flagImg: 'img/rb.png',
       flag: { pattern: 'solid', colors: ['#d32020'], emblem: '🍽' },
-      blurb: 'Cafeteria militants. Free lunch, longer lunch, better lunch.',
+      blurb: 'Red\'s little puppet',
       blurbs: {
         ZMP:       'Lunch-room radicals. Their one issue is real and their politics are not.',
         BL:        'Cafeteria mob. They will riot over pudding and call it solidarity.',
@@ -330,9 +330,9 @@ var MINISTER_FACTIONS = {
       id: 'sportica', name: 'Sportica', short: 'SPT', tag: 'SPT', color: '#17c0d8',
       flagImg: 'img/sportica.png',
       flag: { pattern: 'bicolor', colors: ['#17c0d8', '#ffffff'], emblem: '🏅' },
-      blurb: 'Athletics first. Everything is a scheduling problem about the gym.',
+      blurb: 'They are nothing without athletic support',
       blurbs: {
-        ZMP:       'Single-issue opportunists. They will vote with whoever gives them the gym first.',
+        ZMP:       'They are nothing without athletic support',
         BL:        'Athletes. Fine men, poor politicians. They will follow whoever promises the better field.',
         SPORTICA:  'This is us. The body before the mind. A school without sport is a school without spirit.'
       },
@@ -384,7 +384,7 @@ var MINISTER_FACTIONS = {
     {
       id: 'si', name: 'Sanity League', short: 'Si', tag: 'Si', color: '#00aadd',
       flag: { pattern: 'cross', colors: ['#00aadd', '#ffffff'], emblem: '🏥' },
-      blurb: 'The only thing stopping the Black League. Centrists who want the chaos to end.',
+      blurb: 'Who are they like actually?.',
       blurbs: { ZMP: 'Reasonable people. We can work with them.' },
       spirit: 5, gates: 5, coalition: 50,
       base: { athletes: 0, honor: 0, gamers: 0, arts: 0, freshmen: 0, seniors: 9, buskids: 0 }

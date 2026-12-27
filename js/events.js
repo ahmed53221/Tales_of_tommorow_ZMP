@@ -1444,36 +1444,7 @@
            st.merged.indexOf('iia') === -1 
   }
 },
-{
-  id: 'zpf_rebirth',
-  week: -1,
-  title: ' ZPF Traditionalist Revival',
-  body: 'The Centre Party is experiencing a rebirth! Traditional values, order, and stability are appealing to students tired of the chaos. The honor students and seniors are flocking to their banner.',
-  choices: [
-    { 
-      text: 'Steal their platform. Become the party of order.',
-      note: 'You lose 2-4% support to ZPF, but gain faculty support.',
-      effects: { partyResurgence: 'coopt_zpf' }
-    },
-    { 
-      text: 'Attack their religious agenda. Appeal to the secular.',
-      note: 'You lose 4-7% support to ZPF. Polarizing.',
-      effects: { partyResurgence: 'crush_zpf' }
-    },
-    { 
-      text: 'Let them have their moment. They will fade.',
-      note: 'You lose 6-9% support to ZPF! They grow strong.',
-      effects: { partyResurgence: 'ignore_zpf' }
-    }
-  ],
-  condition: function(st) { 
-    var zpfSupport = window.Engine.getPartySupport(st, 'zpf');
-    return st.week > 25 && 
-           st.week < 70 && 
-           zpfSupport < 10 && 
-           st.merged.indexOf('zpf') === -1
-  }
-},
+
 {
   id: 'semp_spirit_surge',
   week: -1,
@@ -1486,7 +1457,7 @@
     },
     { 
       text: 'Give them money.',
-      effects: { funds: -100, party: {semp: 75}  }
+      effects: { funds: -100, party: {semp: 75}, customPartyBoost: { party: 'semp', demos: { gamers: 20, buskids: 20, athletes: 20, honor: -100, arts: -100, Seniors: 20, Freshmen:20, } } }
     },
     { 
       text: 'Why bother us.',
