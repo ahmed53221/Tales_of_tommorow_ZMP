@@ -596,7 +596,7 @@ window.issueOrder = function(orderId) {
     const tgDim = Math.max(0.35, Math.pow(0.75, gameState.tearGasUsed - 1));
     gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 28 * tgDim);
     gameState.legionMorale = Math.max(0, gameState.legionMorale - 8);
-    gameState.legionCohesion = Math.max(0, gameState.legionCohesion - 5);
+    gameState.legionCohesion = Math.max(0, gameState.legionCohesion - 20);
     addLog('Tear gas! The crowd scatters, coughing. (x' + gameState.tearGasUsed + ')');
 
     const canister = new THREE.Mesh(
@@ -667,7 +667,7 @@ window.issueOrder = function(orderId) {
   } else if (orderId === 'baton_charge') {
     gameState.batonChargeUsed++;
     gameState.injuries += 2;
-    gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 18);
+    gameState.crowdPressure = Math.max(0, gameState.crowdPressure + 15);
     gameState.legionMorale = Math.max(0, gameState.legionMorale - 10);
     addLog('Baton charge! The front rank swings.');
     // Soldiers lunge forward, hit the line, then fall back to where they started
@@ -705,8 +705,8 @@ window.issueOrder = function(orderId) {
   } else if (orderId === 'arrest_leaders') {
     gameState.arrestAttempts++;
     gameState.arrestedLeaders++;
-    gameState.legionMorale = Math.min(100, gameState.legionMorale + 2);
-    gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 6);
+    gameState.legionMorale = Math.min(100, gameState.legionMorale + 20);
+    gameState.crowdPressure = Math.max(0, gameState.crowdPressure + 15);
     if (Math.random() < 0.25) {
       gameState.crowdPressure += 15;
       addLog('The crowd surges — they saw the arrest!');
