@@ -19,12 +19,12 @@ window.KingMinigame = (function () {
 
     surgeThreshold: 85,        // crowd breaks through at this pressure
     cohesionCollapse: 15,      // legion disbands at this cohesion
-    moraleCollapse: 15,        // legion disbands at this morale
+    moraleCollapse: 15,       
 
-    crowdRoutSize: 40,         // crowd goes home below this size
-    crowdRoutPressure: 20,     // ...and below this pressure
+    crowdRoutSize: 40,         
+    crowdRoutPressure: 20,    
 
-    fireChanceBase: 0.40,      // base chance Legion obeys "fire on crowd"
+    fireChanceBase: 0.40,      
     fireChanceLoyaltyMul: 1 / 400,
 
     // Passive drift per beat

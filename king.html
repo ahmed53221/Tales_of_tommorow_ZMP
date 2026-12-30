@@ -235,7 +235,7 @@ function spawnSoundRing() {
   soundRings.push({ mesh: ring, age: 0, maxAge: 90 });
 }
 
-// <<< NEW: RADIO ANTENNA near the Legion loading dock
+
 const radioMast = new THREE.Mesh(
   new THREE.CylinderGeometry(0.08, 0.08, 6, 6),
   new THREE.MeshStandardMaterial({ color: 0x333333, metalness: 0.5 })
@@ -406,7 +406,7 @@ for (let i = 0; i < 25; i++) {
 
 // --- GAME STATE ---
 let gameState = {
-  beat: 1, maxBeats: 25,          // <<< NEW: was 12
+  beat: 1, maxBeats: 25,          
   crowdPressure: 30, legionCohesion: 90, legionMorale: 100,
   warningShotFired: false, phase: 'active',
   injuries: 0,
@@ -439,11 +439,11 @@ function addLog(msg) {
   logDiv.prepend(entry);
 }
 
-// Keep the Legion line outside the crowd no matter what order was issued.
+
 function clampSoldiers() {
   soldiers.forEach(s => {
-    if (s.position.z < -4) s.position.z = -4;   // can't go into the crowd
-    if (s.position.z >  4) s.position.z =  4;   // can't retreat off the map
+    if (s.position.z < -4) s.position.z = -4;   
+    if (s.position.z >  4) s.position.z =  4;   
   });
 }
 
@@ -528,20 +528,18 @@ window.issueOrder = function(orderId) {
   } else if (orderId === 'withdraw') {
     gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 8);
     gameState.legionMorale = Math.max(0, gameState.legionMorale - 6);
-    // Legion steps back, but no further than +4 (they can't retreat into the building)
+    
     soldiers.forEach(s => {
       if (s.position.z < 4) s.position.z += 0.5;
     });
-    // Crowd smells weakness and edges forward — but never into the Legion line
+    
     protesters.forEach(p => {
       p.position.z += 0.3;
-      if (p.position.z > -5) p.position.z = -5;   // hard stop at the Legion line
+      if (p.position.z > -5) p.position.z = -5;   
     });
     addLog('The Legion takes a step back. The crowd presses forward.');
 
-  // ============================================================
-  // NEW CROWD-CONTROL ORDERS
-  // ============================================================
+  
   } else if (orderId === 'shield_wall') {
     gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 3);
     gameState.legionMorale = Math.max(0, gameState.legionMorale - 1);
@@ -560,7 +558,7 @@ window.issueOrder = function(orderId) {
     gameState.waterCannonUsed++;
     const wcDim = Math.max(0.4, Math.pow(0.8, gameState.waterCannonUsed - 1));
     gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 20 * wcDim);
-    gameState.legionMorale = Math.max(0, gameState.legionMorale - 2);
+    gameState.legionMorale = Math.max(0, gameState.legionMorale - 20);
     addLog('Water cannon sweep the front rank. (x' + gameState.waterCannonUsed + ')');
     for (let i = 0; i < 40; i++) {
       const drop = new THREE.Mesh(
@@ -596,7 +594,7 @@ window.issueOrder = function(orderId) {
     const tgDim = Math.max(0.35, Math.pow(0.75, gameState.tearGasUsed - 1));
     gameState.crowdPressure = Math.max(0, gameState.crowdPressure - 28 * tgDim);
     gameState.legionMorale = Math.max(0, gameState.legionMorale - 8);
-    gameState.legionCohesion = Math.max(0, gameState.legionCohesion - 20);
+    gameState.legionCohesion = Math.max(0, gameState.legionCohesion - 30);
     addLog('Tear gas! The crowd scatters, coughing. (x' + gameState.tearGasUsed + ')');
 
     const canister = new THREE.Mesh(
@@ -684,7 +682,7 @@ window.issueOrder = function(orderId) {
           let back = 0;
           const settle = () => {
             back++;
-            s.position.z = peakZ + (back / 20) * (startZ - peakZ);   // return to startZ
+            s.position.z = peakZ + (back / 20) * (startZ - peakZ);  
             if (back < 20) requestAnimationFrame(settle);
           };
           settle();
@@ -817,9 +815,7 @@ window.issueOrder = function(orderId) {
     };
     fadeTracer();
 
-  // ============================================================
-  // NEW: SOUND TRUCK + RADIO ORDERS
-  // ============================================================
+  
   } else if (orderId === 'address_nation') {
     if (gameState.radioUsed) {
       addLog('The station won\'t give the Marshal another slot.');
@@ -938,7 +934,7 @@ window.issueOrder = function(orderId) {
     return;
   }
 
-  clampSoldiers();   // <<< safety net — every order respects this
+  clampSoldiers();   
   gameState.crowdPressure = Math.min(84, gameState.crowdPressure + 1);
   updateUI();
 };

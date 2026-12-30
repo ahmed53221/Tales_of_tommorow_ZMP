@@ -171,7 +171,7 @@
             jihadist:       3
           },
 
-          // Dzehurjaca paramilitary (mirrored in st.paramilitaries.dzehurjaca)
+          
           dzehurjaca: {
             members:    100,
             training:   8,
