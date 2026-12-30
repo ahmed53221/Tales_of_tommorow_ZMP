@@ -222,23 +222,25 @@ window.KingMinigame = (function () {
   }
 
   function resolveLegionCollapse(g) {
-    g.phase = 'resolved';
-    g.result = { outcome: 'bell', beats: g.beatNumber, injuries: 0 };
-    g.log.push('The Legion disbands in the night. The crowd goes home.');
-    return { ok: true };
-  }
+  if (g.phase === 'resolved' || g.result) return { ok: false };
+  g.phase = 'resolved';
+  g.result = { outcome: 'bell', beats: g.beatNumber, injuries: 0 };
+  g.log.push('The Legion disbands in the night. The crowd goes home.');
+  return { ok: true };
+}
 
-  function resolveTimeout(g, rng) {
-    g.phase = 'resolved';
-    if (g.injuries === 0 && g.crowdPressure < 60) {
-      g.result = { outcome: 'peaceful', beats: g.beatNumber, injuries: 0 };
-    } else if (g.injuries > 0) {
-      g.result = { outcome: 'injured', beats: g.beatNumber, injuries: g.injuries };
-    } else {
-      g.result = { outcome: 'surge', beats: g.beatNumber, injuries: 0 };
-    }
-    return { ok: true };
+function resolveTimeout(g, rng) {
+  if (g.phase === 'resolved' || g.result) return { ok: false };
+  g.phase = 'resolved';
+  if (g.injuries === 0 && g.crowdPressure < 60) {
+    g.result = { outcome: 'peaceful', beats: g.beatNumber, injuries: 0 };
+  } else if (g.injuries > 0) {
+    g.result = { outcome: 'injured', beats: g.beatNumber, injuries: g.injuries };
+  } else {
+    g.result = { outcome: 'surge', beats: g.beatNumber, injuries: 0 };
   }
+  return { ok: true };
+}
 
   // Passive drift between beats.
   function update(g, dt) {
