@@ -230,7 +230,7 @@ window.KingMinigame = (function () {
 
   function resolveLegionCollapse(g) {
     g.phase = 'resolved';
-    g.result = { outcome: 'peaceful', beats: g.beatNumber, injuries: 0 };
+    g.result = { outcome: 'bell', beats: g.beatNumber, injuries: 0 };
     g.log.push('The Legion disbands in the night. The crowd goes home.');
     return { ok: true };
   }
