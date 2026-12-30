@@ -396,7 +396,6 @@ window.KingMinigame = (function () {
     var endReason = null;
     if (g.crowdPressure >= CFG.surgeThreshold) endReason = 'crowd_breaks';
     else if (g.legionCohesion <= CFG.cohesionCollapse) endReason = 'legion_disbands';
-    else if (g.legionMorale  <= CFG.moraleCollapse)   endReason = 'legion_disbands';
     else if (g.crowdSize <= CFG.crowdRoutSize && g.crowdPressure <= CFG.crowdRoutPressure) endReason = 'crowd_routs';
     else if (g._firedOnCrowd) endReason = 'fired_on_crowd';
     else if (g.beatNumber >= g.beatsTotal) endReason = 'timeout';

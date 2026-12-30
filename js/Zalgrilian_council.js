@@ -105,7 +105,7 @@ window.ZalgrilianCouncil = (function () {
     { id: 'clerical',   name: 'Clerical Networks',   weight: 0.12 },
     { id: 'youth',      name: 'Urban Youth',         weight: 0.12 }
   ];
-
+ [
   // ============================================================
   // CAMPAIGN ACTIONS
   // ============================================================
