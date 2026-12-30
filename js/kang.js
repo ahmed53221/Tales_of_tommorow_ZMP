@@ -487,7 +487,7 @@ window.KingMinigame = (function () {
     // Legion disbanded
     if (reason === 'legion_disbands') {
       return {
-        outcome: 'surge',   // reuses the defeat ending; zalgrilia.js still reads it
+        outcome: 'bell',   // reuses the defeat ending; zalgrilia.js still reads it
         beats: g.beatNumber,
         injuries: g.injuries,
         warningShotFired: g.warningShotFired,
