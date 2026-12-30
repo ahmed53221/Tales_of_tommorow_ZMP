@@ -422,7 +422,7 @@
 
     else if (outcome === 'bell') {
       endingData = {
-        ending: 'zalgrilian_king_fired_on_crowd',
+        ending: 'bell_of_the_end',
         title: 'The Bell of <span class="party-zmp"> Zalgrilia </span> <span class="gol"> rings once </span> never twice ',
         subtitle: 'We anoyyed crowd till the <span class="party-rb"> bitter </span> end.',
         endingNumber: 'Ending 420',
@@ -499,8 +499,7 @@
 
     if (!endingData) return;
 
-    // ---- Offer the Zalgrilian Council for the two victory branches ----
-    // Fast Putsch (peaceful) and Stalemate A (monarchist civil war win).
+    
     var offerCouncil = false;
     if (outcome === 'peaceful') {
       offerCouncil = true;
