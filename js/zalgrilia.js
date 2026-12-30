@@ -416,6 +416,44 @@
           'So we escaped the building.*explosion* Some nuke just destroyed the prison good thing <span class="party-zmp"> we </span> were not inside. ' +
           'It seems that in the end <span class="party-zmp"> we were victorious</span>.Long live <span class="party-zpf"> new Zalgrilia</span>.'
       };
+
+    }
+
+
+    else if (outcome === 'bell') {
+      endingData = {
+        ending: 'zalgrilian_king_fired_on_crowd',
+        title: 'The Bell of <span class="party-zmp"> Zalgrilia </span> <span class="gol"> rings once </span> never twice ',
+        subtitle: 'We anoyyed crowd till the <span class="party-rb"> bitter </span> end.',
+        endingNumber: 'Ending 420',
+        body: 'The Legion never <span class="party-rb"> killed </span> the crowd.<span class="party-zpf">The poison </span> <span class="party-iia">water </span> aand everything we threw did.',
+        story:
+          '<span class="party-zmp"> We </span> ' +
+          'could not break protests in time for dinner.So we lost our patience ' +
+          'This had caused a full blown <span class="party-rb"> civilwar </span> ' +
+          'Between <span class="party-zmp"> us </span> and <span class="party-iia"> them </span> ' +
+          'After few monhts of <span class="party-rb"> bloody fighting </span> ' +
+          'And there it happened.' +
+          'The battle of Quizonotros ' +
+          'You held preety good ' +
+          'But suddenly your sheild <span class="party-red"> broke in half </span> ' +
+          'There were too many enemies ' +
+          'and the <span class="gol"> bell </span> rang once more and you fell to the ground',
+        subending: 'Subending AZ — The Death',
+        detail:
+          '<div class="stat"><span>Beats of standoff</span><span class="v">' + beats + '</span></div>' +
+          '<div class="stat"><span>Legion size</span><span class="v">' + legionSize + ' men</span></div>' +
+          '<div class="stat"><span>Injuries</span><span class="v">' + injuries + '</span></div>' +
+          '<div class="stat"><span>Warning shots fired</span><span class="v">' + (warningShot ? 'Yes' : 'No') + '</span></div>' +
+          '<div class="stat"><span>Legion loyalty</span><span class="v">' + Math.round(g.legionLoyalty) + '%</span></div>' +
+          '<div class="stat"><span>Outcome</span><span class="v" style="color:#cc0000;font-weight:bold;">CATASTROPHE</span></div>',
+        epilogue:
+          'They managed to win it, ' +
+          'ZMP without a king likewise dissapeared. ' +
+          'The IIA got status of a saviour ' +
+          'So whenever new parties rose they quickly fell paving way for more years of IIA rule' +
+          '<span class="party-zmp"> Zalgrilia is dead</span>. ' 
+      };
     }
 
     // =========================================================
