@@ -6381,9 +6381,9 @@ api.sabotageCell = function() {
       var ratioPct = Math.min(100, (ourTotal / (ourTotal + enemyTotal)) * 100);
       var ratioColor = ratio >= 1 ? '#5fae3c' : (ratio >= 0.7 ? '#ffcc00' : '#cc0000');
 
-      militaryPanel += '<div class="result-box" style="border:3px solid #cc0000;background:rgba(60,0,0,0.15);padding:15px;margin:15px 0;">';
+      militaryPanel += '<div class="result-box" style="border:3px solid #003a0e;background:rgba(0, 60, 10, 0.15);padding:15px;margin:15px 0;">';
       militaryPanel += '<h3 style="color:#ff6b6b;">MILITARY COMMAND - DZEHURJACA LEGION</h3>';
-      militaryPanel += '<p style="font-size:0.85rem;color:#aaa;">The Jihadist faction does not campaign. It drills. It arms. It waits for the moment to strike.</p>';
+      militaryPanel += '<p style="font-size:0.85rem;color:#aaa;"><span class="unb">Our faction </span> does not participate in elections.We prepare for <span class="party-zpf"> jihad </span></p>';
 
       militaryPanel += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;">';
       militaryPanel += '<div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:4px;border-left:3px solid #5fae3c;">';
@@ -6395,8 +6395,8 @@ api.sabotageCell = function() {
       militaryPanel += '<div style="font-size:1.1rem;margin-top:6px;">Strength: <b style="color:#ffd700;">' + dzStrength + '</b></div>';
       militaryPanel += '</div>';
 
-      militaryPanel += '<div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:4px;border-left:3px solid #cc0000;">';
-      militaryPanel += '<div style="font-weight:bold;color:#cc0000;">Enemy Coalition</div>';
+      militaryPanel += '<div style="background:rgba(0,0,0,0.3);padding:10px;border-radius:4px;border-left:3px solid #007400;">';
+      militaryPanel += '<div style="font-weight:bold;color:#cc0000;">Kafirs</div>';
       militaryPanel += '<div style="font-size:1.1rem;margin-top:6px;">Total: <b style="color:#ff6b6b;">' + enemyTotal + '</b></div>';
       militaryPanel += '<div style="font-size:0.75rem;color:#888;margin-top:4px;">' + enemyBreakdown.slice(0, 4).map(function(e) { return e.name + ': ' + e.strength; }).join('<br>') + '</div>';
       if (weinStrength > 0) {
@@ -6418,11 +6418,11 @@ api.sabotageCell = function() {
       militaryPanel += '<div class="act-grid">';
 
       var milActions = [
-        { id: 'train_militia',   ap: 2, budget: 15, vol: 2, name: 'Train Legion',     desc: 'Increase Dzehurjaca training by 1.' },
-        { id: 'equip_militia',   ap: 2, budget: 20, vol: 1, name: 'Equip Legion',     desc: 'Increase Dzehurjaca equipment by 1.' },
-        { id: 'recruit_militia', ap: 1, budget: 8,  vol: 2, name: 'Recruit Fighters', desc: 'Add new members to the Legion.' },
-        { id: 'rally_militia',   ap: 1, budget: 5,  vol: 3, name: 'Rally the Legion', desc: 'Boost Dzehurjaca morale.' },
-                { id: 'requisition_arms', ap: 3, budget: 50, vol: 0, name: 'Requisition Arms', desc: 'Black market weapons. Massively boosts equipment and members.' }
+        { id: 'train_militia',   ap: 2, budget: 15, vol: 2, name: 'Train Legion',     desc: '<span class="party-zmp">Train </span> by playing <span class="ro16">Counter </span> <span class="party-bl">Strike </span>.' },
+        { id: 'equip_militia',   ap: 2, budget: 20, vol: 1, name: 'Equip Legion',     desc: 'Buy weapons from <span class="white"> taliban </span>.' },
+        { id: 'recruit_militia', ap: 1, budget: 8,  vol: 2, name: 'Recruit Fighters', desc: 'Blame the <span class="pride"> Mossad </span> for political instability.' },
+        { id: 'rally_militia',   ap: 1, budget: 5,  vol: 3, name: 'Rally the Legion', desc: 'Hold a rally.' },
+                { id: 'requisition_arms', ap: 3, budget: 50, vol: 0, name: 'Requisition Arms', desc: 'Import old <span class="party-rb">Soviet </span>armory.' }
       ];
 
       milActions.forEach(function(a) {
@@ -6437,13 +6437,7 @@ api.sabotageCell = function() {
         militaryPanel += '</button>';
       });
 
-      militaryPanel += '<button class="act" ' + (st.ap < 1 || st.funds < 5 ? 'disabled' : '') + ' onclick="UI.runMilitaryAction(\'relations_wein\')">';
-      militaryPanel += '<b>Diplomatic Envoy to Wein</b>';
-      militaryPanel += '<span class="cost">1 AP / $5</span>';
-      militaryPanel += '<span class="d">Improve relations with Arbeiter von Wein. They can join the putsch.</span>';
-      militaryPanel += '</button>';
-
-      militaryPanel += '</div>';
+      
 
       militaryPanel += '<div style="margin-top:20px;padding:15px;border:2px solid ' + (ratio >= 1 && st.week >= 15 ? '#5fae3c' : '#333') + ';border-radius:6px;background:' + (ratio >= 1 && st.week >= 15 ? 'rgba(95,174,60,0.1)' : 'rgba(0,0,0,0.2)') + ';">';
       militaryPanel += '<h3 style="color:' + (ratio >= 1 && st.week >= 15 ? '#5fae3c' : '#888') + ';">THE PUTSCH</h3>';
@@ -6451,22 +6445,17 @@ api.sabotageCell = function() {
         militaryPanel += '<p style="color:#888;">The Legion is not yet ready. Wait until <b>Week 15</b> before attempting the coup. Current week: ' + st.week + '.</p>';
       } else if (ratio < 1) {
         militaryPanel += '<p style="color:#cc0000;">Your forces are not yet strong enough. You need <b>' + Math.ceil(enemyTotal - ourTotal) + ' more strength</b> to have a chance.</p>';
-        militaryPanel += '<p style="font-size:0.85rem;color:#888;">Train, equip, recruit, and rally the Dzehurjaca Legion. Secure the Wein Alliance for a decisive boost.</p>';
+        militaryPanel += '<p style="font-size:0.85rem;color:#888;">Train, equip, recruit, and rally the Dzehurjaca Legion..</p>';
       } else {
         militaryPanel += '<p style="color:#5fae3c;font-weight:bold;">The Legion outmatches the enemy coalition. The moment has come.</p>';
-        militaryPanel += '<p style="font-size:0.85rem;color:#aaa;">Launching the Putsch begins a tactical battle for control of the school. <b>There is no retreat. Victory or death.</b></p>';
+        militaryPanel += '<p style="font-size:0.85rem;color:#aaa;">Launching the Putsch begins a tactical battle for control .Bismillah. <b>There is no retreat. Allahu akbar.</b></p>';
         militaryPanel += '<div class="btn-row"><button class="btn" onclick="UI.launchPutsch()" style="background:#cc0000;border-color:#ff0000;font-size:1.2rem;padding:14px 40px;">LAUNCH THE PUTSCH</button></div>';
       }
       militaryPanel += '</div>';
       militaryPanel += '</div>';
     }
 
-    // ---- Zalgrilianist Kapp-style standoff panel ----
-    // Shows only when st.king.active has been set by the Marshal's escalation.
-        // ---- Zalgrilianist Kapp-style standoff panel ----
-    // Two states:
-    //   (a) the standoff is ALREADY active  -> "Open the Parking Lot"
-    //   (b) it is NOT active but conditions met -> "Launch the King Putsch"
+   
     var kingPanel = '';
     if (!isMilitaryMode && factionData && factionData.id === 'zalgrilian') {
 

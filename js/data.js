@@ -84,32 +84,12 @@ var RELATIONS_ACTIONS = [
     relationsOnly: true
   },
   { 
-    id: 'relations_wein', 
-    name: ' Improve Wein Relations', 
-    ap: 1, 
-    budget: 5, 
-    vol: 0,
-    desc: 'Send envoys to the Arbeiter von Wein. Improves relations with Wein.',
-    needsTarget: 'party',
-    relationsOnly: true
-  },
-  { 
-    id: 'relations_wein_gift', 
-    name: ' Gift to Wein', 
-    ap: 2, 
-    budget: 15, 
-    vol: 0,
-    desc: 'Send a generous gift to Wein. Significantly improves relations.',
-    needsTarget: 'party',
-    relationsOnly: true
-  },
-  { 
     id: 'relations_wein_alliance', 
     name: ' Secure Wein Alliance', 
     ap: 3, 
     budget: 20, 
     vol: 5,
-    desc: 'Formalize the alliance with Wein. Requires 70+ relations.',
+    desc: 'Formalize the alliance with Wein. ',
     needsTarget: 'party',
     relationsOnly: true
   }
@@ -329,7 +309,7 @@ var MINISTER_FACTIONS = {
     {
       id: 'sportica', name: 'Sportica', short: 'SPT', tag: 'SPT', color: '#17c0d8',
       flagImg: 'img/sportica.png',
-      flag: { pattern: 'bicolor', colors: ['#17c0d8', '#ffffff'], emblem: '🏅' },
+      flag: { pattern: 'bicolor', colors: ['#17c0d8', '#ffffff'], emblem: '' },
       blurb: 'They are nothing without athletic support',
       blurbs: {
         ZMP:       'They are nothing without athletic support',
@@ -368,7 +348,7 @@ var MINISTER_FACTIONS = {
     },    {
       id: 'zup', name: 'Zalgrilian United Party', short: 'ZUP', tag: 'ZUP', color: '#9a5cd0',
       flag: { pattern: 'solid', colors: ['#9a5cd0'], emblem: '☭' },
-      blurb: 'The USPD analogue. Split from the ZMP over the war. Left-wing revolutionaries.',
+      blurb: ' Split from the ZMP over the war. Left-wing revolutionaries.',
       blurbs: { ZMP: 'The splitters. They talk revolution while we do the governing.' },
       spirit: 8, gates: 2, coalition: 20,
       base: { athletes: 0, honor: 0, gamers: 10, arts: 0, freshmen: 0, seniors: 0, buskids: 0 }
@@ -469,7 +449,7 @@ var MINISTER_FACTIONS = {
       desc: 'Social monarchists. The school needs a guiding hand, a crown above the council.',
       spirit: 7, gates: 6, unity: 0,
       spectrum: 'center-right',
-      mods: { honor: 6, seniors: 5, athletes: 2, freshmen: -3, gamers: -3 },
+      mods: { honor: 6, seniors: 5, athletes: 2, freshmen: -3, gamers: 13 },
       affinity: { zpf: 20, republia: 10, sportica: 5, red: -20, iia: -5, bl: -25 },
       canParticipateInElections: true,
       canFormCoalitions: true,
@@ -498,11 +478,7 @@ var MINISTER_FACTIONS = {
     }
   ];
 
-  /* ---------------------------------------------------------------
-   * Advisors - Key figures in your party.
-   * `faction` links to a MINISTER_FACTIONS entry so rotation shifts
-   * influence / dissident.
-   * ------------------------------------------------------------- */
+ 
   var ADVISORS = [
   
   {
@@ -738,13 +714,7 @@ var ACTIONS = [
   { id: 'advisor_policy', name: ' Policy Research', desc: 'Advisors develop new policies. +3% unity, +2% ZMP.', effect: { unity: 3, zmp: 2 }, cost: { ap: 1, budget: 5 } }
 ];
 
-  /* ---------------------------------------------------------------
-   * Traits — HOI4-style modifiers for advisors and leaders.
-   * Each trait has an icon, a description, and an effects object
-   * that keys off the game's own stats:
-   *   unity, faculty, momentum, funds, volunteers, spirit, gates,
-   *   affinity (party relations), support (party support %)
-   * ------------------------------------------------------------- */
+ 
   var TRAITS = {
     // --- Political ---
     silent_workhorse: {
@@ -868,7 +838,7 @@ var ACTIONS = [
 
     // --- Ideological ---
     national_integralist: {
-      icon: '🏴',
+      icon: '',
       name: 'National Integralist',
       desc: 'The nation above everything. Faith, order, unity.',
       effects: { unity: 8, spirit: 1 }
@@ -942,12 +912,7 @@ var ACTIONS = [
       effects: { unity: 15, faculty: -3 }
     },
 
-    /* =========================================================
-     * THEMATIC TRAITS — historical archetypes the party likes to
-     * collect. All effects key off the game's own stats.
-     * ========================================================= */
-
-    // --- The Congress of Vienna generation ---
+   
     man_of_the_congress: {
       icon: '',
       name: 'Man of the Congress',
@@ -1069,7 +1034,7 @@ var ACTIONS = [
       effects: { affinity: 20, momentum: 1, unity: 2 }
     },
 
-    // --- Confessional and clerical ---
+   
     prince_of_the_church: {
       icon: '',
       name: 'Prince of the Church',
@@ -1095,7 +1060,7 @@ var ACTIONS = [
       effects: { affinity: 15, momentum: 1, faculty: -2 }
     },
 
-    // --- Reactionary and restorationist ---
+    
     carlist: {
       icon: '',
       name: 'Carlist',

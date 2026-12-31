@@ -7591,8 +7591,8 @@ function initRelations(st) {
     }
   }
   
-  // Add Wein as a special foreign entity (not a party)
-  relations.wein = 55; // Starting relations with Wein
+  
+  relations.wein = 55; 
   
   return relations;
 }
