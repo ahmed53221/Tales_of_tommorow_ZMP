@@ -438,6 +438,21 @@ window.KingMinigame = (function () {
   function decideOutcome(g, terminal) {
     var reason = terminal.reason;
 
+    if (reason === 'legion_disbands') {
+      return {
+        outcome: 'bell',   // reuses the defeat ending; zalgrilia.js still reads it
+        beats: g.beatNumber,
+        injuries: g.injuries,
+        warningShotFired: g.warningShotFired,
+        legionSize: g.legionSize,
+        legionMorale: g.legionMorale,
+        legionCohesion: g.legionCohesion,
+        legionLoyalty: g.legionLoyalty,
+        crowdPressure: g.crowdPressure,
+        _legionDisbanded: true
+      };
+    }
+
     // Legion fired on crowd
     if (reason === 'fired_on_crowd' || g._firedOnCrowd) {
       return {
@@ -484,20 +499,7 @@ window.KingMinigame = (function () {
     }
 
     // Legion disbanded
-    if (reason === 'legion_disbands') {
-      return {
-        outcome: 'bell',   // reuses the defeat ending; zalgrilia.js still reads it
-        beats: g.beatNumber,
-        injuries: g.injuries,
-        warningShotFired: g.warningShotFired,
-        legionSize: g.legionSize,
-        legionMorale: g.legionMorale,
-        legionCohesion: g.legionCohesion,
-        legionLoyalty: g.legionLoyalty,
-        crowdPressure: g.crowdPressure,
-        _legionDisbanded: true
-      };
-    }
+    
 
     // Crowd went home
     if (reason === 'crowd_routs') {

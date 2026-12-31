@@ -443,8 +443,7 @@
         detail:
           '<div class="stat"><span>Beats of standoff</span><span class="v">' + beats + '</span></div>' +
           '<div class="stat"><span>Legion size</span><span class="v">' + legionSize + ' men</span></div>' +
-          '<div class="stat"><span>Injuries</span><span class="v">' + injuries + '</span></div>' +
-          '<div class="stat"><span>Warning shots fired</span><span class="v">' + (warningShot ? 'Yes' : 'No') + '</span></div>' +
+          '<div class="stat"><span>Injuries</span><span class="v">' + injuries  + '</span></div>' +
           '<div class="stat"><span>Legion loyalty</span><span class="v">' + Math.round(g.legionLoyalty) + '%</span></div>' +
           '<div class="stat"><span>Outcome</span><span class="v" style="color:#cc0000;font-weight:bold;">CATASTROPHE</span></div>',
         epilogue:
