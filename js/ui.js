@@ -6488,10 +6488,6 @@ api.sabotageCell = function() {
           'has the funds (<b>$' + st.funds + '</b>) to attempt a restoration. ' +
           'The Legion will occupy the Council Chamber at dawn. ' +
           'The streets will decide what happens next — not the Legion alone.</p>' +
-          '<p style="font-size:0.85rem;color:#aaa;">' +
-          'This is a Kapp-style putsch: a political-military standoff, not a battle. ' +
-          'You will not fight. You will hold the building and see whether the crowd ' +
-          'disperses — or whether the Legion refuses to fire on it.</p>' +
           '<div class="btn-row">' +
           '<button class="btn" onclick="UI.launchKingPutsch()" ' +
           'style="background:#cc0000;border-color:#ff0000;font-size:1.15rem;padding:12px 32px;">' +
