@@ -363,7 +363,7 @@ var MINISTER_FACTIONS = {
     },
     {
       id: 'si', name: 'Sanity League', short: 'Si', tag: 'Si', color: '#00aadd',
-      flag: { pattern: 'cross', colors: ['#00aadd', '#ffffff'], emblem: '🏥' },
+      flag: { pattern: 'cross', colors: ['#00aadd', '#ffffff'], emblem: '' },
       blurb: 'Who are they like actually?.',
       blurbs: { ZMP: 'Reasonable people. We can work with them.' },
       spirit: 5, gates: 5, coalition: 50,

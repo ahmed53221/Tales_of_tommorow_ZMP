@@ -2578,7 +2578,7 @@ function applyPresidentialEffects(st, winner, rng) {
   
   // WINNER: Klaus Schmidt (Sportica - Right-Wing Populist)
   else if (winner.id === 'klaus') {
-    notes.push('🏅 Klaus Schmidt WINS THE PRESIDENCY! Populist sports movement!');
+    notes.push(' Klaus Schmidt WINS THE PRESIDENCY! Populist sports movement!');
     
     // Sportica +8%, ZMP +2%
     if (D && D.DEMOS) {
@@ -4358,18 +4358,18 @@ function callPartyCongress(st, rng) {
       ]
     },
     {
-      title: '🏥 Healthcare Reform',
+      title: ' Healthcare Reform',
       desc: 'Student health services are inadequate. The party must act.',
       options: [
-        { text: '🏥 Expand health services', effect: { healthcare: 2, volunteers: 3 }, desc: '+2 Healthcare policy, +3 volunteers' },
+        { text: ' Expand health services', effect: { healthcare: 2, volunteers: 3 }, desc: '+2 Healthcare policy, +3 volunteers' },
         { text: '🧠 Mental health initiative', effect: { healthcare: 1, buskids: 3 }, desc: '+1 Healthcare policy, +3% buskids' }
       ]
     },
     {
-      title: '🏗️ Infrastructure Crisis',
+      title: ' Infrastructure Crisis',
       desc: 'School buildings are falling apart. The party needs a plan.',
       options: [
-        { text: '🏗️ Repair buildings', effect: { infrastructure: 2, faculty: 5 }, desc: '+2 Infrastructure policy, +5 faculty' },
+        { text: ' Repair buildings', effect: { infrastructure: 2, faculty: 5 }, desc: '+2 Infrastructure policy, +5 faculty' },
         { text: '🌿 Green campus initiative', effect: { infrastructure: 1, unity: 3 }, desc: '+1 Infrastructure policy, +3 unity' }
       ]
     }
@@ -4413,12 +4413,12 @@ function resolveCongress(st, optionIndex, rng) {
   if (effect.healthcare) {
     var healthPolicy = st.congress.policies.healthcare;
     healthPolicy.level = Math.min(healthPolicy.max, healthPolicy.level + effect.healthcare);
-    notes.push('🏥 Healthcare policy upgraded to level ' + healthPolicy.level);
+    notes.push(' Healthcare policy upgraded to level ' + healthPolicy.level);
   }
   if (effect.infrastructure) {
     var infraPolicy = st.congress.policies.infrastructure;
     infraPolicy.level = Math.min(infraPolicy.max, infraPolicy.level + effect.infrastructure);
-    notes.push('🏗️ Infrastructure policy upgraded to level ' + infraPolicy.level);
+    notes.push(' Infrastructure policy upgraded to level ' + infraPolicy.level);
   }
   
   // Apply direct effects
@@ -4821,7 +4821,7 @@ function resolveCongress(st, optionIndex, rng) {
       notes.push(' Republia +6%! ZMP +2%!');
       
     } else if (winner.id === 'sportica') {
-      notes.push('🏅 Sportica won the presidency! Athletes celebrate.');
+      notes.push(' Sportica won the presidency! Athletes celebrate.');
       if (D && D.DEMOS) {
         for (var i = 0; i < D.DEMOS.length; i++) {
           var dm = D.DEMOS[i];
@@ -6266,7 +6266,7 @@ function initParamilitaries(st) {
     sportica_athletes: {
       name: 'Sportica Athletes',
       short: 'Sportica Athletes',
-      icon: '🏅',
+      icon: '',
       members: 120,
       training: 3,
       equipment: 2,
@@ -7955,7 +7955,7 @@ function initRelations(st) {
     
     notes.push(' Arbeiter von Wein is now your ally!');
     notes.push(' Harvard economic advisors are now available.');
-    notes.push('🏥 WHO healthcare advisors are now available.');
+    notes.push(' WHO healthcare advisors are now available.');
     notes.push('💪 Allied actions are now 50% more effective!');
     
     st.log.push('Week ' + st.week + ': Foreign support secured');
@@ -10105,7 +10105,7 @@ if (eff.zalgriliankingLegionRefuses) {
 } else if (actionId === 'who_healthcare') {
   st.whoAdvisor = true;
   st.healthcareBoost = 0.25;
-  notes.push('🏥 WHO healthcare programs launched. Health actions are now 25% more effective.');
+  notes.push(' WHO healthcare programs launched. Health actions are now 25% more effective.');
   st.log.push('Week ' + st.week + ': WHO healthcare program launched');
   msg = 'WHO healthcare programs launched.';
 

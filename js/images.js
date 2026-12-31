@@ -133,7 +133,7 @@ window.GameImages = (function() {
       'iia': '',
       'semp': '✨',
       'republia': '🔵',
-      'sportica': '🏅',
+      'sportica': '',
       'pl': '📖',
       'rb': ''
     };
@@ -227,10 +227,10 @@ window.GameImages = (function() {
       'education': '',
       'justice': '',
       'technology': '',
-      'health': '🏥',
-      'sports': '🏅',
+      'health': '',
+      'sports': '',
       'arts': '',
-      'infrastructure': '🏗️'
+      'infrastructure': ''
     };
     
     var icon = icons[ministry] || '';

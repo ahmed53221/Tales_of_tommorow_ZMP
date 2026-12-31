@@ -103,10 +103,10 @@
     economy:        ' Economy',
     justice:        ' Justice',
     technology:     ' Technology',
-    health:         '🏥 Health',
-    sports:         '🏅 Sports',
+    health:         ' Health',
+    sports:         ' Sports',
     arts:           ' Arts',
-    infrastructure: '🏗️ Infrastructure'
+    infrastructure: ' Infrastructure'
   };
 
   function ensureCongress(st) {
@@ -153,10 +153,10 @@
       html += '<div> Economy — +5 funds per level</div>';
       html += '<div> Justice — +2 unity per level</div>';
       html += '<div> Technology — +1 momentum per level</div>';
-      html += '<div>🏥 Health — +2 volunteers per level</div>';
-      html += '<div>🏅 Sports — +1 volunteers per level</div>';
+      html += '<div> Health — +2 volunteers per level</div>';
+      html += '<div> Sports — +1 volunteers per level</div>';
       html += '<div> Arts — +1 momentum per level</div>';
-      html += '<div>🏗️ Infrastructure — +3 funds per level</div>';
+      html += '<div> Infrastructure — +3 funds per level</div>';
       html += '</div>';
       return html;
     }

@@ -265,10 +265,10 @@ window.EngineMP = (function () {
     { id: 'education',      name: 'Education',      icon: '📚', desc: 'Oversees curriculum and teaching.' },
     { id: 'justice',        name: 'Justice',        icon: '', desc: 'Manages discipline and rules.' },
     { id: 'technology',     name: 'Technology',     icon: '', desc: 'Handles IT, wifi, and labs.' },
-    { id: 'health',         name: 'Health',         icon: '🏥', desc: 'Manages student welfare.' },
-    { id: 'sports',         name: 'Sports',         icon: '🏅', desc: 'Oversees athletics and gym.' },
+    { id: 'health',         name: 'Health',         icon: '', desc: 'Manages student welfare.' },
+    { id: 'sports',         name: 'Sports',         icon: '', desc: 'Oversees athletics and gym.' },
     { id: 'arts',           name: 'Arts',           icon: '', desc: 'Manages drama, music, and arts.' },
-    { id: 'infrastructure', name: 'Infrastructure', icon: '🏗️', desc: 'Handles buildings and facilities.' }
+    { id: 'infrastructure', name: 'Infrastructure', icon: '', desc: 'Handles buildings and facilities.' }
   ];
 
   var MINISTRY_ACTIONS = {
@@ -793,7 +793,7 @@ window.EngineMP = (function () {
       semp_spirit:   { name: 'SEMP Spirit Warriors', short: 'Spirit Warriors', icon: '✨', members: 60, training: 3, equipment: 3, morale: 90, loyalty: 85, faction: 'SEMP' },
       pl_pep:        { name: 'PL Pep Brigade',    short: 'Pep Brigade',  icon: '🎉', members: 50,    training: 2, equipment: 1, morale: 95, loyalty: 70, faction: 'PL' },
       republia_guard:{ name: 'Republia Guard',   short: 'Republia Guard', icon: '🔵', members: 70,  training: 6, equipment: 5, morale: 75, loyalty: 85, faction: 'REPUBLIA' },
-      sportica_athletes:{ name: 'Sportica Athletes', short: 'Sportica Athletes', icon: '🏅', members: 120, training: 3, equipment: 2, morale: 65, loyalty: 60, faction: 'SPORTICA' }
+      sportica_athletes:{ name: 'Sportica Athletes', short: 'Sportica Athletes', icon: '', members: 120, training: 3, equipment: 2, morale: 65, loyalty: 60, faction: 'SPORTICA' }
     };
     return st.paramilitaries;
   }

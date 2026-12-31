@@ -437,6 +437,7 @@ var UI = (function () {
           }
         }
         zmpIndex++;
+        
       }
     }
     
@@ -460,9 +461,40 @@ var UI = (function () {
       }
     }
     
-    toast('Cabinet confirmed!');
+    
+    if (!st.electionProcessed) st.electionProcessed = {};
+    st.electionProcessed[st.week] = true;
+    st.pendingListNegotiation = false;
+    if (st.pendingEvent) {
+      if (st.pendingEvent.id) st.eventDone[st.pendingEvent.id] = true;
+      st.pendingEvent = null;
+    }
+
     st._selectedMinistries = null;
-    scene = 'cabinet';
+
+   
+    st.week += 1;
+    if (typeof E.snapshot === 'function') {
+      E.snapshot(st, 'Week ' + st.week);
+    }
+    if (typeof autoSave === 'function' && st.week % 5 === 0 && st.week > 1) {
+      autoSave();
+    }
+
+    toast('Cabinet confirmed! Moving to Week ' + st.week + '.');
+
+    
+    var nextEv = (typeof eventForWeek === 'function') ? eventForWeek(st.week) : null;
+    if (nextEv) {
+      st.pendingEvent = nextEv;
+      scene = 'event';
+      if (typeof playSpecificEventMusic === 'function') {
+        playSpecificEventMusic(nextEv.id, nextEv.title);
+      }
+    } else {
+      scene = 'week';
+    }
+
     renderAll();
   };
 
@@ -495,7 +527,7 @@ var UI = (function () {
       }
     
     }
-    // --- Then continue with normal action lookup ---
+    
     if (!a && D && D.GOV_ACTIONS) {
       for (var i = 0; i < D.GOV_ACTIONS.length; i++) {
         if (D.GOV_ACTIONS[i].id === aid) { a = D.GOV_ACTIONS[i]; }
@@ -3595,10 +3627,10 @@ if (c.ownerName && !c.isHQ) {
       { id: 'education', name: 'Education Minister', icon: '', desc: 'Oversees curriculum and teaching.' },
       { id: 'justice', name: 'Justice Minister', icon: '', desc: 'Manages discipline and council rules.' },
       { id: 'technology', name: 'Technology Minister', icon: '', desc: 'Handles IT, wifi, and labs.' },
-      { id: 'health', name: 'Health Minister', icon: '🏥', desc: 'Manages healthcare and student welfare.' },
-      { id: 'sports', name: 'Sports Minister', icon: '🏅', desc: 'Oversees athletics and gym.' },
+      { id: 'health', name: 'Health Minister', icon: '', desc: 'Manages healthcare and student welfare.' },
+      { id: 'sports', name: 'Sports Minister', icon: '', desc: 'Oversees athletics and gym.' },
       { id: 'arts', name: 'Arts Minister', icon: '', desc: 'Manages drama, music, and arts.' },
-      { id: 'infrastructure', name: 'Infrastructure Minister', icon: '🏗️', desc: 'Handles buildings and facilities.' }
+      { id: 'infrastructure', name: 'Infrastructure Minister', icon: '', desc: 'Handles buildings and facilities.' }
     ];
     
     var playerSeats = st.seats[E.getPlayerPartyId(st)] || 0;

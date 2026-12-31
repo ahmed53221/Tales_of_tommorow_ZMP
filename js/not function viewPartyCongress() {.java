@@ -49,12 +49,12 @@ not function viewPartyCongress() {
     var policyNames = {
       education: ' Education',
       economy: ' Economy',
-      healthcare: '🏥 Healthcare',
-      infrastructure: '🏗️ Infrastructure',
+      healthcare: ' Healthcare',
+      infrastructure: ' Infrastructure',
       justice: ' Justice',
       technology: ' Technology',
       arts: ' Arts',
-      sports: '🏅 Sports'
+      sports: ' Sports'
     };
     for (var pid in congress.policies) {
       var p = congress.policies[pid];
