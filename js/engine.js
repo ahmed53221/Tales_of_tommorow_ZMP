@@ -1941,7 +1941,7 @@ function generatePresidentialResults(st, rng) {
   var iiaCandidateSupport = iiaSupport * 0.8 + 3;
   availableCandidates.push({
     id: 'iia',
-    name: 'IIA Candidate',
+    name: 'Meryada',
     party: 'IIA',
     ideology: 'Technocratic Centre',
     color: '#2244dd',
@@ -1950,8 +1950,7 @@ function generatePresidentialResults(st, rng) {
     isPlayerChoice: (playerChoice === 'iia')
   });
   
-  // AI candidates that run independently (cannot be chosen by player)
-  // 4. Ganix - ZPF candidate (left-wing)
+ 
   var ganixSupport = zpfSupport * 0.7 + 4;
   candidateData.push({
     id: 'ganix',
@@ -1964,7 +1963,7 @@ function generatePresidentialResults(st, rng) {
     isAI: true
   });
   
-  // 5. Republia candidate - Muhaga (right-wing nationalist)
+ 
   var republiaSupport = getPartySupport(st, 'republia');
   var muhagaSupport = republiaSupport * 0.5 + 2;
   if (st.raw.republia && st.merged.indexOf('republia') === -1) {
@@ -2046,7 +2045,7 @@ function generatePresidentialResults(st, rng) {
     });
   }
   
-  // 10. PL - Pep League, supports IIA candidate
+  
   var plSupport = getPartySupport(st, 'pl');
   if (st.raw.pl && st.merged.indexOf('pl') === -1 && plSupport > 5) {
     candidateData.push({
